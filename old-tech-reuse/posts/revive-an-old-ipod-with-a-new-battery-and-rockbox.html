@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revive an Old iPod: Battery, Flash Storage, and Rockbox, in the Right Order | Old Tech, New Life</title>
+<meta name="description" content="Revive an old iPod: battery, flash storage, and Rockbox, in the right order. Practical, sourced guidance with the checks that matter before you start.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Old Tech, New Life</a>
+    <p class="tagline">Second jobs for retired gadgets</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Revive an old iPod: battery, flash storage, and Rockbox, in the right order</h1>
+  <p class="meta">Repair · 7 min read &middot; Published November 24, 2026 &middot; By Dex Carter</p>
+<figure class="post-figure">
+  <img class="post-image" src="../images/revive-an-old-ipod-with-a-new-battery-and-rockbox.jpg" alt="Bold duotone illustration of a click wheel music player opened on a workbench with a new battery and flash adapter" loading="eager" fetchpriority="high" width="1200" height="800">
+  <figcaption>Battery and flash storage are the two wear items that end most drawer iPods.</figcaption>
+</figure>
+  <!-- AdSense: ad code goes here -->
+
+<p>The usual diagnosis for a drawer iPod is wrong. A player that dies in two hours and clicks while it plays is not one broken device, it is two separate wear items, a tired battery and a dying mechanical hard drive, sitting in a case that is otherwise fine. Fix them in the right order, with generation specific parts, and the result is a dedicated music player that runs for days between charges and never asks for a subscription.</p>
+<h2>Step zero: name your generation before buying anything</h2>
+<p>Generation decides almost every choice in this project. Restoration teardowns document that the 5th and 5.5 generation models use a Wolfson WM8758 DAC, the chip listeners tend to prefer for its warmer sound, while the 6th and 7th generation models switched to Cirrus Logic chips. The generations differ physically too: a firsthand rebuild of a 5th generation player describes a plastic front that opens with a thin spudger style tool releasing clips along the sides, while the later metal bodied Classics are widely reported as much harder to open.</p>
+<p>Generation also decides how much storage the stock firmware will accept. The 6th generation Classic carries a firmware imposed 128 GB storage cap on Apple's stock operating system: fit a larger flash adapter and the player simply refuses to see the extra capacity. Rockbox removes that cap. The 7th generation has no such limitation on stock firmware, which makes the 5.5 and 7th generation the smoothest starting points for a big storage build.</p>
+<h2>The decision ladder: replace only what is failing</h2>
+<table><tr><th>Symptom</th><th>Likely cause</th><th>The fix that matches</th></tr>
+<tr><td>Plays fine, dies within a few hours</td><td>Battery wear</td><td>Battery only; leave the drive alone</td></tr>
+<tr><td>Clicking, freezing, sad face screen</td><td>Failing mechanical hard drive</td><td>Flash storage adapter; battery while the case is open</td></tr>
+<tr><td>Both of the above</td><td>Both wear items at end of life</td><td>Battery and flash adapter in one opening</td></tr>
+<tr><td>Works, but syncing is the pain point</td><td>Software, not hardware</td><td>Rockbox; no opening required first</td></tr></table>
+<p>Opening the case is the risky part of the whole project, so the ladder exists to keep it to one opening. If the drive is coming out anyway, the battery goes in during the same session, because the labour is the opening, not the parts.</p>
+<h2>The battery numbers, honestly</h2>
+<p>The original thin iPod Classic battery is rated at roughly 550 mAh. Aftermarket replacements are sold with far bigger numbers printed on them, and restoration coverage citing iFlash's own battery guidance puts a battery sold as 3000 mAh at an estimated real capacity of roughly 1800 mAh, based on the cell's volume. That is still a large upgrade over a worn original. The same coverage sets a realistic expectation for a flash modded iPod carrying that battery at 20 to 40 hours of continuous playback, depending on volume, file format, and power management. Plan around the honest figure and the player will exceed it in lighter use; plan around the printed figure and every runtime will feel like a shortfall.</p>
+<h2>Flash storage: why the spinning drive goes</h2>
+<p>The mechanical hard drive is the part most likely to end the player's life, and flash adapters exist precisely to retire it. One documented rebuild replaced a 30 GB drive with an adapter holding four 64 GB microSD cards, giving about 250 GB of usable space, more than eight times the original capacity. Flash storage also removes the moving part that skips when the player is knocked, and it draws less power than the drive it replaces, which is part of where the long runtimes come from. Inside the case, expect small ribbon connectors with flip up locking bars; good light and tweezers are the tools that matter, and a swollen or hot battery is a stop signal, not a challenge.</p>
+<h2>Rockbox: the software half of the revival</h2>
+<p>Rockbox is free, open source replacement firmware, and its 4.0 release keeps stable ports for all iPod Classic and Video models, along with the iPod Mini and the first two iPod Nano generations. Three of its features matter most for a revived player. It removes the 6th generation's 128 GB stock storage cap. It plays formats the stock firmware will not, with updated FLAC and WMA Pro codecs and support for high bitrate music up to 192 kHz, limited to 16-bit playback. And it frees the player from proprietary sync software: files can live on a simple FAT32 disk partition and be copied over directly. Many players can also dual boot Rockbox and the original firmware, so the stock system remains one restart away while you decide which you prefer.</p>
+<p>Success looks like this: the player charges once and plays across several days of ordinary listening, the library you copied over appears without a sync application, and the most demanding test, a long FLAC album played start to finish, runs without skips or freezes. At that point the drawer iPod has a job again, as the music player that does nothing else and therefore does it without interruption.</p>
+<p>— Dex Carter, Tech Writer</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Tech, New Life. DIY project notes for personal use. Content is for information only. Before repurposing, donating, or recycling any device: back up anything you want to keep, wipe your personal data, and unplug equipment before opening or rearranging it. Check local rules for e-waste disposal.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

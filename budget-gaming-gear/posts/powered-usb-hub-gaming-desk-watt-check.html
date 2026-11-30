@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powered USB Hub for a Gaming Desk: The Watt Check Before the Port Count | Budget Gaming Gear</title>
+<meta name="description" content="Add up the desk load first: two documented powered hubs compared on adapter watts and per port ceilings, plus Intel's measured USB 3.0 dongle interference fix.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Budget Gaming Gear</a>
+    <p class="tagline">Smart buying advice for gaming on a budget</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/index.html">&larr; All guides</a>
+  <h1>Powered USB hub for a gaming desk: the watt check before the port count</h1>
+  <p class="meta">Setup guides &middot; 7 min read &middot; Published 2026-11-30 &middot; Last updated 2026-11-30</p>
+
+  <p>60 watts is the largest adapter figure in this comparison, about 40 watts is the smallest, and the port counts printed in bigger type, ten and nine, describe neither. A powered USB hub for a gaming desk should be bought the way a power supply is bought: add up the load, compare it with the supply the maker actually documents, and only then count the holes. Two hubs with similar port counts ship adapters a fifth apart in output, and one of them changes its adapter rating depending on which hardware version lands in the box.</p>
+
+  <h2>Two powered hubs, read off their own documents</h2>
+
+  <p>The Sabrent HB-B7C3 is a ten port hub in the manual's own split: seven USB 3.0 data ports and three dedicated smart charging ports. The package includes a 60W power adapter, rated 12V at 5A, and the data ports transfer at up to 5Gbps. The charging ports deliver up to 2.4A each and carry charging only, which is why the port count needs translating before it means anything: seven of the ten openings move data.</p>
+
+  <p>The TP-Link UH720 documents seven USB 3.0 data ports and two exclusive charging ports at 5V and 2.4A, and TP-Link's own FAQ is where the interesting trap sits. The adapter's maximum output is 12V at 4A on hardware version V1 and 12V at 3.3A on V2, which is 48W against about 40W from the same model name. TP-Link also states that a USB 3.0 data port's maximum output is 900mA, that a USB 2.0 port's is 500mA, and that on the V1 the power adapter must be plugged in for the hub to work at all.</p>
+
+  <table>
+    <thead><tr><th>Figure, from the maker's documents</th><th>Sabrent HB-B7C3</th><th>TP-Link UH720</th></tr></thead>
+    <tbody>
+      <tr><td>Data ports</td><td>7 USB 3.0, up to 5Gbps</td><td>7 USB 3.0</td></tr>
+      <tr><td>Charging ports</td><td>3 smart charging, up to 2.4A each</td><td>2 exclusive, 5V at 2.4A, no data</td></tr>
+      <tr><td>Adapter included</td><td>60W (12V at 5A)</td><td>12V at 4A (V1) or 12V at 3.3A (V2)</td></tr>
+      <tr><td>Data port power ceiling</td><td>Not stated per port in the manual</td><td>900mA per USB 3.0 port</td></tr>
+      <tr><td>Adapter optional?</td><td>Included for full operation</td><td>Required on V1; later versions can run from host power</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A worked watt budget for one gaming desk</h2>
+
+  <p>The sizing method is simple arithmetic with honest labels. Port ceilings, not measured draws, are the safe planning numbers: a USB 2.0 port can supply 2.5W, a USB 3.x port 4.5W, and a battery charging port 7.5W. Real devices often draw less, but a hub that only works when nothing draws its ceiling is a hub that fails on the one evening everything is plugged in at once.</p>
+
+  <p>Take a typical gaming desk. A wireless mouse dongle and a wireless headset dongle are small draws on data ports. A controller topping up on a charging port can use the 7.5W charging ceiling. An external USB drive holding game captures is the heavy regular: an external SSD can use up to 4.5W, and it wants that power steadily, not in bursts. Add a phone on a second charging port at up to 7.5W and the simultaneous ceiling total lands near 24W before the hub's own electronics take their share, and the hub itself uses some power, which is why margin belongs in the sum rather than in your hopes.</p>
+
+  <p>Against that budget, both documented adapters clear the desk with room to spare, and that is the real finding: for peripherals alone, either hub is electrically comfortable. The budget starts to bite when the desk grows drives. Two external drives, a capture device and two charging phones push the ceiling total past 30W, at which point the version question on the TP-Link stops being trivia, because about 40W and 48W are different answers to the same shopping question. Check the hardware version printed on the unit, not the model name on the listing.</p>
+
+  <h2>The dongle problem Intel measured in 2012</h2>
+
+  <p>Power is not the only way a hub can spoil a gaming desk. In April 2012 Intel published a white paper, hosted in the USB Implementers Forum document library, on radio frequency interference from USB 3.0 equipment into the 2.4GHz band that wireless mice, keyboards and headsets use. In Intel's test, connecting an external USB 3.0 hard drive raised the measured noise floor in that band by nearly 20dB, and a wireless mouse began to lag at distances of about three feet and beyond while the drive was connected. Shielding the drive fully cut its radiated noise by about 12dB.</p>
+
+  <p>The practical reading is placement, not panic. The noise can radiate from the computer's connector, the peripheral's connector or the cable, and it weakens with distance. So the wireless dongles for the mouse and headset should not sit in hub ports directly beside an external drive's connector. A short USB 2.0 extension lead that moves a dongle away from the drive and the hub body is the documented fix shape: in Intel's test, moving the receiver away on an extension cable restored the mouse response. Put drives at one end of the hub, dongles at the other, and treat any new mouse lag that arrives with a new drive as a placement problem before treating it as a faulty mouse.</p>
+
+  <h2>Which hub shape fits which desk</h2>
+
+  <p><strong>Mostly peripherals, one drive:</strong> either documented hub works; choose on the charging port count, since that is the difference that survives the watt check. <strong>Several drives plus charging:</strong> take the larger documented adapter and confirm the exact figure on the unit, because a model name can hide two adapter ratings. <strong>A laptop desk that travels:</strong> a version that can run from host power keeps working when the adapter stays home, accepting that heavy loads then have no headroom. <strong>Wireless everything:</strong> the hub decision is secondary; dongle placement beside drives decides whether the mouse behaves, and no adapter wattage fixes interference. In every case, count data ports and charging ports separately, since a ten port hub with three charge only ports is a seven port hub for anything that moves data.</p>
+
+  <p><em>General information only. Specifications and test figures above are quoted from the manufacturers' published documents and Intel's 2012 white paper as fetched on 30 November 2026. Adapter ratings vary by hardware version, so verify the version and rating printed on the unit before relying on them.</em></p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="disclaimer">Buying advice reflects the author's opinion and general guidance. Specs and prices change, always check current details with the retailer before you buy.</p>
+    <p>Budget Gaming Gear, buying advice for gaming on a budget.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/index.html">Home</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

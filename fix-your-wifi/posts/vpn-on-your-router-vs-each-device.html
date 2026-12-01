@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN on Your Router vs on Each Device: Which Setup Fits Your Home? | Fix Your Wi-Fi</title>
+<meta name="description" content="A router VPN covers TVs and consoles that cannot run apps, but the router processor caps its speed. A sourced comparison table, the official ASUS client procedure, and a decision framework.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Fix Your Wi-Fi</a>
+    <p class="tagline">Plain-English fixes for slow, spotty home Wi-Fi</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>VPN on your router vs on each device: which setup fits your home?</h1>
+  <p class="meta">Setup &middot; 9 min read</p>
+
+  <p>Put the VPN on the router if the devices that need covering cannot run
+  a VPN app. Put it on each device if the devices that matter travel. That
+  is the whole decision in two sentences; everything below is the evidence,
+  the setup cost stated honestly, and the one check that stops most bad
+  purchases, confirming the router has a VPN client at all.</p>
+
+  <h2>Verdict</h2>
+  <p>For a house of phones and laptops, per-device apps win on speed,
+  server switching, and travel use. For a house with a smart TV, a game
+  console, or household members who will never open a VPN app, the router
+  is the only route to coverage, because it is the only one that asks
+  nothing of the device or the person using it. Many homes end up running
+  both: the router tunnel for the fixed devices, apps for the ones that
+  leave the house.</p>
+
+  <h2>Side by side</h2>
+  <table>
+    <thead>
+      <tr><th>Question</th><th>VPN on the router</th><th>VPN app on each device</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>What gets covered?</td><td>Everything on the home network, including smart TVs, consoles, and smart home gadgets that cannot run apps</td><td>Only devices that can run the app: phones, computers, some TVs and streaming sticks</td></tr>
+      <tr><td>Away from home?</td><td>Protection ends when the device leaves home Wi-Fi</td><td>Works on any network the device joins</td></tr>
+      <tr><td>Speed</td><td>Capped by the router processor, from tens to hundreds of Mbps in the comparison testing</td><td>Runs on the device processor, usually far stronger than a router processor</td></tr>
+      <tr><td>Changing servers</td><td>Load a new configuration in the router admin page</td><td>One tap in the app</td></tr>
+      <tr><td>Device limits</td><td>The router takes one device slot with providers that count connections</td><td>Every device takes a slot; NordVPN allows 10 simultaneous connections, ExpressVPN 10 to 14</td></tr>
+      <tr><td>Setup</td><td>Once, in the router admin page, with a configuration file from the provider</td><td>Install the app and sign in, per device</td></tr>
+    </tbody>
+  </table>
+  <p>The speed row deserves one more sentence, because it is the row that
+  generates the complaints. Encrypting and decrypting every packet for
+  every device in the house at once is heavy arithmetic, and many consumer
+  routers run budget processors far weaker than a modern phone. The VPN
+  service is rarely the slow part. The little box doing the sums for the
+  whole household is.</p>
+
+  <h2>Set up the router client, step by step</h2>
+  <p>The procedure below is the documented ASUS route. ASUS states the
+  point of the feature plainly: the ASUSWRT VPN feature provides VPN
+  access to all devices in a home network without having to install VPN
+  software on each device. Other brands place the same client in their own
+  menus; the shape of the job is identical.</p>
+  <ol>
+    <li><strong>Confirm the router has a VPN client, not only a VPN server.</strong>
+    A server lets the owner reach the home network from outside. A client
+    sends home traffic out through a provider. Only the client does the job
+    this article is about. Check the model spec page or the admin menus
+    before buying anything.</li>
+    <li><strong>Confirm the connection type with the provider.</strong>
+    ASUS directs users to confirm the VPN connection type with their VPN
+    server service provider before setting up the client. Providers support
+    protocols including OpenVPN, IPsec, PPTP, and WireGuard, and the router
+    must be set to the corresponding type.</li>
+    <li><strong>Download the configuration file.</strong> From the provider
+    account pages, save the file for the chosen server location: an .ovpn
+    file for OpenVPN, or the WireGuard configuration where the router and
+    provider both support it.</li>
+    <li><strong>Open the router GUI.</strong> Connect a computer by cable
+    or Wi-Fi and enter the router LAN IP or asusrouter.com in a browser,
+    then sign in with the router admin credentials.</li>
+    <li><strong>Add the profile.</strong> Click VPN in Advanced Settings,
+    open the VPN Client tab, and click Add profile. On the latest ASUS
+    firmware the same feature is called VPN Fusion. Choose the connection
+    type; for OpenVPN, choose the provider .ovpn file, upload it, confirm
+    the uploaded file name displays and the Complete hint appears, then
+    click OK to create the profile.</li>
+    <li><strong>Assign devices if the firmware offers it.</strong> Some
+    routers can send only some devices through the VPN. Where that option
+    exists, assign the TV and console to the tunnel and leave work laptops
+    on their own apps or a direct connection, as the household prefers.</li>
+    <li><strong>Activate and verify.</strong> Click Activate to execute the
+    VPN connection. Then, on a covered device, open an IP checker page and
+    confirm the public address is the VPN server address, not the home
+    address, and run a speed test to record what the router processor
+    actually delivers.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a device with no VPN app of
+  its own, the TV is the cleanest test, shows the VPN server public
+  address, streams normally, and holds the connection after a router
+  restart. If the speed test collapses compared with the direct
+  connection, the router processor is the ceiling and no provider change
+  will lift it.</p>
+
+  <h2>When per-device apps win instead</h2>
+  <p>Apps win wherever the device leaves the house, wherever two people
+  want different server locations at the same time, and wherever speed
+  matters more than coverage. An app also isolates faults: one misbehaving
+  device is one reinstall, while a router tunnel fault takes down the VPN
+  for every covered device at once. The honest summary from the comparison
+  sources is that neither setup is the finished answer for most homes.
+  The router covers the devices that cannot fend for themselves; the apps
+  cover the people who move.</p>
+
+  <h2>Bottom line: pick by device list</h2>
+  <p>Write down the devices that genuinely need the tunnel. If every name
+  on the list can run an app, install apps and stop. If any name cannot,
+  a TV, a console, a visitor laptop, the router client is the purchase,
+  and the spec to verify before paying is a VPN client in the firmware,
+  a protocol the provider offers, and a processor strong enough for the
+  household plan speed. Custom firmware that adds a client to an old
+  router exists, but it is a different risk class from a stock setting
+  and sits outside the scope of this guide.</p>
+
+  <p class="disclaimer">General information about home networking, not
+  professional IT advice. Router menus and carrier features vary by model
+  and plan; check the manual for the exact paths on a specific device.</p>
+
+  <p>&mdash; Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">This site provides general information about home networking. It is not professional IT advice. If you are unsure about changing your router's settings, check your router's manual or ask your internet provider.</p>
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

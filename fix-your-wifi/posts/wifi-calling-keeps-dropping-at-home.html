@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi Calling Keeps Dropping at Home: Find the Link That Breaks | Fix Your Wi-Fi</title>
+<meta name="description" content="Timed drops, room-to-room cutouts, and front door failures are three different faults. A pattern table, the carrier tunnel facts (UDP 500 and 4500), and a numbered fix procedure.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Fix Your Wi-Fi</a>
+    <p class="tagline">Plain-English fixes for slow, spotty home Wi-Fi</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Wi-Fi calling keeps dropping at home: find the link that breaks</h1>
+  <p class="meta">Troubleshooting &middot; 9 min read</p>
+
+  <p>Three patterns cover nearly every report of Wi-Fi calling dropping at
+  home, and each pattern points at a different link in the chain. Calls
+  that end at a consistent interval, around the same number of minutes
+  every time. Calls that break up or drop when the phone moves between
+  rooms. And calls that die at the front door, in the seconds after
+  leaving the house. Timing the drop is the diagnostic: a phone timer and
+  two test calls separate the three before any setting is touched.</p>
+
+  <h2>Three patterns, three faults</h2>
+  <table>
+    <thead>
+      <tr><th>Pattern</th><th>Likely link</th><th>First fix to try</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Drops at a consistent 15 to 30 minutes</td><td>Router SIP ALG behaviour interfering with the call signalling</td><td>Disable SIP ALG in the router, typically under Advanced Settings, WAN, NAT, or Firewall and Security</td></tr>
+      <tr><td>Audio cuts out walking between rooms</td><td>Roaming handover between bands or nodes failing mid-call</td><td>Separate the 2.4 GHz and 5 GHz network names, or enable fast roaming where the router offers it</td></tr>
+      <tr><td>One-way audio: they cannot hear you</td><td>An active VPN or custom Private DNS blocking the IPsec packets</td><td>Disable the VPN for the test call and return Private DNS to Automatic</td></tr>
+      <tr><td>Drops leaving the house</td><td>The Wi-Fi to cellular handover</td><td>See the front door section below; the fix lives in phone and carrier settings, not the router</td></tr>
+    </tbody>
+  </table>
+  <p>The table is a routing tool, not a promise. Each row names the first
+  fix the sources support for that pattern, and the procedure below works
+  the rows in an order that changes one thing at a time, so the fix that
+  worked is the fix that gets kept.</p>
+
+  <h2>How a Wi-Fi call actually travels</h2>
+  <p>With Wi-Fi calling on, the phone does not send the call to a cell
+  tower. It opens a secure tunnel across the home internet to a gateway
+  at the carrier, and the call, the texts, and the signalling travel
+  inside that tunnel. AT&T documents the tunnel as IKEv2 on UDP ports 500
+  and 4500, which gives the router exactly one job: pass that IPsec
+  traffic out and let the replies back in, steadily, for the whole call.
+  VPN, filter, or firewall settings on the router can stop it, which is
+  why the one-way audio row in the table starts with the phone own VPN.</p>
+  <p>Two carrier figures frame the rest. T-Mobile asks for 2 Mbps up and
+  down for the feature, with steady delay mattering as much as raw speed.
+  And the tunnel has no safety net at the moment it breaks: AT&T states
+  that loss of the Wi-Fi internet connection during a Wi-Fi call will
+  disconnect the call, including 911 calls. A weak signal at the far end
+  of the house is therefore not a quality problem for Wi-Fi calling. It
+  is an ending.</p>
+
+  <h2>The fix procedure, in order</h2>
+  <ol>
+    <li><strong>Confirm the feature is actually on, the Apple documented way.</strong>
+    On iPhone: open Settings, tap Cellular, tap Wi-Fi Calling, and turn on
+    Wi-Fi Calling on This iPhone, then tap Enable. You might need to enter
+    or confirm your address for emergency services. If Wi-Fi appears after
+    the carrier name in the status bar, the feature is live. If the
+    registered emergency address is missing or rejected, Wi-Fi calling may
+    not switch on at all, and no router setting will change that.</li>
+    <li><strong>Time two test calls.</strong> Call a landline or a patient
+    friend, start a timer, and note when each call drops and where the
+    phone was in the house. A consistent interval points at the router
+    row of the table. A consistent room points at coverage or roaming.
+    Random drops on a strong signal point away from the home entirely.</li>
+    <li><strong>Kill the phone own interference first.</strong> Turn off
+    any VPN app on the phone, set Private DNS back to Automatic on
+    Android, and retest. This is the cheapest step in the procedure and
+    it owns the one-way audio pattern outright.</li>
+    <li><strong>Disable SIP ALG for the timed pattern.</strong> Sign in to
+    the router admin page, look under Advanced Settings, then WAN, NAT,
+    or Firewall and Security, find SIP ALG, and disable it. Retest with
+    a call longer than the old drop interval. If the call survives past
+    the interval twice, the setting stays off.</li>
+    <li><strong>Fix the room pattern with names, not hope.</strong> If
+    audio breaks while walking, split the network names so the phone
+    holds one band through the call: give the 2.4 GHz and 5 GHz networks
+    different names in the router wireless settings, join the phone to
+    the band that covers the whole call route, and retest the same walk.
+    Where the router offers fast roaming, enabling it is the alternative
+    to try next, one change at a time.</li>
+    <li><strong>Check the tunnel path.</strong> Confirm no router firewall
+    rule, parental control profile, or VPN client on the router itself is
+    filtering the phone traffic, and that UDP 500 and 4500 are not
+    blocked outbound. Most home routers pass them by default; this step
+    exists for routers with custom rules, where it is usually the answer.</li>
+    <li><strong>Update and restart once.</strong> Apply pending phone
+    updates and restart the phone and the router, in that order, then run
+    the timed test call again. Apple guidance for a feature that will not
+    turn on starts from the same place: verify the carrier offers Wi-Fi
+    Calling and that devices have the latest software.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> three test calls in a row,
+  each longer than the old drop interval, taken from the rooms where
+  calls used to fail, with the phone showing Wi-Fi beside the carrier
+  name for the full call. One good call proves nothing; the pattern was
+  intermittent, so the proof has to be repetitive.</p>
+
+  <h2>If the drop happens at the front door</h2>
+  <p>Leaving home mid-call is a handover, and handovers have a documented
+  limit. Apple notes that on iPhone SE, iPhone 6, and later models, calls
+  switch automatically to the carrier cellular network using VoLTE when
+  Wi-Fi is lost, if VoLTE is available and turned on. On earlier iPhone
+  models, and on iPad, iPod touch, or Mac, a call is dropped if the Wi-Fi
+  connection is lost. A household that starts calls indoors and walks out
+  mid-conversation should test the doorway walk twice after the indoor
+  fixes: if the call survives on the newer phone and dies on the older
+  one, the behaviour is the documented device limit, not a home fault
+  still hiding somewhere.</p>
+
+  <h2>When the carrier owns the fault</h2>
+  <p>If Wi-Fi calling will not turn on with the emergency address
+  confirmed and the software current, the remaining owner is the carrier:
+  Apple directs users who cannot turn the feature on to verify the
+  carrier offers it and then contact the carrier. The same applies when
+  every pattern test passes indoors and calls still fail on other
+  networks too. At that point the timed test log is the useful thing to
+  hand over: drop intervals, rooms, and the settings already changed turn
+  a vague complaint into a fault the carrier can actually provision
+  against.</p>
+
+  <p class="disclaimer">General information about home networking, not
+  professional IT advice. Router menus and carrier features vary by model
+  and plan; check the manual for the exact paths on a specific device.</p>
+
+  <p>&mdash; Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">This site provides general information about home networking. It is not professional IT advice. If you are unsure about changing your router's settings, check your router's manual or ask your internet provider.</p>
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

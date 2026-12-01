@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop Keyboard Keys Not Working: Read the Pattern First | Old Laptop Revival</title>
+<meta name="description" content="Some laptop keyboard keys dead, a whole row out, or the wrong characters appearing: the failure pattern points at the cause. Two isolation tests, then the fixes in pattern order.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Old Laptop Revival</a>
+    <p class="tagline">That dusty laptop in the closet still has life in it</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Laptop keyboard keys not working: read the pattern first, then fix in order</h1>
+  <p class="meta">Troubleshooting &middot; 9 min read</p>
+
+  <p>Which keys stopped working? That single question does more diagnostic work than any fix list, because a laptop keyboard fails in patterns, and each pattern points at a short list of causes. One dead key is usually debris or a worn switch. A dead row is usually a cable. Scattered dead keys after a drink went over is usually liquid. Keys that type the wrong characters are usually not broken at all. Work through this guide in that order: pattern first, two isolation tests second, fixes third, and the keyboard itself only when the earlier steps have earned that conclusion.</p>
+
+  <h2>The pattern is the diagnosis</h2>
+  <p>Published symptom tables agree on the mapping, even though most guides abandon it after a page and run a generic list. Keep the pattern in view the whole way through:</p>
+  <table>
+    <tr><th>Pattern</th><th>Likely causes</th><th>Start with</th></tr>
+    <tr><td>No keys respond at all</td><td>Driver crash, disabled device, Filter Keys, loose internal cable, firmware issue</td><td>The two isolation tests below</td></tr>
+    <tr><td>One row or one cluster dead</td><td>Debris, liquid damage, or a damaged keyboard matrix or cable. A whole row shares one trace on the connector, so a loose ribbon cable is the classic row failure</td><td>Cleaning, then the cable check</td></tr>
+    <tr><td>Scattered single keys dead</td><td>Debris under individual keys, a worn switch, or liquid damage spread under the keys</td><td>Cleaning, key by key</td></tr>
+    <tr><td>Keys beep or need a long press</td><td>Filter Keys is switched on, so short or repeated presses are being ignored on purpose</td><td>Settings, Accessibility, Keyboard</td></tr>
+    <tr><td>Wrong characters appear</td><td>The wrong keyboard layout or language is active, or Num Lock has turned the right side of a compact keyboard into a number pad</td><td>Layout and Num Lock checks</td></tr>
+    <tr><td>Letters repeat, drop, or lag</td><td>Sticky Keys or filter settings, a driver problem, or heavy background load</td><td>Accessibility settings, then the driver</td></tr>
+  </table>
+  <p>Two patterns deserve a warning before anything else. First, letters typing numbers on a small laptop is almost never a fault: Fn plus Num Lock toggles an embedded number pad, and toggling it back restores the letters. Second, some laptops carry an Fn key combination that disables the internal keyboard entirely, often so it can be cleaned without registering keystrokes. The combination varies by maker, so look along the F1 to F12 row for a key with a keyboard icon before assuming the keyboard has died.</p>
+
+  <h2>Two tests that settle hardware vs software</h2>
+  <p>Before reinstalling anything, run both tests. Together they take a few minutes, and their combination decides where the rest of the work goes. Set up a fallback first so the laptop stays usable while testing: press Win + Ctrl + O for the on-screen keyboard, or plug in any USB keyboard.</p>
+  <ol>
+    <li><strong>The USB keyboard test.</strong> Plug in an external keyboard and type in a plain document. If the external keyboard types normally, the USB ports and the Windows input stack are fine, and the problem is isolated to the built-in keyboard or its own driver. If the external keyboard misbehaves the same way, the fault is system level, and replacing the built-in keyboard will not fix it.</li>
+    <li><strong>The BIOS test.</strong> Restart the laptop and press the setup key shown at startup (F2, Delete, or Esc on many models). Try the arrow keys in the setup screens. Keys that work in BIOS but fail in Windows put the fault in Windows. Keys that are dead in BIOS too put the fault in the keyboard or its cable.</li>
+  </ol>
+  <table>
+    <tr><th>USB keyboard</th><th>BIOS test</th><th>Verdict</th></tr>
+    <tr><td>Works</td><td>Keys work in BIOS</td><td>Windows side: accessibility settings, layout, or the keyboard driver</td></tr>
+    <tr><td>Works</td><td>Keys dead in BIOS</td><td>Built-in keyboard or its ribbon cable</td></tr>
+    <tr><td>Fails the same way</td><td>Either result</td><td>System level: settings or input software, not the keyboard hardware</td></tr>
+  </table>
+
+  <h2>Fixes in the order the pattern dictates</h2>
+  <p>Work the branch your pattern and tests selected, in this order:</p>
+  <ol>
+    <li><strong>Clean first, for single keys and clusters.</strong> Debris is the most common reason individual keys stop responding. Power the laptop off, then use short bursts of compressed air between the keys and wipe the surface with a soft cloth. Retest before opening anything.</li>
+    <li><strong>Turn off Filter Keys and Sticky Keys, for beeps, long presses, repeats and drops.</strong> Open Settings, then Accessibility, then Keyboard, and switch both off. Filter Keys ignores brief or repeated keystrokes by design, which reads exactly like a failing keyboard.</li>
+    <li><strong>Fix the layout, for wrong characters.</strong> Press Windows + Space to switch the active layout, check the language indicator in the taskbar, and confirm Num Lock is off if letters are typing numbers.</li>
+    <li><strong>Reinstall the keyboard driver, for whole keyboard failures on the Windows branch.</strong> Open Device Manager, expand Keyboards, and update the driver. If updating changes nothing, uninstall every entry under Keyboards, including hidden ones, and restart so Windows reinstalls them. If the failure began right after a Windows update, roll the driver back instead.</li>
+    <li><strong>Drain residual power, for a keyboard that died suddenly and completely.</strong> Shut down fully rather than restarting, unplug the charger, remove the battery if it comes out, hold the power button for about 30 seconds, then reassemble and start up.</li>
+  </ol>
+
+  <h2>The spill branch: fresh vs days old</h2>
+  <p>Liquid changes the order of operations, and timing changes the odds. A spill that just happened calls for one move before any testing: power off now, unplug, and let the machine dry. Every minute of powered use with liquid under the keys spreads the damage along the matrix.</p>
+  <p>A spill from days ago is a different case, especially a sugary drink that was wiped off the surface and kept in use. The sugar crystallises under the keys and binds rows of switches together, and the recovery odds at that point are very low. Cleaning rarely reverses it. The honest answer for a days old sugary spill with scattered or row failures is a replacement keyboard, which runs around $50 in parts for many models, plus fitting. That figure is a guide from repair writing, not a quote: check the price against your exact model before ordering, using the part number on the old keyboard.</p>
+
+  <h2>When the keyboard itself is the answer</h2>
+  <p>Replace the keyboard when the evidence has converged: the USB test isolates the fault to the built-in unit, the keys are dead in BIOS, cleaning changed nothing, and the pattern is a row, a cluster, or spill damage. On many older laptops the keyboard is a separate part held by screws or clips under the top cover, and the ribbon cable that causes row failures is part of the same job, so reseat the cable before ordering if the model opens easily. Where the keyboard is built into the top case, the part costs more and the job is longer, and a repair shop quote is worth comparing against the laptop's remaining value.</p>
+
+  <h2>What success looks like</h2>
+  <p>The fix is complete when every key on the board has been pressed once in a plain document and produced the right character, including the rows and clusters that failed at the start; the function row behaves as its Fn setting says it should; and the result survives a restart and a sleep and wake cycle. If one key still fails after cleaning and the rest of the board is sound, record which key it is and decide with open eyes: a single dead key on a homework machine may be a livable fault, while a dead row never is.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Laptop Revival, practical guides for extending the life of aging laptops. Content is for information only, not professional repair advice.</p>
+    <p class="safety-note">Safety first: unplug the laptop and remove the battery where possible before opening it. Back up your data before any upgrade, never force connectors, and stop if something resists, a repair shop can finish the job.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

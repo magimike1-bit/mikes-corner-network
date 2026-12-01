@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop Screen Flickering or Showing Lines: Three Tests First | Old Laptop Revival</title>
+<meta name="description" content="Flicker usually starts at the driver, fixed lines usually end at the panel. Three tests (BIOS, external monitor, lid movement) plus Microsoft's Task Manager test, run in order, before any part is replaced.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Old Laptop Revival</a>
+    <p class="tagline">That dusty laptop in the closet still has life in it</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Laptop screen flickering or showing lines: three tests before any part is replaced</h1>
+  <p class="meta">Troubleshooting &middot; 9 min read</p>
+
+  <p>The repeated claim goes like this: a flickering screen means the screen is dying, so start shopping for a panel. Checked against the support pages, that claim mostly fails. Microsoft states that screen flickering in Windows 11 is usually caused by a display driver issue or an incompatible app, both free to fix. Repair write-ups put the common causes in the same order: driver corruption after updates, a damaged display cable near the hinge, and only then a failing panel. Flicker and lines are also not the same symptom. Flicker is a brightness or image stability problem that often lives in software. A fixed line that never moves is a physical defect in the display path. Three tests, run in order, separate the two before any money moves.</p>
+
+  <h2>Test one: the BIOS screen</h2>
+  <p>Restart the laptop and enter the BIOS or UEFI setup using the key the maker specifies, then simply watch the screen for a minute. Windows has not loaded yet, so nothing in this test can be a Windows driver or app.</p>
+  <ol>
+    <li><strong>Flicker or lines already present in BIOS:</strong> a Windows only software cause becomes much less likely. The fault sits in the physical display path, which runs from the graphics hardware through the motherboard and the eDP display cable to the panel. Intel's own guidance for flickering laptops starts with this same BIOS check, and advises contacting the manufacturer if the flicker is present there.</li>
+    <li><strong>Clean picture in BIOS, flicker only after Windows starts:</strong> the panel and cable have passed their first test. Stay on the software branch and go to the Task Manager test below after the remaining two hardware tests confirm it.</li>
+  </ol>
+
+  <h2>Test two: an external monitor</h2>
+  <p>Connect a known good external display or TV over HDMI or DisplayPort, mirror the picture, and compare the two screens side by side for a few minutes of normal use.</p>
+  <ol>
+    <li><strong>Laptop screen faulty, external display clean:</strong> the graphics hardware is producing a good picture, so the built-in display path is the suspect: the eDP cable, its connector, or the panel itself.</li>
+    <li><strong>Both displays show the same flicker or artifacts:</strong> the fault is upstream of the panel, in the driver, the graphics hardware, or the motherboard. A replacement panel cannot fix this branch.</li>
+  </ol>
+  <p>The external monitor earns a second keep here: if the built-in screen is too unstable to read, work from the external display while running the software fixes.</p>
+
+  <h2>Test three: move the lid</h2>
+  <p>With the laptop running and a picture on screen, move the lid slowly through its normal range, roughly from 45 degrees toward 120 degrees, without forcing the hinge or flexing the screen itself. Watch for the artifact changing at particular angles: lines appearing or vanishing, brightness jumping, flicker starting or stopping. The display cable runs through the hinge and flexes on every open and close, so a fault that answers to lid position points at the cable or its connector. A cable fault also explains the classic pattern of a screen that is fine on a desk and fails after the laptop has been carried somewhere.</p>
+
+  <table>
+    <tr><th>BIOS</th><th>External monitor</th><th>Lid movement</th><th>Verdict</th></tr>
+    <tr><td>Clean</td><td>Clean</td><td>No change</td><td>Software branch: driver or app, use the Task Manager test</td></tr>
+    <tr><td>Faulty</td><td>Clean</td><td>Changes the fault</td><td>Display cable or connector at the hinge</td></tr>
+    <tr><td>Faulty</td><td>Clean</td><td>No change</td><td>Panel itself, especially with fixed lines</td></tr>
+    <tr><td>Faulty</td><td>Faulty too</td><td>Either</td><td>Graphics hardware or driver corruption deep enough to show before Windows; driver reinstall first, then hardware diagnosis</td></tr>
+  </table>
+
+  <h2>The Windows-only branch: Microsoft's Task Manager test</h2>
+  <p>When the tests point at software, Microsoft's own test splits the branch in under a minute:</p>
+  <ol>
+    <li><strong>Reset the graphics driver first.</strong> Press Windows logo key + Ctrl + Shift + B. A brief flash or beep is normal. If the flicker continues, restart the laptop.</li>
+    <li><strong>Open Task Manager while the flicker is happening</strong> with Ctrl + Shift + Esc. If Task Manager flickers along with everything else, a display driver is probably causing the problem. If Task Manager stays steady while the rest of the screen flickers, an incompatible app is probably causing it.</li>
+    <li><strong>Driver branch:</strong> if Windows Update recently changed the device, roll the driver back. Open Device Manager, expand Display adapters, right-click the adapter, choose Properties, open the Driver tab, and select Roll Back Driver. Restart and retest. If rollback is unavailable or changes nothing, update the driver, and after that uninstall the device from the same Driver tab and restart so Windows reinstalls it. Rolling back and uninstalling need administrator privileges.</li>
+    <li><strong>App branch:</strong> update or uninstall recently added or updated applications one at a time, restarting after each change, until the flicker stops.</li>
+    <li><strong>One more software suspect for battery only flicker:</strong> repair matrices list panel self refresh under power settings for flicker that appears only on battery power. Disable it in the graphics settings and retest on battery before suspecting hardware.</li>
+  </ol>
+  <p>If the screen is too hard to read to work through these steps, Microsoft notes the PC may need to start in safe mode first.</p>
+
+  <h2>Lines are a different verdict</h2>
+  <p>Fixed lines behave differently from flicker, and they should not be run through the driver branch for long. A horizontal or vertical line that sits in the same place in BIOS, on every background, and at every lid angle has passed no test that software can explain: the repair matrix answer for permanent horizontal lines is to test a replacement panel. Lines that change with lid angle belong to the cable branch instead. Lines that appear on the external monitor too belong upstream, with the graphics hardware. Naming which of the three the line belongs to is the whole diagnosis; the part order follows from it.</p>
+
+  <h2>What success looks like</h2>
+  <p>The job is done when the verdict came from the tests rather than from a guess: the BIOS result, the external monitor result, and the lid result are each known and written down; the fix applied matches the branch those results selected; and the screen then runs clean through a restart, a sleep and wake cycle, and a full sweep of lid movement. A flicker that returns only under one condition, on battery, in one app, after updates, is not a failed repair: it is the next test result, and it narrows the branch further.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Laptop Revival, practical guides for extending the life of aging laptops. Content is for information only, not professional repair advice.</p>
+    <p class="safety-note">Safety first: unplug the laptop and remove the battery where possible before opening it. Back up your data before any upgrade, never force connectors, and stop if something resists, a repair shop can finish the job.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

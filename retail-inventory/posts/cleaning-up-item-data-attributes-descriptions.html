@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleaning Up Item Data: Attributes Out of Descriptions | Retail Inventory Management</title>
+<meta name="description" content="A small shop item data cleanup that starts from the shop floor record: write the one page standard, audit six dimensions on a spreadsheet, move trapped attributes out of descriptions, and stop at the value line.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Retail Inventory Management</a>
+    <p class="tagline">Practical inventory habits for independent retailers</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Cleaning up item data: attributes out of descriptions, one standard, fixed in value order</h1>
+  <p class="meta">Systems &amp; records &middot; 9 min read</p>
+
+  <p>Clean item data is the most useful thing anyone can hand a shop, because no process and no system can fix what the records do not know. That is the whole case for this cleanup in one sentence, and it is a shop floor case, not a website case. Most cleanup guides are written for online catalogues, where dirty data breaks search filters and product feeds. In a physical shop the same dirty records break the stock count, the reorder report, the price change run, and every attempt to reuse an item template for a similar product. This guide runs the cleanup from the record outward: one page of standard, one spreadsheet audit, one rule applied item by item, and a stop rule so the project ends.</p>
+
+  <h2>Step one: write the one page standard</h2>
+  <p>Every audit method agrees on the order: the standard comes first, before a single product is examined, because there is nothing to audit against until good is written down. One page is enough. For each field the shop keeps, the standard states what belongs there and in what form:</p>
+  <table>
+    <tr><th>Field</th><th>The standard, stated plainly</th></tr>
+    <tr><td>Description</td><td>What the item is, in the shop's own naming pattern. No colour, size, season, or material facts living here; those are attributes</td></tr>
+    <tr><td>Attributes</td><td>Colour, size, season, material, and any fact the shop reports or filters by, each in its own field with one spelling per value</td></tr>
+    <tr><td>Identifier</td><td>One SKU per item, one barcode that scans to it; no identifier shared, none reused after an item is deleted</td></tr>
+    <tr><td>Price and cost</td><td>Numbers only, in the field, current; no prices typed inside descriptions or notes</td></tr>
+    <tr><td>Category</td><td>One home category per item, from the shop's fixed list, never a free typed variant of an existing one</td></tr>
+  </table>
+  <p>Unknown data stays out until it is cleaned up. A value nobody can verify does not get typed in to fill a gap, because a guessed attribute costs more downstream than an empty one: the empty field is visibly unfinished, while the guess is quietly wrong in every report that uses it.</p>
+
+  <h2>The audit: six dimensions, one spreadsheet</h2>
+  <p>Export the item list to a spreadsheet in the same layout the system imports, so fixes can go back in bulk, matched by SKU, in update-only mode. Then score the catalogue against the six dimensions the audit literature uses:</p>
+  <ol>
+    <li><strong>Completeness:</strong> which fields are empty, counted per field. A field filled on 40 percent of records is a standard nobody follows, not 60 percent of a data problem.</li>
+    <li><strong>Accuracy:</strong> sampled records checked against the physical item on the shelf. The shelf is the authority; the record is the claim.</li>
+    <li><strong>Consistency:</strong> the same value written different ways. Count distinct values per attribute; Grey, gray, and GRY in one colour field is the classic shape of this failure.</li>
+    <li><strong>Uniqueness:</strong> the same item existing twice under different SKUs, usually with slightly different descriptions.</li>
+    <li><strong>Validity:</strong> values that break the field's own rules, such as a price carrying a currency symbol, or negative stock on a stocked item.</li>
+    <li><strong>Trapped attributes:</strong> facts the standard assigns to attribute fields found sitting in description text instead. Search descriptions for colour words, sizes, and season words, and count the hits. This is the audit row the general guides omit, and in most small shops it is the longest one.</li>
+  </ol>
+  <p>Back up the export before any fix is applied, and profile before changing anything. The audit numbers decide the fix order; fixing first and measuring later is how a cleanup becomes a second mess layered over the first.</p>
+
+  <h2>The attribute rule, applied</h2>
+  <p>The rule is one line: if a fact about an item is black, or summer season, it does not go in the description, it goes in an attribute. Applied record by record, the work is mechanical. Read the description, lift each trapped fact into its attribute field in the standard spelling, and leave the description carrying only what the item is. The payoff is concrete, not cosmetic. Reporting by colour or season becomes possible at all, because a report can group an attribute field and cannot group a sentence. Item templates become reusable, because the next similar item copies a clean record and changes the attributes, instead of inheriting the last item's colour buried in its text. And receiving gets faster, because the checker compares the delivery against fields, not prose.</p>
+
+  <h2>Fix in value order, with a backup first</h2>
+  <p>Repair guides for large catalogues start from a prioritised list rather than the whole catalogue, and the same order serves a small shop: identifiers first, because a wrong or duplicated SKU poisons every later fix; then the best sellers and the records customers and staff trip over; then trapped attributes in the active range; then consistency passes on the values those fixes created. Apply corrections in the spreadsheet, import in update-only mode matched by SKU, and recheck a sample of corrected records on the shelf and at the till before the next batch. A fix that has not been rechecked is a hope, not a repair.</p>
+
+  <h2>The stop rule: hold the standard at receiving</h2>
+  <p>Cleanup projects fail by never ending. Set the stop line in advance: when the active range, the items the shop currently stocks and sells, passes the audit, bulk fixing stops. Records for discontinued lines stay as they are, marked by their status, and the effort moves to the receiving desk, where every new item is created against the one page standard at the moment it first enters the system. That is where clean data is actually made. A shop that holds the standard at receiving never needs this project again; a shop that only cleans, and keeps receiving the old way, will be cleaning again within the year.</p>
+
+  <h2>What success looks like</h2>
+  <p>The cleanup is done when a sample of active records, checked against the physical shelf, matches on description, attributes, price, and identifier; a colour or season report groups cleanly with one spelling per value; a new item can be templated from an existing record without editing facts out of its description; and the receiving checklist carries the standard, so the next delivery is where the quality is kept. Anything less is a tidier version of the same problem.</p>
+  <p><em>General information on retail record keeping, not professional advice. Audit dimensions and repair sequencing are attributed to the published methods named in the text.</em></p>
+
+  <p>— Sterling Cole, Money Writer — Earning Desk</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Retail Inventory Management, practical guidance for independent retailers. Content is for information only, not professional advice.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

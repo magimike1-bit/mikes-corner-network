@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remapping Caps Lock: Which Key Should It Become? | Typing 101</title>
+<meta name="description" content="Caps Lock sits under your strongest idle finger and does almost nothing. Count your own key use to pick its new job, compare PowerToys, SharpKeys and macOS Modifier Keys on persistence, and retrain the pinky with a measured test.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Typing 101</a><p class="tagline">Learn to touch type the right way, no apps to buy, no magic required</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a>
+<h1>Remapping Caps Lock: Which Key Should It Become?</h1>
+<p class="meta">Settings &middot; Published 2026-12-02 &middot; Last updated 2026-12-02</p>
+<p><strong>The verdict, up top.</strong> Remap Caps Lock. It is the best placed wasted key on the board: home row height, under the left pinky, one step from the A key your finger already owns. For most touch typists the right new job is Backspace, because corrections are the one high frequency action that currently costs a full hand lift to the top row. Shortcut heavy users should take Control instead. Modal editor users should take Escape. If your only complaint is accidental capitals, No Action is the honest answer and the other three are decoration. Which one is yours is not a matter of taste. It is a count, and the count takes one working day.</p>
+<h2>Count first: which key your pinky should inherit</h2>
+<p>Tool guides skip this step and jump to installation, which is why so many remaps get reverted within a week: the reader copied someone else's answer to a question about their own typing. Your typing is measurable. For one normal day, keep a tally in three columns while you work, or review a document you typed and count the evidence in it.</p>
+<ol>
+<li><strong>Corrections.</strong> Every time you press Backspace, make a mark. If your editor shows a revision history or you can search a draft for deleted text, that works too. A day of ordinary writing and email usually produces a count in the hundreds for anyone who composes at the keyboard.</li>
+<li><strong>Control combinations.</strong> Count the Ctrl or Command shortcuts you actually use: copy, paste, save, find, undo, bold. If most of your day is navigation and shortcuts rather than prose, this column wins.</li>
+<li><strong>Escape presses.</strong> Count dialog dismissals, mode exits and cancelled selections. This column is small for prose writers and large for anyone living in a modal editor or a terminal.</li>
+</ol>
+<p>The largest column is your remap target. Ties go to Backspace, because a correction interrupts a sentence in progress, while a shortcut usually starts a new action anyway. That is the whole decision framework, and it takes the question out of the realm of forum arguments. One caution before you commit: remapping orphans the original key. Microsoft's documentation uses exactly that term, orphaning, for a key that has been mapped away so nothing on the board produces it any more, and Keyboard Manager warns you when it happens. If you genuinely use Caps Lock, for transcribing shouted testimony or filling in forms that demand it, keep a route back: a second mapping, the on-screen keyboard, or No Action instead of a new job.</p>
+<h2>The tools, compared on the three things that matter after day one</h2>
+<p>Every remapping guide lists the same tools. What differs between them, and what decides whether your remap is still working in a month, is persistence, scope, and how you undo it. Verified against the official documentation and the tool references, the comparison is this:</p>
+<table><caption>Remap routes compared</caption><thead><tr><th>Route</th><th>Stays active</th><th>Scope</th><th>Undo</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>PowerToys Keyboard Manager (Windows)</td><td>Only while PowerToys runs in the background</td><td>Global, or per app by process name</td><td>Delete the mapping, or close PowerToys</td><td>Dead on password and sign-in screens; one mapping set for every keyboard</td></tr>
+<tr><td>SharpKeys (Windows)</td><td>Written into the registry, survives restarts, no background app</td><td>Global, key to key only</td><td>Delete the mapping, write to registry, restart</td><td>No shortcuts, no per app rules; changes need a restart to apply</td></tr>
+<tr><td>macOS Modifier Keys (built in)</td><td>System setting, nothing to run</td><td>Modifier keys only, set per keyboard</td><td>Restore Defaults button</td><td>Cannot make Caps Lock into Backspace; modifiers only</td></tr>
+<tr><td>Karabiner-Elements (Mac)</td><td>Background utility</td><td>Any key, per keyboard, with complex rules</td><td>Remove the modification</td><td>More moving parts than the built in panel; use it only when the panel cannot do the job</td></tr>
+</tbody></table>
+<p>Three cells in that table are the ones readers get bitten by, so here they are in prose. Microsoft states that Keyboard Manager does not work on any password screen, including sign-in, so a Caps Lock remap will not be there when you log in; a registry remap through SharpKeys is, because it is loaded by the system itself. Microsoft also states that PowerToys cannot apply different mappings to different keyboards, because Windows gives it no way to tell which device a keystroke came from. Laptop at a desk with an external board, the remap follows you to both, like it or not. And on the Mac, Apple's own panel is per keyboard, which cuts the other way: set Caps Lock to Control for your external board and the laptop's built in keyboard keeps its original behaviour until you set it too.</p>
+<h2>Set it up on Windows with PowerToys</h2>
+<ol>
+<li><strong>Install PowerToys and open its Settings.</strong> Go to the Keyboard Manager tab and make sure it is enabled. Microsoft's documentation is blunt about the condition: Keyboard Manager must be enabled with PowerToys running in the background, or remapped keys stop applying.</li>
+<li><strong>Select Remap a key, then Add key remapping.</strong> A fresh install shows no predefined mappings.</li>
+<li><strong>In the Select column, choose Caps Lock.</strong> Use the drop down, or press Select and type the key.</li>
+<li><strong>In the To send column, choose your counted winner:</strong> Backspace, Ctrl, or Esc. To swap two keys rather than orphan one, add a second remapping in the opposite direction.</li>
+<li><strong>Optionally set a Target app</strong> if the remap should live in one program only. Keyboard Manager targets apps by process name, not display name, so Word is winword.exe and Chrome is chrome.exe.</li>
+<li><strong>Press OK and type.</strong> No restart is needed; Microsoft documents that remapping takes effect immediately on pressing OK.</li>
+</ol>
+<p>Two limits belong in the same breath as the steps. The Fn key cannot be remapped in most cases, and Win+L and Ctrl+Alt+Del are reserved by Windows and cannot be remapped at all, so do not build a plan on moving those. And if a remapped key seems dead inside one program that runs as administrator, that is documented behaviour too: run PowerToys as administrator, or accept the gap in that one app.</p>
+<h2>Set it up on a Mac: built in first, Karabiner only if needed</h2>
+<p>If your counted winner is Control, or your goal is simply to silence Caps Lock, macOS does the job with no download. Apple's documented path is: Apple menu, System Settings, Keyboard in the sidebar, then Keyboard Shortcuts, then Modifier Keys in the sidebar. For the Caps Lock pop-up menu, choose Control, or choose No Action to disable the key outright. Apple's own example for this panel is precisely the Caps Lock to Control swap. Select the keyboard you mean to change at the top of the panel if more than one is connected, and know that Restore Defaults returns everything to the original settings in one click, which makes this the safest remap in the article to try.</p>
+<p>The built in panel has a hard boundary: it reassigns modifier keys only. Caps Lock can become Control, Option, Command or nothing, but it cannot become Backspace or Escape, because those are not modifiers. If your count said Backspace or Escape, that is the point where Karabiner-Elements earns its install: its Simple Modifications handle basic key swaps per keyboard, and its Complex Modifications handle shortcut level rules. Install it only for a job the system panel cannot do, and keep the built in panel as your undo route for everything else.</p>
+<h2>Retrain the pinky, and measure whether it worked</h2>
+<p>A remap is a motor change, and motor changes are not finished when the dialog closes. For the first days your pinky will press the new key expecting the old result, and will also keep travelling to the top row for Backspace out of habit. Do not judge the remap by that week. Judge it by a count:</p>
+<ol>
+<li><strong>Pick a fixed passage of about 200 words</strong> that includes capitals, punctuation and at least a few deliberate errors to correct.</li>
+<li><strong>Type it on the old layout and note two numbers:</strong> total time, and every reach to the top row for Backspace or Escape.</li>
+<li><strong>Type the same passage daily for a week on the new layout.</strong> Count misfires, meaning presses of Caps Lock that expected the old behaviour, alongside the time.</li>
+<li><strong>On day seven, compare.</strong> Keep the remap if misfires have fallen to near zero and the passage time is at or under the old layout. Revert if misfires are flat, because a week of daily practice is enough evidence that this particular swap fights your habits rather than serving them.</li>
+</ol>
+<p><strong>What success looks like:</strong> corrections happen from the home row without a glance or a hand lift, the passage test matches your old time with no misfires, and you can state in one sentence which tool holds the remap and how to undo it.</p>
+<h2>Bottom line</h2>
+<p>Count for a day, then commit. Backspace for writers and editors, Control for shortcut driven work, Escape for modal tools, No Action for anyone whose only problem is the occasional accidental shout. On Windows, take PowerToys for a reversible trial and SharpKeys only when you need the remap on the sign-in screen. On a Mac, take the built in panel whenever it can do the job. The key was never the point. The point is that the best seat on the keyboard should hold the job you do most, and now you have the count that proves which job that is.</p>
+<p>— Dex Carter, Tech Writer</p>
+<p><a href="/">Back to all guides &rarr;</a></p></main>
+<footer class="site-footer"><div class="wrap"><p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p><p>Typing 101, practical touch-typing lessons for beginners. Content is for general information only.</p><p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p></div></footer></body></html>

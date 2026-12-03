@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NVMe Critical Warning Bits Decoded: What Each Value Means and How Fast to Act | Hard Drive Health</title>
+<meta name="description" content="A nonzero NVMe critical warning is not one alarm. Decode the hex byte bit by bit, grade each bit by urgency, and confirm the verdict with available spare, percentage used, and media errors.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Hard Drive Health</a><p class="tagline">Catch drive problems early, back up like you mean it</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/posts/the-3-2-1-backup-rule.html">The 3-2-1 backup rule</a><a href="/backup-planner.html">Backup planner</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a><h1>NVMe critical warning bits decoded: what each value means and how fast to act</h1><p class="meta">Drive monitoring &middot; Published 2026-12-03 &middot; Last updated 2026-12-03</p><figure class="post-figure">
+  <img class="post-image" src="../images/nvme-critical-warning-bits-decoded.jpg" alt="Flat illustration of an NVMe drive beside a magnifying glass and an amber warning sign" loading="lazy" width="1200" height="400">
+  <figcaption>The health log byte, inspected: one drive, one warning, six possible meanings.</figcaption>
+</figure>
+
+
+<p>The common reading of a nonzero critical warning is wrong in both directions. Some people panic at any value that is not 0x00, and others shrug because the computer still boots. The field is a bitmask, a single byte in the NVMe SMART and health information log where each bit is an independent condition with its own severity (Kingston SSD SMART attribute details). A value of 0x02 can be a cooling problem that clears. A value of 0x08 means the drive has placed its media in read only mode and will not accept writes again. Treating those two as the same alarm wastes either money or data.</p>
+<h2>The six bits, decoded</h2>
+<p>The definitions below follow the NVMe specification as published in Kingston's SMART attribute document and the decoding tables used by current monitoring guides. Bits can combine, so read the hex value as a sum: 0x09 is bit 0 plus bit 3, two conditions at once.</p>
+<table>
+<thead><tr><th>Bit</th><th>Hex</th><th>What the controller is reporting</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0x01</td><td>Available spare capacity has fallen below the threshold the maker set</td></tr>
+<tr><td>1</td><td>0x02</td><td>A temperature is above an over temperature threshold, or below an under temperature one</td></tr>
+<tr><td>2</td><td>0x04</td><td>NVM subsystem reliability has been degraded by significant media related errors or an internal error</td></tr>
+<tr><td>3</td><td>0x08</td><td>All media has been placed in read only mode</td></tr>
+<tr><td>4</td><td>0x10</td><td>The volatile memory backup device has failed, on drives that have one</td></tr>
+<tr><td>5</td><td>0x20</td><td>A persistent memory region is read only or unreliable, on drives that have one</td></tr>
+</tbody>
+</table>
+<p>One detail in the specification matters for how you react: the bits represent the current associated state and are not persistent (Kingston). A temperature bit can clear when the drive cools. A read only bit describes a state the drive does not come back from in normal use, which is why the same byte holds both a maybe and a certainty.</p>
+<h2>Urgency tiers: copy now, replace soon, check the cooling</h2>
+<p><strong>Copy now.</strong> Bit 3 (0x08) is the emergency. The drive still reads, and that reading window is the recovery window: copy the data off in priority order before anything else, because writes already fail and the condition is a data protection state, not a glitch. Bit 2 (0x04) joins this tier when media errors are also rising, covered below.</p>
+<p><strong>Replace soon.</strong> Bit 0 (0x01) means the spare pool the drive uses to replace worn or failed blocks has dropped under its threshold. The drive still works, and nothing about the bit says tonight is the night. It says the reserve is nearly spent, so the correct move is a current backup, a replacement ordered, and a swap scheduled on your timing rather than the drive's.</p>
+<p><strong>Check the cooling first.</strong> Bit 1 (0x02) alone is the most likely false alarm in the byte. A long backup run in a warm case can trip it, and it can clear. Check airflow, a detached heatsink, and dust before pricing a replacement, then read the value again under normal load. If it stays set, or the drive spends growing time at critical temperature, it stops being a cooling note and becomes a replacement signal.</p>
+<p><strong>Note it, then decide.</strong> Bit 4 (0x10) means the backup device that protects in flight writes during a power loss has failed. The drive performs normally, but a sudden power cut now carries more risk, which matters most on a desktop with no battery backup. Bit 5 (0x20) matters only if the drive's persistent memory region is actually in use, which is rare outside specific server hardware.</p>
+<h2>The companion fields that confirm the verdict</h2>
+<p>The byte never travels alone, and three neighbouring fields turn a guess into a decision. <strong>Available spare</strong> is a normalized percentage of remaining spare capacity, and the log also carries the threshold it is compared against (Kingston). Spare sitting at or below that threshold, or falling between two readings a month apart, confirms bit 0. <strong>Percentage used</strong> is the controller's vendor specific estimate of the life the subsystem has consumed. It is an estimate, not a meter, and makers scale it differently, so use it as supporting evidence rather than the verdict itself.</p>
+<p><strong>Media errors</strong> is the tiebreaker for bit 2. The count records unrecovered data integrity errors, and the reading that matters is whether it grows between checks. A reliability bit with a media error count frozen at its old value is a note in the log. The same bit with a count that climbs week over week is a drive actively degrading, and it belongs in the copy now tier whatever the calendar says.</p>
+<p>Because SSDs fail silently compared with the clicking and grinding older drives announced themselves with, these log fields are the warning system now. A monitoring tool that reads the health log on a schedule is what replaces listening to the drive, and a dated note of each reading is what turns one alarming byte into a trend you can judge.</p>
+<h2>How to read the byte on your machine</h2>
+<ol>
+<li>On Linux, run <code>sudo nvme smart-log /dev/nvme0</code> and find the <code>critical_warning</code> line near the top of the output; the same log is available through smartctl on systems that use it.</li>
+<li>On Windows, open your drive health tool of choice and find the health log summary; tools differ in layout, but the critical warning value and the spare and percentage used fields come from the same standard log page on every NVMe drive.</li>
+<li>Write down four numbers with today's date: the critical warning hex value, available spare, percentage used, and media errors.</li>
+<li>Decode the hex value against the table above, bit by bit, and place each set bit in its urgency tier.</li>
+<li>If any bit sits in the copy now tier, back up before you troubleshoot anything else.</li>
+</ol>
+<p><strong>What success looks like:</strong> a dated record of the four fields, every set bit named and tiered, data copied off before any further testing when bit 3 is set or media errors are climbing, and a recheck date set for anything you decided to watch rather than replace.</p>
+<p>— Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Hard Drive Health, practical guides for everyday computer owners. Content is for information only, not professional advice. Back up your data regularly; for irreplaceable data on a failing drive, use a professional data-recovery service.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

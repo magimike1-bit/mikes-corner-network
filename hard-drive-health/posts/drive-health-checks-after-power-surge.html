@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>After a Power Surge: The Drive Health Checks to Run, in Order | Hard Drive Health</title>
+<meta name="description" content="Your drive came back after a surge. Before you trust it, run this ordered check: stop power cycling, copy first, then take a dated SMART baseline and read the counters the event left behind.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Hard Drive Health</a><p class="tagline">Catch drive problems early, back up like you mean it</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/posts/the-3-2-1-backup-rule.html">The 3-2-1 backup rule</a><a href="/backup-planner.html">Backup planner</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a><h1>After a power surge: the drive health checks to run, in order</h1><p class="meta">Drive monitoring &middot; Published 2026-12-03 &middot; Last updated 2026-12-03</p><figure class="post-figure">
+  <img class="post-image" src="../images/drive-health-checks-after-power-surge.jpg" alt="Flat illustration of a desktop and external drive under a storm cloud with a lightning bolt" loading="lazy" width="1200" height="800">
+  <figcaption>After the storm: the drive that came back still earns a full check.</figcaption>
+</figure>
+
+
+<p>The lights flickered, the computer died, and now, an hour later, the drive is back and everything looks normal. Is it fine? That is the question the recovery articles never answer, because they are written for drives that stayed dead. A drive that returns needs a different routine: a short, ordered check that separates a clean survivor from a drive quietly logging new errors, run once, in the right order, before you settle back into trusting it.</p>
+<h2>Did the surge actually reach the drive?</h2>
+<p>Start with the event, not the drive. Surge damage usually stops at the first component that cannot absorb it, and the chain runs from the outside in: the power adapter of an external drive, then the enclosure's USB bridge board, then the drive's own circuit board, where protection diodes are designed to sacrifice themselves against a spike (Prime Data Recovery). That layering is good news. It means a dead adapter or a blown protection diode can sit in front of perfectly healthy storage, and it also means a drive that came back may have taken no hit at all, because something upstream absorbed it.</p>
+<p>Note what you know before touching anything: whether the whole computer lost power or only the enclosure, whether anything else on the circuit failed, whether there was a burning smell or a visible mark, and how many times the drive has been powered since the event (Data Recovery Cases). Those four facts decide how careful the rest of this routine needs to be.</p>
+<h2>First rule: stop cycling the power</h2>
+<p>The single most damaging habit after a surge is repeated power on attempts to see if it works this time. If the surge reached the head assembly or its preamplifier, every spin up risks the heads contacting a surface they should float above, and recovery specialists are blunt about it: one power on try, and if the drive clicks, beeps or smells burnt, power it off and leave it off (MDRepairs). Never swap the circuit board from another drive as a test, either. A donor board can overwrite firmware information the original board holds, turning an electronics fault into a data loss.</p>
+<p>So the rule for a drive that came back is simple. It gets checked while it is up, once, thoroughly, and if anything in the check turns bad, it goes off and stays off until its data is safe.</p>
+<h2>Copy first, diagnose second</h2>
+<p>If the drive is readable, the first job is not a diagnostic. It is a copy, in priority order: irreplaceable files first, then everything else, to a different physical drive. Diagnostics stress a drive with reads and self tests, and a drive with marginal electronics deserves to spend its remaining good hours handing you your data, not proving a point. Recovery guidance makes the same ordering call for drives that behave normally after an event: preserve the data before running diagnostics (Data Recovery Cases).</p>
+<p>For an external drive that did not come back, remember the layers before concluding anything. A failed bridge board or adapter makes a healthy drive look dead, so one careful test of the bare drive on a direct connection, or of the enclosure with a known good adapter of the exact same voltage rating, is reasonable. Trying adapters of a different voltage is not; the wrong voltage is itself a surge.</p>
+<h2>The ordered health check</h2>
+<ol>
+<li><strong>Read the full SMART or NVMe health log and save it with today's date.</strong> Record the overall status, reallocated and pending sector counts on a hard drive, or available spare, percentage used and media errors on an NVMe drive. This dated snapshot is the baseline every later reading gets compared against.</li>
+<li><strong>Check the unsafe shutdown evidence.</strong> Drives count unclean power losses in their health data. A count that jumped by the number of times the power actually failed is expected bookkeeping. It confirms the drive saw the event; it is not damage by itself.</li>
+<li><strong>Look at the error log for entries from the event window.</strong> New read or write errors timestamped around the surge are the first real evidence the event reached the storage itself.</li>
+<li><strong>Run the file system check your operating system provides.</strong> A surge that cut power mid write corrupts file systems more often than hardware, and a clean repair here, with no new hardware errors in the log, points at a logical problem that is now fixed.</li>
+<li><strong>Run the drive's short self test, then the long one if the short passes.</strong> A self test failure, or new pending sectors appearing after it, moves the drive into the suspect tier below.</li>
+<li><strong>Schedule the comparison.</strong> Repeat step 1 in one week and again in one month. Identical numbers mean the baseline held.</li>
+</ol>
+<h2>Reading the results: survivor, suspect, or stop</h2>
+<table>
+<thead><tr><th>Pattern</th><th>Reading</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>Clean log, no new errors, counters stable at the one week and one month checks</td><td>Survivor. The event stopped upstream or the drive absorbed it without damage</td><td>Return to normal use and normal backup rhythm</td></tr>
+<tr><td>File system errors only, repaired cleanly, hardware log unchanged</td><td>Logical damage from the power cut, not a dying drive</td><td>Keep the dated baseline and the next scheduled comparison</td></tr>
+<tr><td>New pending or reallocated sectors, rising media errors, or a failed self test</td><td>Suspect. Degradation is active, whatever caused it</td><td>Keep it as a secondary copy only, plan the replacement, do not store the only copy of anything on it</td></tr>
+<tr><td>Clicking, beeping, burning smell, or the drive vanishing mid copy</td><td>Stop. Physical or electronics damage</td><td>Power off and leave it off; irreplaceable data goes to a professional recovery service, not another power on try</td></tr>
+</tbody>
+</table>
+<h2>Lowering the odds next time</h2>
+<p>Two habits do most of the work. The first is the backup itself, kept current enough that a surge is an inconvenience instead of a catastrophe; a drive that is one of two copies can be checked calmly. The second is power protection that is actually maintained, since a surge strip's protective components degrade each time they absorb an event and a strip that took a serious hit may now be passing spikes straight through. Replace a strip that visibly took the event, and let the dated health baseline you took today be the reference the next flicker gets judged against.</p>
+<p><strong>What success looks like:</strong> data copied before diagnostics, one dated health log saved as a baseline, the file system check and self tests completed, the drive honestly tiered as survivor, suspect or stop, and two comparison dates on the calendar.</p>
+<p>— Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Hard Drive Health, practical guides for everyday computer owners. Content is for information only, not professional advice. Back up your data regularly; for irreplaceable data on a failing drive, use a professional data-recovery service.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

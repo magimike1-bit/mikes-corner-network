@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DWPD vs TBW for Home SSDs: Turning a Datasheet Rating Into a Daily Write Budget | Hard Drive Health</title>
+<meta name="description" content="TBW and DWPD are the same endurance rating in two units. Convert any rating into gigabytes per day, measure your own writes from the SMART log, and read the result as a warranty yardstick, not a death date.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/">Hard Drive Health</a><p class="tagline">Catch drive problems early, back up like you mean it</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/posts/the-3-2-1-backup-rule.html">The 3-2-1 backup rule</a><a href="/backup-planner.html">Backup planner</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a><h1>DWPD vs TBW for home SSDs: turning a datasheet rating into a daily write budget</h1><p class="meta">Drive monitoring &middot; Published 2026-12-03 &middot; Last updated 2026-12-03</p><figure class="post-figure">
+  <img class="post-image" src="../images/dwpd-vs-tbw-consumer-ssd-math.jpg" alt="Flat illustration of a balance scale weighing stacks of data blocks beside a storage drive" loading="lazy" width="1200" height="800">
+  <figcaption>Endurance is a budget: the scale weighs total writes against daily writes.</figcaption>
+</figure>
+
+
+<p>TBW and DWPD are not two different ratings. They are one endurance rating expressed two ways. TBW, terabytes written, is the total amount of data the host is warranted to write over the drive's life rating. DWPD, drive writes per day, spreads that same total across the warranty as full drive fills per day. The conversion is one line of arithmetic, published by the storage industry association and repeated in every serious explainer: DWPD equals TBW divided by 365, times the warranty years, times the capacity in terabytes.</p>
+<h2>The conversion, with a desktop sized example</h2>
+<p>Take a common consumer rating as the worked example: a 1 TB drive rated at 600 TBW with a 5 year warranty. The daily budget is 600 divided by 365, divided by 5, divided by 1, which is about 0.33 TB a day, roughly 329 GB written every single day for five years. Run the same arithmetic the other way and the published conversion checks out: a 1 TB drive rated 600 TBW over a 3 year warranty works out to about 0.55 DWPD, the example used in lifespan guides to the rating.</p>
+<table>
+<thead><tr><th>Rating on the box</th><th>Warranty</th><th>Daily write budget</th></tr></thead>
+<tbody>
+<tr><td>600 TBW, 1 TB drive</td><td>5 years</td><td>About 329 GB per day</td></tr>
+<tr><td>600 TBW, 1 TB drive</td><td>3 years</td><td>About 548 GB per day</td></tr>
+<tr><td>300 TBW, 500 GB drive</td><td>5 years</td><td>About 164 GB per day</td></tr>
+</tbody>
+</table>
+<p>Two cautions belong with the table. Use decimal terabytes, the units makers and the JEDEC standards use, not the binary units your operating system reports. And notice what the second row shows: the same TBW over a shorter warranty is a larger daily budget, because DWPD is meaningless without the warranty duration and the workload behind the rating. A drive advertised on DWPD alone is hiding half the equation.</p>
+<h2>Measure your own daily writes</h2>
+<p>The budget only becomes useful against your real write volume, and the drive has been counting that for you. The NVMe health log carries a data units written counter, recorded in units of 512 bytes scaled by the controller, and SATA drives expose the same idea through their total writes attribute in a SMART tool. The procedure is the same either way:</p>
+<ol>
+<li>Open your health tool and record the total data written figure today, with the date.</li>
+<li>Use the computer normally for at least a week. A single day of game installs or a photo import is not a pattern.</li>
+<li>Record the figure again and subtract. Divide the difference by the days between readings. That is your real daily write volume.</li>
+<li>Divide the drive's TBW by your daily figure and by 365. That is how many years of your actual workload the rating covers.</li>
+</ol>
+<p>Most home machines land far under their budget. Ordinary desktop use writes a small fraction of 329 GB on a typical day, which is why consumer drives so often outlive the computers around them. The workloads that genuinely eat endurance are the write heavy ones: video editing scratch disks, virtual machines, large game libraries installed and deleted in rotation, and any drive pressed into service as a download or recording cache.</p>
+<h2>Warranty rating, wear estimate, failure: three different things</h2>
+<p>Confusion starts when three separate ideas get read as one countdown. The <strong>TBW rating</strong> is a warranty yardstick, the volume the maker stands behind under the rating's stated workload. Lifespan guides are explicit that it is a warranty endurance limit, not a shutdown point: a drive does not switch itself off the day the counter passes the number, and many drives write well past it.</p>
+<p>The <strong>percentage used</strong> figure in the health log is different again: the controller's own vendor specific estimate of how much of the subsystem's life has been consumed. It folds in more than raw writes, and makers scale it differently, so 40 percent on one brand is not the same evidence as 40 percent on another. Treat it as the drive's opinion, useful for trend, weak for cross brand comparison.</p>
+<p>Actual <strong>failure</strong> is the third thing, and it routinely ignores both numbers. Controllers, power components and firmware fail on their own schedules, sometimes on drives with almost no wear at all. That is why the endurance math answers a buying and planning question, how much writing headroom does this drive have for my workload, and never replaces the backup that covers the failures no counter predicts. Flash cells do wear with each program and erase cycle, so the rating is real physics. It is just not a calendar.</p>
+<p>One more variable sits under all of it: write amplification. The flash inside the drive receives more writes than the host sends, because the controller moves data around to manage blocks, and the ratio grows with small random writes across a nearly full drive. Your measured host writes are the number the TBW budget is counted in, so the comparison above is the right one. Just know that a chronically full drive spends its budget faster internally, which is a practical reason to leave free space on a write heavy drive.</p>
+<h2>How much endurance a home drive actually needs</h2>
+<p>Work backwards from your measurement, not forwards from the marketing. If your week of counting shows 20 GB a day, a 300 TBW rating covers about 41 years of that workload, and paying extra for a higher endurance tier buys nothing you will use. If it shows 400 GB a day, the same rating is gone in about 2 years, and the higher tier, or a drive rated in DWPD terms like the read intensive enterprise class at about 1 DWPD, becomes the honest purchase. The rating to compare is always TBW against your gigabytes per day. Everything else is the same number wearing a different unit.</p>
+<p><strong>What success looks like:</strong> two dated readings of your total writes at least a week apart, your daily average calculated from them, and the drive's TBW divided by that average, giving a years figure you can plan around, with a backup in place for the failures the math cannot see.</p>
+<p>— Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Hard Drive Health, practical guides for everyday computer owners. Content is for information only, not professional advice. Back up your data regularly; for irreplaceable data on a failing drive, use a professional data-recovery service.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

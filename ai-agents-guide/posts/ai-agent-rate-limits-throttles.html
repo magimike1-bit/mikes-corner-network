@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setting AI Agent Rate Limits and Throttles So One Run Cannot Flood Your Tools | Using AI Agents</title>
+<meta name="description" content="One requests per minute cap is not a brake system. Requests, tokens, and connections stop different failures, limits layer by tool, agent, and organisation, and retries can defeat every one of them.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Using AI Agents</a>
+    <p class="tagline">Plain-spoken guides for working with AI agents, no jargon required</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Setting AI Agent Rate Limits and Throttles So One Run Cannot Flood Your Tools</h1>
+  <p class="meta">Guides &middot; 8 min read</p>
+<p>The common belief goes like this: set a requests per minute cap on the agent, and flooding is solved. It is a tidy belief, and it fails in three places at once. A cap on requests does not cap tokens, so a loop can spend heavily while staying polite. A cap on requests does not cap concurrent connections, so long streaming calls can hold capacity that a request count never sees. And a cap applied in one place, to one identity, can be skipped, shared, or outrun by retries. Rate limiting an agent is a small system of limits, not a single number.</p>
+<p>The flood itself is not hypothetical in shape. One user prompt can fan out into dozens of tool calls and model invocations. A bad tool response, an ambiguous instruction, or a repeated attempt can call the same tool hundreds of times, with a growing context that makes each later call cost more tokens than the one before it. Retry logic built into a tool kit is meant for temporary failures. It is not a budget control, and treating it as one leaves the ceiling inside the reasoning of the very agent that needs restraining.</p>
+<h2>Three things to limit, not one</h2>
+<p>Gateway documentation makes the split concrete. Amazon Bedrock AgentCore Gateway rate limiting supports three metrics, and each stops a different failure.</p>
+<table><caption>The three limitable things, compared</caption><thead><tr><th>Metric</th><th>What it counts</th><th>What it stops</th><th>What it misses</th></tr></thead><tbody>
+<tr><td>Requests</td><td>Calls in a time window, across tool, model, and HTTP targets</td><td>Tool call loops and request floods</td><td>How much each call carries or spends</td></tr>
+<tr><td>Tokens</td><td>Input plus output tokens, on inference targets</td><td>Budget blowouts and expanding contexts</td><td>Calls to tools that are not model inference</td></tr>
+<tr><td>Connections</td><td>Concurrent open connections, held for the full duration of a call</td><td>Long streaming sessions tying up capacity</td><td>Short calls that flood by number rather than duration</td></tr>
+</tbody></table>
+<p>The connection row is the one most often skipped. A request that takes 50 milliseconds and a streaming request that takes 90 seconds each count as one request. The streaming one holds a connection for the whole 90 seconds. An agent setup that streams heavily can therefore exhaust connection capacity while its request rate looks modest. OpenAI measures its own limits in a matching vocabulary: requests per minute, requests per day, tokens per minute, and tokens per day, with a limit reached on whichever dimension occurs first. Two different providers counting in the same dimensions is a strong hint that the dimensions, not any one product, are the lesson.</p>
+<h2>Layers: where each limit belongs</h2>
+<p>A single global threshold has a second flaw. It cannot tell one run, one agent, or one noisy neighbour from the rest of the traffic. Practitioner guidance layers limits instead: per agent identity, per user and API key, per endpoint with tighter limits for expensive operations, and per organisation as the outer ceiling. Gateway limits express the same idea with dimension keys. Traffic is grouped into buckets by target name, tool name, model identifier, a tenant claim in the token, or an identity principal. An entry can name a specific value, or use a wildcard that gives each distinct value its own separate bucket. The most specific match wins, and multiple limits combine with AND, so a request must pass every applicable limit before it proceeds.</p>
+<p>Worked patterns from the gateway guidance show how small the useful set can be. A per tenant ceiling of 600 requests per minute gives each tenant its own bucket, so one tenant running a batch job cannot consume the shared quota and leave every other tenant facing throttling errors. A per tool pattern caps one named search tool at 20 calls per minute per user, with a wildcard of 60 per minute covering other tools, so a loop on a single tool is stopped at the lower number. A per model pattern pairs 60 requests per minute with 100,000 tokens per minute per user, because a request cap alone does not cap tokens when each looping call carries a bigger context than the last.</p>
+<p>One documented trap belongs in every setup checklist. If a request token does not contain the claim a limit is keyed on, the gateway skips that limit for that request instead of blocking it. A limit keyed on a tenant claim does nothing for traffic that arrives without that claim. The documented defence is a broader catch all limit underneath, keyed on something every request carries, so no traffic falls through a gap in the keying.</p>
+<h2>Retries: the limit you set against yourself</h2>
+<p>Throttling only works if the throttled side slows down. An agent that receives a 429 response and retries at once is not respecting a limit. It is arguing with it, at full speed, and adding its retry traffic to the flood.</p>
+<p>The correct handling is documented in two places that agree. OpenAI response headers include the limit and the remaining requests and tokens, the reset times, and a Retry After value described as the minimum number of seconds to wait before retrying a temporary rate limit error, when present. Practitioner guidance gives the same order of operations: treat 429 as a signal to slow down, follow Retry After if the response provides one, and if no interval is provided use bounded exponential backoff with jitter. The example sequence waits about 1 second, then 2 seconds, then 4 seconds, with some random variation, and stops after a small configured number of retries. An overall deadline applies as well, so retries cannot outlive the task they belong to.</p>
+<p>Two kinds of retry deserve a hard no. The first is retrying a response that waiting cannot fix. OpenAI notes that a hard spend limit causes affected requests to return a 429 error. Retrying that response does not restore spend, and a loop built to retry every 429 alike will spin on a request that will never succeed. A validation error sits in the same category: a temporary network error may be worth retrying, a request the service rejected as invalid is not made valid by repetition. The second is retrying a creating operation without protection. Repeating a call that creates a payment, an account, or an order can duplicate its effect. The documented safeguard is an idempotency key or another deduplication method for operations that may be repeated, so a retry is recognised as the same operation rather than a new one.</p>
+<h2>A decision framework for the smallest layered set</h2>
+<p>Most readers of this site run one agent, or a few, not a platform. The framework below keeps the layers that matter at that scale and names what each one is for, so a layer can be dropped knowingly rather than by omission.</p>
+<ul>
+<li><strong>One run flooding its tools?</strong> Set a per tool request cap and a per run step or tool count limit first. This is the loop case, and it is stopped by counting calls, not by watching spend.</li>
+<li><strong>One run spending too much?</strong> Add a token limit per run or per user. Requests can stay low while tokens climb, because context grows with every round.</li>
+<li><strong>Other users or tenants starved?</strong> Add a per identity bucket with a wildcard, plus an organisation wide ceiling above it. The bucket isolates the noisy source, the ceiling protects the shared quota.</li>
+<li><strong>Capacity held by long calls?</strong> Add a connection or concurrency cap. Request counts will not show this failure until it has already happened.</li>
+<li><strong>Retries amplifying every incident?</strong> Fix the retry policy before raising any limit: honour Retry After, bound the retry count, add jitter, and protect creating operations with idempotency keys.</li>
+<li><strong>Need an emergency stop?</strong> A gateway entry with a rate of 0 blocks every matching request. In the documented gateway it takes effect once the change propagates, which can take up to 30 seconds. That is a brake pedal, provided it was configured before it was needed.</li>
+</ul>
+<p>Per request controls complete the set, because a low request rate can still allow one request to consume excessive resources. Practitioner guidance lists maximum request and upload sizes, pagination and page size limits, bounds on query complexity and records returned, and limits on the number of tools or steps an agent can use in one task. A throttle that ignores the size of each request is a speed limit on a road with no weight limit.</p>
+<h2>Set the limits before the run: a short procedure</h2>
+<ol>
+<li><strong>Give the agent its own identity.</strong> Distinct identities for agents and workflows let limits, logs, and alerts target the source of traffic instead of a shared account.</li>
+<li><strong>Set the three metrics where the platform offers them.</strong> A request cap for loops, a token cap for spend, and a concurrency or connection cap for long calls.</li>
+<li><strong>Layer the buckets.</strong> Per tool at the bottom, per agent or user above it, and an overall ceiling at the top. Add a catch all limit keyed on something every request carries.</li>
+<li><strong>Tighten the expensive endpoints.</strong> Give costly operations, such as large exports or broad searches, a lower quota than ordinary lookups.</li>
+<li><strong>Write the retry policy down.</strong> Honour Retry After, otherwise back off at about 1, 2, then 4 seconds with jitter, stop after a small set number of attempts, and never retry spend limit or validation responses.</li>
+<li><strong>Test the brake.</strong> Simulate a burst and a looping call, confirm the limit fires, the agent slows instead of retrying harder, and an operator can identify and pause the responsible agent without disrupting unrelated users.</li>
+</ol>
+<p><strong>What success looks like:</strong> a normal run never touches a limit. A looping run stops at its per tool cap and reports the limit it hit. A throttled run waits for the interval it was given, retries a small number of times, and then stops with a clear record. And no single run, agent, or tenant can consume the shared quota while the others wait.</p>
+<p>Rate limiting is not a substitute for authentication or authorisation. It controls how much traffic reaches a service. It does not decide whether an agent should be allowed to reach a record or perform a sensitive action at all. That decision belongs to permissions, covered elsewhere on this site. The throttle is the brake. Permissions are the steering. A run needs both, and confusing one for the other leaves a well throttled agent free to do the wrong thing slowly.</p>
+<p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Using AI Agents, beginner guides to working with AI agents. Content is for information only; AI tools change quickly, so double-check anything time-sensitive.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

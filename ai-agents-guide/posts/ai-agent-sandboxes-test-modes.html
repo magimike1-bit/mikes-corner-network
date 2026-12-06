@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agent Sandboxes and Test Modes: Practising on Copies Before Live Data | Using AI Agents</title>
+<meta name="description" content="A sandbox is not one thing: one product blocks writes and echoes arguments, another feeds synthetic inputs while real actions still fire. What each mode blocks, the exceptions that still reach the real world, and a staged practise procedure.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Using AI Agents</a>
+    <p class="tagline">Plain-spoken guides for working with AI agents, no jargon required</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>AI Agent Sandboxes and Test Modes: Practising on Copies Before Live Data</h1>
+  <p class="meta">Guides &middot; 8 min read</p>
+<p>Yes, an agent can practise without touching live data, but only if the mode you pick actually blocks the calls that change things. That condition matters more than the label on the toggle. Products use the words sandbox and test mode for arrangements that do opposite things: one blocks writes and returns a fake acknowledgment, another feeds the agent invented inputs while its real actions still fire. Reading the label tells you nothing. Reading what the mode blocks, what it lets through, and what it records tells you everything you need before a practise run goes anywhere near a real customer, ticket, or inbox.</p>
+<p>Start with the direct answer in one line. Use a dry run to check wiring and arguments, use a sandbox or test tenant with disposable data to check how the agent handles real shaped outputs, and use a watched first live run to check the last mile. No single stage proves the next one. A run that passes a dry run has proved that the agent chose the right tool and filled the right fields. It has not proved that it can cope with what that tool sends back.</p>
+<h2>Sandbox means at least three different things</h2>
+<p>The first meaning is a dry run. In Ema, test mode runs the same workflow graph, the same agents, and the same model calls, but a call to an integration tool or a document write is stopped before it reaches the external system. The agent instead receives a static acknowledgment that echoes the tool name and the arguments it would have been called with. Nothing is created downstream. No ticket opens, no record changes, and no write lands in a document.</p>
+<p>The second meaning is synthetic inputs. HiveMQ Sandbox Mode runs the agent full loop against synthetic data instead of real data sources. The runtime replaces the parts that read from external sources, such as a broker, a database, an API, or a file, with a generator that produces plausible values based on variable name patterns. It does not even initialise the connections that only read. Cycles are marked as sandboxed, so they stay distinguishable from production cycles in the record.</p>
+<p>The third meaning is a separate place. A test tenant, a staging copy, or a sandbox instance of a connected app holds real shaped but disposable data. Writes are allowed there, then rolled back or thrown away. Practitioner testing guidance puts this third layer after a sandbox with recorded responses and after a dry run, because each layer catches a different class of fault. The recorded response layer catches logic errors. The dry run catches intent errors, such as updating the wrong record. The test tenant catches integration errors, such as a field that behaves differently from its documentation.</p>
+<p>Those three meanings can also be combined with a fourth practice, shadow mode. The agent runs alongside the normal human process without acting. It receives the same work, produces its recommendation, and a person proceeds as usual. The two outputs are then compared and the disagreements recorded. Shadow mode uses real work without giving the agent the pen.</p>
+<h2>What each mode blocks, checked against the documentation</h2>
+<p>This is the spec verification step, and it is worth doing in writing for any product before the first practise run. Check four questions against the vendor documentation, not against the marketing page.</p>
+<ul>
+<li><strong>Are writes blocked, or only inputs replaced?</strong> Ema test mode short circuits integration tools and document writes. HiveMQ Sandbox Mode leaves the act stage unchanged, so real side effects fire.</li>
+<li><strong>Are reads real or invented?</strong> Ema lets knowledge base search through because it is read only, so retrieval behaviour stays real. HiveMQ replaces reading substages with generated values, so retrieval behaviour is not being tested at all in that mode.</li>
+<li><strong>What comes back to the agent?</strong> In Ema test mode the reply is an echo of the arguments, not realistic output data. A later step that depends on real tool output is working from an acknowledgment, not from data.</li>
+<li><strong>Is the run marked?</strong> Ema records a dry run with a flag on the run and excludes dry runs from workflow run product metrics. HiveMQ marks sandbox cycles as sandboxed. If a practise run cannot be told apart from a live run in the log, stop and fix that first.</li>
+</ul>
+<p>The HiveMQ case deserves plain emphasis because it reverses the usual assumption. Its documentation states that actuation effects are real in Sandbox Mode: emails are sent, chat messages post, webhook calls fire, and ticket creation opens real tickets. The runtime adds a sandbox disclosure to every outbound message, in a footer for email, in a context block for a chat message, in a header for an API or webhook call, and as a prefix in a ticket description. The disclosure tells the recipient that the upstream data was simulated. It does not undo the send. A reader who toggles a control labelled sandbox and assumes nothing can leave the building would be wrong in this product, and right in another. That is the whole point of checking.</p>
+<h2>The exceptions that still reach the real world</h2>
+<p>Every test mode has edges, and the edges are where practise runs do damage. Three documented edges cover most surprises.</p>
+<p>First, a named exception inside the mode itself. Ema states that its first class send email node is not short circuited. A dry run that reaches that node sends a real email. The documented handling is to keep test runs away from that node, or to point it at a test recipient. Any mode you adopt deserves the same question: which step, if any, is carved out of the blocking?</p>
+<p>Second, a draft that is not a test mode at all. In the same product, running the draft uses production connections and shows a warning banner saying so. Running the draft never changes which version is live, but the connections it uses are the live ones. Draft, testing version, and dry run are three different targets, and confusing the first with the third is an easy, expensive mistake.</p>
+<p>Third, a test button that performs the action. Zapier help states the point without softening it: when an action step is tested, Zapier performs the action on your behalf, testing is live, and it may result in changes in your app. Trigger tests load sample records, but an action sample is data the step sends to and creates in the app. A test record created in a real customer account is a real record until someone deletes it. The safe habit in tools without a true dry run is to point the final step at a harmless destination during testing, such as a test sheet or your own inbox, and to swap the destination back only after the checks pass.</p>
+<h2>Practise in stages: a numbered procedure</h2>
+<ol>
+<li><strong>Write the block list before running anything.</strong> From the documentation, list which calls the mode blocks, which it lets through, and any named exception. If the documentation does not answer, treat the mode as live until it does.</li>
+<li><strong>Run a dry run on a small, representative case.</strong> Pick one ordinary task and one task with a branch in it. Check the step trace afterwards: the right tool was chosen, the arguments were filled correctly, and no write reached a real system.</li>
+<li><strong>Check the exceptions by name.</strong> Confirm where email, messages, and any send step point. Set them to a test recipient or a private test channel before any run that can reach them.</li>
+<li><strong>Move to disposable data.</strong> Point the tools at a sandbox or non production instance of the connected app, turn test mode off, and run the same cases again. Now check output handling: what the agent does with the real shaped reply, including an empty result and an error.</li>
+<li><strong>Add the awkward cases.</strong> Run an out of scope input, a case that should pause for a person, and a follow up that tests whether context is kept without leaking an unrelated topic. A happy path alone proves very little.</li>
+<li><strong>Run shadow mode if the work has a human version.</strong> Let the agent produce recommendations alongside the normal process without acting, compare the outputs, and record every disagreement. Promote only when the disagreements are understood, not merely counted.</li>
+<li><strong>Promote to a watched live run.</strong> Switch the tools to the production instances only at this point, run one real task while watching, and inspect the records it created in the destination app itself, not only in the run log.</li>
+</ol>
+<p><strong>What success looks like:</strong> at the dry run stage, the trace shows the right calls with the right arguments and zero new records in any live system. At the disposable data stage, the agent handles real replies, including empty and error replies, without inventing data. At the live stage, the first real records match the practise records field for field, and every practise run in the log is marked as a practise run.</p>
+<h2>What a passed test run does and does not prove</h2>
+<p>A dry run proves wiring. It does not prove judgement about real outputs, because the agent never saw any. A synthetic data run proves the loop runs end to end and that downstream effects are visible. It does not prove readiness for real data. HiveMQ makes that limit explicit: generated values follow predictable patterns, and a production environment adds noise, latency, message ordering, and schema variation that the sandbox cannot reproduce, so production readiness belongs in a staging environment with real data sources.</p>
+<p>That staged view also answers the shortcut that sounds safest and is not. Testing against production with a read only key feels cautious, and the fetched testing guidance rejects it as a substitute for the layers above. Read only access still exposes real data to a system that has not yet earned trust, and it cannot test any write the agent will later perform. A copy, a tenant, or a dry run tests the behaviour. A production key tests your luck.</p>
+<p>Keep the practise cases. The case that caught a wrong record in a dry run is the cheapest regression check available after the next change to the instructions, the tools, or the data shape. Practise is not a gate passed once at launch. It is the place every later change goes first, on copies, before live data is involved again.</p>
+<p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Using AI Agents, beginner guides to working with AI agents. Content is for information only; AI tools change quickly, so double-check anything time-sensitive.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

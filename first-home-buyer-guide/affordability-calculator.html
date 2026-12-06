@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Affordability Calculator for Canadian First-Time Buyers | First-Time Home Buyer Money Guide</title>
+<meta name="description" content="A home affordability calculator built for Canadian first-time buyers: the GDS and TDS limits lenders use, the mortgage stress test rate, and a fixed monthly budget mode, with Canadian mortgage math throughout.">
+<link rel="stylesheet" href="style.css">
+<!-- AdSense: ad code goes here -->
+<style>
+/* ===== Affordability calculator (scoped) ===== */
+.calc-group{margin:2em 0}
+.calc-group h2{font-size:1.3rem;margin:0 0 .25em}
+.calc-group .hint{color:var(--muted);font-size:.95rem;margin:0 0 1em}
+.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.calc-inputs label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.calc-inputs input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;color:var(--ink)}
+.input-note{font-size:.8rem;color:var(--muted);margin-top:4px}
+.calc-warn{display:none;border-left:4px solid var(--gold);background:#fbf6ea;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:.95rem}
+.calc-warn.show{display:block}
+.calc-panel{background:var(--accent-deep);color:#fff;border-radius:8px;padding:22px;margin-top:18px}
+.calc-panel .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.98rem;border-bottom:1px solid rgba(255,255,255,.15);flex-wrap:wrap}
+.calc-panel .row.grand{border-bottom:none;font-size:1.3rem;font-weight:800;padding-top:14px}
+.calc-panel .fine{font-size:.8rem;opacity:.8;margin:12px 0 0}
+.calc-panel a{color:#fff}
+.headline-box{border:1px solid var(--line);border-radius:8px;background:var(--wash);padding:18px 20px;margin:18px 0;font-size:1.05rem}
+.headline-box strong{color:var(--accent-deep)}
+.copy-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border:none;border-radius:999px;padding:11px 22px;font-size:.95rem;cursor:pointer;margin-top:14px}
+.copy-btn:hover{background:var(--accent-deep)}
+.mode-toggle{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.mode-btn{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-size:.95rem;font-weight:700;cursor:pointer}
+.mode-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="First-Time Home Buyer Money Guide logo">First-Time Home Buyer Money Guide</a>
+    <p class="tagline">The money side of buying your first home, in plain language</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="index.html">&larr; All guides</a>
+  <h1>Home Affordability Calculator for Canadian First-Time Buyers</h1>
+  <p class="meta">Calculator &middot; How much home your income or your budget can carry</p>
+
+  <p>Before a lender approves a mortgage, it runs two ratio tests on your file. The Gross Debt Service ratio (GDS) says your housing costs should stay at or under 35 percent of your gross household income. The Total Debt Service ratio (TDS) says housing costs plus your other debts should stay at or under 44 percent. Those 35 and 44 percent limits are the standard Canadian guidelines this calculator uses, and it also applies the <a href="posts/mortgage-stress-test.html">mortgage stress test</a>: you have to qualify at the higher of your contract rate plus 2 percent or 5.25 percent, not at the rate you will actually pay. Pick a mode below. Start from your income, the way a lender sees it, or start from a fixed monthly housing budget, the way your bank account sees it. Change any number and the results update live.</p>
+
+  <div class="mode-toggle" role="group" aria-label="Calculator mode">
+    <button type="button" class="mode-btn" id="mode-income-btn" aria-pressed="true">By income (lender view)</button>
+    <button type="button" class="mode-btn" id="mode-budget-btn" aria-pressed="false">By monthly budget</button>
+  </div>
+
+  <div id="income-fields">
+  <section class="calc-group">
+    <h2>Your income, debts, and the home costs</h2>
+    <p class="hint">Gross household income before tax, the debts a lender counts, and the running costs of the home you are picturing.</p>
+    <div class="calc-inputs">
+      <div>
+        <label for="in-income">Annual household income ($)</label>
+        <input type="number" id="in-income" min="0" step="1000" value="120000">
+        <div class="input-note">Gross income, before tax, for everyone on the mortgage.</div>
+      </div>
+      <div>
+        <label for="in-debts">Monthly debt payments ($)</label>
+        <input type="number" id="in-debts" min="0" step="10" value="350">
+        <div class="input-note">Car loans, credit cards, lines of credit, student loans. Counted in the TDS test only.</div>
+      </div>
+      <div>
+        <label for="in-down">Down payment ($)</label>
+        <input type="number" id="in-down" min="0" step="1000" value="110000">
+      </div>
+      <div>
+        <label for="in-amort">Amortization (years)</label>
+        <input type="number" id="in-amort" min="1" max="35" step="1" value="25">
+      </div>
+      <div>
+        <label for="in-rate">Contract rate (%)</label>
+        <input type="number" id="in-rate" min="0" step="0.05" value="4.5">
+        <div class="input-note">The rate on your mortgage offer. The qualifying rate beside the results is what the lender actually tests you at.</div>
+      </div>
+      <div>
+        <label for="in-tax">Property tax ($ per year)</label>
+        <input type="number" id="in-tax" min="0" step="100" value="5500">
+      </div>
+      <div>
+        <label for="in-heat">Heating ($ per month)</label>
+        <input type="number" id="in-heat" min="0" step="10" value="150">
+      </div>
+      <div>
+        <label for="in-condo">Condo fees ($ per month)</label>
+        <input type="number" id="in-condo" min="0" step="10" value="0">
+        <div class="input-note">Lenders count 50 percent of the condo fee in the GDS and TDS tests, following the CMHC convention. This calculator does the same, in both tests.</div>
+      </div>
+      <div>
+        <label for="in-ins">Home insurance ($ per month)</label>
+        <input type="number" id="in-ins" min="0" step="1" value="125">
+        <div class="input-note">Counted in the TDS test in this calculator, the conservative reading. Some lenders leave it out of TDS; leaving it in gives you a small safety margin.</div>
+      </div>
+    </div>
+    <div class="calc-warn" id="income-warn" role="alert"></div>
+  </section>
+  </div>
+
+  <div id="budget-fields" hidden>
+  <section class="calc-group">
+    <h2>Your monthly budget and the home costs</h2>
+    <p class="hint">One monthly number for everything housing related: mortgage payment, property tax, heating, condo fees, and insurance together.</p>
+    <div class="calc-inputs">
+      <div>
+        <label for="in-budget">Monthly housing budget ($)</label>
+        <input type="number" id="in-budget" min="0" step="50" value="3000">
+        <div class="input-note">The total you are willing to spend on housing each month, all in.</div>
+      </div>
+      <div>
+        <label for="in-b-down">Down payment ($)</label>
+        <input type="number" id="in-b-down" min="0" step="1000" value="100000">
+      </div>
+      <div>
+        <label for="in-b-amort">Amortization (years)</label>
+        <input type="number" id="in-b-amort" min="1" max="35" step="1" value="25">
+      </div>
+      <div>
+        <label for="in-b-rate">Contract rate (%)</label>
+        <input type="number" id="in-b-rate" min="0" step="0.05" value="4.5">
+        <div class="input-note">You still have to qualify at the stress test rate, so the mortgage below is sized at the qualifying rate, not this one.</div>
+      </div>
+      <div>
+        <label for="in-b-tax">Property tax ($ per year)</label>
+        <input type="number" id="in-b-tax" min="0" step="100" value="5500">
+      </div>
+      <div>
+        <label for="in-b-heat">Heating ($ per month)</label>
+        <input type="number" id="in-b-heat" min="0" step="10" value="150">
+      </div>
+      <div>
+        <label for="in-b-condo">Condo fees ($ per month)</label>
+        <input type="number" id="in-b-condo" min="0" step="10" value="0">
+        <div class="input-note">Counted in full here, because this mode is your real budget, not a lender ratio. Every dollar of fee is a dollar out of your account.</div>
+      </div>
+      <div>
+        <label for="in-b-ins">Home insurance ($ per month)</label>
+        <input type="number" id="in-b-ins" min="0" step="1" value="125">
+      </div>
+    </div>
+    <div class="calc-warn" id="budget-warn" role="alert"></div>
+  </section>
+  </div>
+
+  <section class="calc-group">
+    <h2>The result</h2>
+    <div class="headline-box" id="headline"></div>
+    <div class="calc-panel">
+      <div class="row" id="r-binding-row"><span>Which limit binds</span><span id="r-binding"></span></div>
+      <div class="row"><span>Maximum monthly mortgage payment (sized at the qualifying rate)</span><span id="r-maxpay"></span></div>
+      <div class="row"><span>Qualifying rate under the <a href="posts/mortgage-stress-test.html">mortgage stress test</a> (contract rate plus 2 percent, minimum 5.25 percent)</span><span id="r-qualifying"></span></div>
+      <div class="row"><span>Contract rate you entered</span><span id="r-contract"></span></div>
+      <div class="row"><span>Monthly payment at your contract rate, on that mortgage</span><span id="r-contractpay"></span></div>
+      <div class="row"><span>Maximum mortgage</span><span id="r-mortgage"></span></div>
+      <div class="row grand"><span>Maximum home price (mortgage plus down payment)</span><span id="r-price"></span></div>
+      <p class="fine" id="r-cmhc-note"></p>
+    </div>
+    <button type="button" class="copy-btn" id="copy-link">Copy link to this result</button>
+    <span id="copy-note" style="margin-left:10px;font-size:.9rem;color:var(--muted)"></span>
+  </section>
+
+  <h2>How this works</h2>
+  <p>In income mode, the calculator runs both lender tests. The GDS test takes 35 percent of your gross monthly income, then subtracts one month of property tax (the annual tax divided by 12), heating, and 50 percent of any condo fees. What is left is the most a mortgage payment can be under GDS. The TDS test does the same with 44 percent of income, and also subtracts home insurance and your monthly debt payments. The lower of the two results is the binding limit, and it sets your maximum monthly mortgage payment. Heavy debts make TDS bind; a debt free household usually hits the GDS wall first.</p>
+  <p>In budget mode there are no ratios. Your monthly housing budget minus property tax for the month, heating, condo fees in full, and insurance is what remains for the mortgage payment.</p>
+  <p>Either way, the maximum payment is then turned into a maximum mortgage at the qualifying rate, the higher of your contract rate plus 2 percent or 5.25 percent, because that is the rate the lender uses to size your loan. The mortgage math is Canadian: a nominal annual rate with semi-annual compounding, converted to a monthly rate, over the amortization you chose. Add your down payment to the maximum mortgage and you get the maximum home price. The payment at your contract rate is shown too, so you can see what the loan would actually cost month to month once the stress test has done its sizing job.</p>
+  <p>Worked example, using the income mode defaults above. A household earning $120,000 has a gross monthly income of $10,000. The GDS cap is 35 percent of that, $3,500. Subtract $458.33 of monthly property tax (a $5,500 annual tax divided by 12) and $150 of heating, with no condo fees, and the GDS test leaves $2,891.67 a month for a mortgage payment. The TDS cap is 44 percent, $4,400, minus the same tax and heating, minus $125 of insurance and $350 of debt payments, leaving $3,316.67. The GDS limit is lower, so it binds. At the qualifying rate of 6.50 percent (the 4.50 percent contract rate plus 2 percent) over 25 years, a payment of $2,891.67 a month supports a mortgage of $431,706. Add the $110,000 down payment and the maximum home price is $541,706. At the actual contract rate of 4.50 percent, that mortgage would cost $2,389.37 a month. The down payment is about 20.3 percent of the price, so no CMHC premium applies in this example.</p>
+  <p>If your down payment works out to less than 20 percent of the maximum price, the mortgage needs default insurance, and the results panel says so. The <a href="posts/mortgage-default-insurance-cmhc-premiums.html">CMHC premium</a> is not included in the headline price or the payment figures above; lenders normally add the premium to the loan, which would raise the payment slightly, and qualifying rules also change at higher prices and shorter amortizations. Treat the headline as the affordability ceiling before insurance, not a pre-approval.</p>
+  <p>What this leaves out: closing costs such as land transfer tax and legal fees, which come out of your cash on top of the down payment, utilities beyond heating, maintenance, and any income a lender would not count, such as irregular bonuses it has not seen for two years. Lenders can also apply stricter internal limits than the 35 and 44 percent guidelines. Use the answer as a planning ceiling, then confirm it with a real pre-approval.</p>
+
+  <p class="disclaimer">General information only, not financial advice. This calculator is a simplified model with the assumptions stated above; your actual ratios, rates, taxes, and premiums will differ. Confirm anything that matters with your lender, insurer, or a licensed professional before acting.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="disclaimer">This site is general information about Canadian home-buying programs and costs. It is not financial advice, legal advice, or tax advice. Program rules change, confirm anything time-sensitive with the Canada Revenue Agency, your lender, or a licensed professional before acting.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>
+
+<script>
+/* CALC-CORE-START */
+/* Pure affordability model. No DOM access in this block, so the exact
+   code that runs on the page can be re-run and checked on its own. */
+function affCompute(inp) {
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function nonneg(v, d) { return Math.max(0, num(v, d)); }
+
+  var mode = inp.mode === "budget" ? "budget" : "income";
+
+  var down = nonneg(inp.down, 0);
+  var amortYears = Math.max(1, Math.min(35, Math.round(num(inp.amort, 25))));
+  var ratePct = nonneg(inp.rate, 0);
+  var taxMonthly = nonneg(inp.tax, 0) / 12;
+  var heat = nonneg(inp.heat, 0);
+  var condo = nonneg(inp.condo, 0);
+  var ins = nonneg(inp.ins, 0);
+
+  /* Stress test: qualify at the higher of contract rate plus 2 percent
+     or 5.25 percent. */
+  var qualifyingPct = Math.max(ratePct + 2, 5.25);
+
+  /* Canadian mortgage math: semi-annual compounding to a monthly rate,
+     the same convention as the rent vs buy calculator. */
+  function monthlyRate(pct) {
+    var a = pct / 100;
+    return Math.pow(1 + a / 2, 1 / 6) - 1;
+  }
+  function principalFromPayment(pmt, pct, years) {
+    if (!(pmt > 0)) return 0;
+    var i = monthlyRate(pct);
+    var n = years * 12;
+    return i > 0 ? pmt * (1 - Math.pow(1 + i, -n)) / i : pmt * n;
+  }
+  function paymentFromPrincipal(principal, pct, years) {
+    if (!(principal > 0)) return 0;
+    var i = monthlyRate(pct);
+    var n = years * 12;
+    return i > 0 ? principal * i / (1 - Math.pow(1 + i, -n)) : principal / n;
+  }
+
+  var gdsPayment = null;
+  var tdsPayment = null;
+  var binding = "";
+  var maxPayment = 0;
+  var valid = true;
+  var problem = "";
+
+  if (mode === "income") {
+    var income = nonneg(inp.income, 0);
+    var debts = nonneg(inp.debts, 0);
+    var monthlyIncome = income / 12;
+    /* CMHC convention: 50 percent of condo fees count in both ratios. */
+    var condoHalf = condo * 0.5;
+    gdsPayment = monthlyIncome * 0.35 - taxMonthly - heat - condoHalf;
+    tdsPayment = monthlyIncome * 0.44 - taxMonthly - heat - condoHalf - ins - debts;
+    if (gdsPayment <= tdsPayment) {
+      binding = "GDS";
+      maxPayment = gdsPayment;
+    } else {
+      binding = "TDS";
+      maxPayment = tdsPayment;
+    }
+    if (income <= 0) {
+      valid = false;
+      problem = "Enter an annual household income above zero to run the lender ratios.";
+    } else if (maxPayment <= 0) {
+      valid = false;
+      problem = "On these numbers, property tax, heating, condo fees, insurance, and debts use up the whole ratio allowance, so no mortgage payment fits. Lower the costs or debts, or raise the income, and the calculator will size a mortgage again.";
+    }
+  } else {
+    var budget = nonneg(inp.budget, 0);
+    /* Budget mode counts condo fees in full: it is a real budget, not a
+       lender ratio. */
+    maxPayment = budget - taxMonthly - heat - condo - ins;
+    if (budget <= 0) {
+      valid = false;
+      problem = "Enter a monthly housing budget above zero to size a mortgage.";
+    } else if (maxPayment <= 0) {
+      valid = false;
+      problem = "On these numbers, property tax, heating, condo fees, and insurance use up the whole monthly budget, so nothing is left for a mortgage payment. Raise the budget or lower the costs and the calculator will size a mortgage again.";
+    }
+  }
+  if (!valid) maxPayment = 0;
+
+  var mortgage = principalFromPayment(maxPayment, qualifyingPct, amortYears);
+  var price = mortgage + down;
+  var contractPayment = paymentFromPrincipal(mortgage, ratePct, amortYears);
+  var downPct = price > 0 ? (down / price) * 100 : 0;
+  var cmhcApplies = price > 0 && downPct < 20;
+
+  return {
+    mode: mode,
+    valid: valid,
+    problem: problem,
+    gdsPayment: gdsPayment,
+    tdsPayment: tdsPayment,
+    binding: binding,
+    maxPayment: maxPayment,
+    qualifyingPct: qualifyingPct,
+    contractPct: ratePct,
+    contractPayment: contractPayment,
+    mortgage: mortgage,
+    price: price,
+    down: down,
+    downPct: downPct,
+    cmhcApplies: cmhcApplies
+  };
+}
+/* CALC-CORE-END */
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = [
+    { key: "mode", id: null },
+    { key: "income", id: "in-income" },
+    { key: "debts", id: "in-debts" },
+    { key: "down", id: "in-down" },
+    { key: "amort", id: "in-amort" },
+    { key: "rate", id: "in-rate" },
+    { key: "tax", id: "in-tax" },
+    { key: "heat", id: "in-heat" },
+    { key: "condo", id: "in-condo" },
+    { key: "ins", id: "in-ins" },
+    { key: "budget", id: "in-budget" },
+    { key: "bDown", id: "in-b-down" },
+    { key: "bAmort", id: "in-b-amort" },
+    { key: "bRate", id: "in-b-rate" },
+    { key: "bTax", id: "in-b-tax" },
+    { key: "bHeat", id: "in-b-heat" },
+    { key: "bCondo", id: "in-b-condo" },
+    { key: "bIns", id: "in-b-ins" }
+  ];
+  var fmt0 = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  var fmt2 = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function money(n) {
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + fmt0.format(Math.abs(n));
+  }
+  function money2(n) {
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + fmt2.format(Math.abs(n));
+  }
+  FIELDS.forEach(function (f) { if (f.id) f.el = $(f.id); });
+  var mode = "income";
+  var incomeBtnEl = $("mode-income-btn");
+  var budgetBtnEl = $("mode-budget-btn");
+  var incomeFieldsEl = $("income-fields");
+  var budgetFieldsEl = $("budget-fields");
+  var incomeWarnEl = $("income-warn");
+  var budgetWarnEl = $("budget-warn");
+  var headlineEl = $("headline");
+  var bindingRowEl = $("r-binding-row");
+  var bindingEl = $("r-binding");
+  var maxpayEl = $("r-maxpay");
+  var qualifyingEl = $("r-qualifying");
+  var contractEl = $("r-contract");
+  var contractpayEl = $("r-contractpay");
+  var mortgageEl = $("r-mortgage");
+  var priceEl = $("r-price");
+  var cmhcNoteEl = $("r-cmhc-note");
+  var copyBtnEl = $("copy-link");
+  var copyNoteEl = $("copy-note");
+  function readInputs() {
+    var inp = { mode: mode };
+    FIELDS.forEach(function (f) { if (f.el) inp[f.key] = f.el.value; });
+    /* Map the active mode's field set onto the core model's names. */
+    if (mode === "budget") {
+      inp.down = inp.bDown;
+      inp.amort = inp.bAmort;
+      inp.rate = inp.bRate;
+      inp.tax = inp.bTax;
+      inp.heat = inp.bHeat;
+      inp.condo = inp.bCondo;
+      inp.ins = inp.bIns;
+    }
+    return inp;
+  }
+  function syncUrl(inp) {
+    var params = new URLSearchParams();
+    params.set("mode", mode);
+    FIELDS.forEach(function (f) { if (f.el) params.set(f.key, f.el.value); });
+    history.replaceState(null, "", "?" + params.toString());
+  }
+  var syncTimer = null;
+  var pendingInp = null;
+  function scheduleSyncUrl(inp) {
+    pendingInp = inp;
+    if (syncTimer !== null) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      syncTimer = null;
+      var p = pendingInp;
+      pendingInp = null;
+      if (p) syncUrl(p);
+    }, 300);
+  }
+  function flushSyncUrl() {
+    if (syncTimer !== null) { clearTimeout(syncTimer); syncTimer = null; }
+    pendingInp = null;
+    syncUrl(readInputs());
+  }
+  function setMode(next) {
+    mode = next === "budget" ? "budget" : "income";
+    incomeBtnEl.setAttribute("aria-pressed", mode === "income" ? "true" : "false");
+    budgetBtnEl.setAttribute("aria-pressed", mode === "budget" ? "true" : "false");
+    incomeFieldsEl.hidden = mode !== "income";
+    budgetFieldsEl.hidden = mode !== "budget";
+    recalc();
+  }
+  function recalc() {
+    var inp = readInputs();
+    var r = affCompute(inp);
+    var warnEl = mode === "income" ? incomeWarnEl : budgetWarnEl;
+    var otherWarnEl = mode === "income" ? budgetWarnEl : incomeWarnEl;
+    otherWarnEl.textContent = "";
+    otherWarnEl.className = "calc-warn";
+    if (!r.valid) {
+      warnEl.textContent = r.problem;
+      warnEl.className = "calc-warn show";
+    } else {
+      warnEl.textContent = "";
+      warnEl.className = "calc-warn";
+    }
+    if (!r.valid) {
+      headlineEl.textContent = "No mortgage fits these numbers yet. Adjust the inputs above and the maximum price will appear here.";
+    } else if (r.mode === "income") {
+      headlineEl.innerHTML = "On this income, the <strong>" + r.binding + " limit binds</strong>, and the maximum home price is <strong>" + money(r.price) + "</strong>: a mortgage of " + money(r.mortgage) + " plus your " + money(r.down) + " down payment, sized at the qualifying rate of " + r.qualifyingPct.toFixed(2) + " percent.";
+    } else {
+      headlineEl.innerHTML = "On this monthly budget, the maximum home price is <strong>" + money(r.price) + "</strong>: a mortgage of " + money(r.mortgage) + " plus your " + money(r.down) + " down payment, sized at the qualifying rate of " + r.qualifyingPct.toFixed(2) + " percent.";
+    }
+    if (r.mode === "income" && r.valid) {
+      bindingRowEl.style.display = "";
+      bindingEl.textContent = r.binding === "GDS"
+        ? "GDS, the 35 percent limit (it allows " + money2(r.gdsPayment) + " a month, TDS allows " + money2(r.tdsPayment) + ")"
+        : "TDS, the 44 percent limit (it allows " + money2(r.tdsPayment) + " a month, GDS allows " + money2(r.gdsPayment) + ")";
+    } else {
+      bindingRowEl.style.display = "none";
+    }
+    maxpayEl.textContent = money2(r.maxPayment) + " per month";
+    qualifyingEl.textContent = r.qualifyingPct.toFixed(2) + " percent";
+    contractEl.textContent = r.contractPct.toFixed(2) + " percent";
+    contractpayEl.textContent = money2(r.contractPayment) + " per month";
+    mortgageEl.textContent = money(r.mortgage);
+    priceEl.textContent = money(r.price);
+    if (r.valid && r.cmhcApplies) {
+      cmhcNoteEl.textContent = "Your down payment is " + r.downPct.toFixed(1) + " percent of this price, under the 20 percent line, so this mortgage would need CMHC default insurance. The premium is not included in the price or payment figures above; it is normally added to the loan, which would raise the payment slightly. See our guide to CMHC premiums for what it would cost.";
+    } else if (r.valid) {
+      cmhcNoteEl.textContent = "Your down payment is " + r.downPct.toFixed(1) + " percent of this price, at or above the 20 percent line, so no CMHC default insurance premium applies at this price.";
+    } else {
+      cmhcNoteEl.textContent = "";
+    }
+    scheduleSyncUrl(inp);
+  }
+  /* Load from the query string first, falling back to the defaults in
+     the HTML value attributes, which stay the single source of truth
+     for defaults. */
+  var params = new URLSearchParams(window.location.search);
+  FIELDS.forEach(function (f) {
+    if (!f.el) return;
+    var v = params.get(f.key);
+    if (v !== null && v !== "" && isFinite(parseFloat(v))) f.el.value = v;
+    f.el.addEventListener("input", recalc);
+  });
+  incomeBtnEl.addEventListener("click", function () { setMode("income"); });
+  budgetBtnEl.addEventListener("click", function () { setMode("budget"); });
+  copyBtnEl.addEventListener("click", function () {
+    flushSyncUrl();
+    var done = function () { copyNoteEl.textContent = "Link copied. It carries the mode and every input above."; };
+    var failed = function () { copyNoteEl.textContent = "Copy did not work. Copy the address bar URL instead; it carries the mode and every input above."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(done, failed);
+    } else { failed(); }
+  });
+  setMode(params.get("mode") === "budget" ? "budget" : "income");
+})();
+</script>
+</body>
+</html>

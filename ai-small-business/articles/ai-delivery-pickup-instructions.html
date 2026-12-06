@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Using AI to Turn Delivery and Pickup Instructions Into Clear Customer Messages | AI for Small Business</title>
+<meta name="description" content="Build a rule sheet for preparation, hours, hold time, and proof, verify the Shopify pickup instruction field that overrides the email template, and draft the full message set.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><span class="brand-mark">AI</span> Small Business Playbook</a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/#guides">Guides</a>
+      <a href="/roi-calculator.html">ROI Calculator</a>
+      <a href="/ai-cost-simulator.html">Cost Simulator</a>
+      <a href="/about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap article-layout">
+  <article class="article">
+    <p class="kicker">Operations</p>
+    <h1>Using AI to Turn Delivery and Pickup Instructions Into Clear Customer Messages</h1>
+    <p class="lede">Which order, where to go, what to bring, and how long you will hold it: clear delivery and pickup messages are a rule sheet, drafted well. Get the sheet right and every message an assistant writes stays right.</p>
+    <p class="meta">Published 2026-12-06 &middot; Last updated 2026-12-06</p>
+<h2>What does a customer need to know, in what order?</h2>
+<p>For pickup: which order, where to go, what to bring, what to do on arrival, and how long you will hold it. For delivery: which order, which address, what time window, what to have ready, and how to change the plan. Every message an assistant drafts for you is just those answers in the right order, in plain words. When a message confuses a customer, it is almost always because one answer is missing or two answers contradict each other.</p>
+<p>The fix is not better prompting. It is a rule sheet, written once, that the assistant may not improvise beyond. This guide builds that sheet, verifies the platform field most owners overlook, and then drafts the full message set from it.</p>
+<h2>The rule sheet comes before any message</h2>
+<p>Answer six questions in writing before touching a setting or a draft. What is the preparation time, from order to ready? During which hours can customers actually collect? How long will you hold an order? What proof do you ask for at handover, an order number, a name, or ID? What happens when the hold ends? And can a customer add or swap an item at the counter?</p>
+<p>Delivery needs its own answers, kept on the same sheet but in a separate block: the area you cover, the windows you offer, what the customer must have ready or be present for, and the access details a driver needs. Keeping the blocks separate matters. A pickup fact, such as a hold time, has no place in a delivery message, and a delivery fact, such as a gate code request, has no place at the pickup counter. Assistants blend blocks cheerfully when they sit in one paragraph. Separate blocks, labelled, are a spec, not a style choice.</p>
+<h2>Verify the platform field against the sheet</h2>
+<p>On Shopify, pickup in store is set up per location. The documented path is Settings, then Shipping and delivery, then Pickup in store under Additional delivery methods. Click the location, activate the option labelled Let customers pick up orders directly at this location, choose a processing time under Expected pickup date, and enter your pickup instructions under Ready for pickup notification. Save, and repeat for every location that offers pickup.</p>
+<p>Two requirements and one override decide whether that work shows up correctly. Each pickup location must fulfill online orders, and the store must use the latest version of checkout, with an upgrade notice shown under Settings, then Checkout, when it does not. By default, pickup is offered only when the entire order is in stock at that location. And the override: the instructions typed into the Ready for pickup notification field replace any customizations in the email body of the Ready for pickup notification template. Location specific instructions win over the general template.</p>
+<p>That override is the spec verification step. If you polished the notification template and typed different instructions into the location field, customers get the location field version. So the check is literal: open the location field, read it against the rule sheet, and confirm the door, the hours, the proof, and the hold time match the sheet exactly. When an order is marked ready for pickup, Shopify sends the Ready for pickup email, which can be viewed or resent from the order timeline. After collection, marking the order as picked up can send a Picked up by customer confirmation.</p>
+<p>Delivery setup sits in the same settings area, per location. A sourced setup guide for Shopify local delivery describes zones built on a radius of up to 100 miles or a postal code list, up to 10 zones with their own fees, and a checkout that requires the shopper to leave a phone number and lets them add delivery instructions. Your message wording should repeat the window and the address back to the customer, because those are the two facts a delivery stands or falls on.</p>
+<h2>The drafting and testing procedure</h2>
+<ol>
+<li><strong>Draft the pickup set from the pickup block.</strong> Five messages cover the life of an order: confirmed, ready for collection, a reminder, a final notice before the hold ends, and a release notice if the order goes uncollected. The ready message carries the full checklist: name and order number, the exact pickup spot, what to bring, what to do on arrival, pickup hours and the hold until time, and a help route such as a phone number.</li>
+<li><strong>Draft the delivery set from the delivery block.</strong> Confirmation with the window and address, a reminder before the window, and a change route in every message. Each one asks the customer to reply if the address, access, or timing has changed, while there is still time to act on the reply.</li>
+<li><strong>Strip the internal language.</strong> Words like fulfillment belong in your operations notes, not in a customer message. Ready should also mean something strict on your side: the order is fully prepared, labelled, and waiting at the promised pickup spot before the ready message is sent.</li>
+<li><strong>Place a test order.</strong> Use your own phone and email. Read every message cold, in the order a customer receives them, and try to follow them literally: go to the spot named, bring what the message says, arrive inside the hours it gives.</li>
+<li><strong>Fix the sheet first, then redraft.</strong> Every confusion in testing traces back to a missing or wrong rule. Correct the sheet, regenerate the affected message, and retest only that message.</li>
+</ol>
+<p><strong>What success looks like:</strong> the test order can be collected or received by following the messages alone, with no call to the shop, and every fact in every message matches the rule sheet.</p>
+<h2>The reminder gap nobody warns you about</h2>
+<p>One limit deserves its own paragraph. A click and collect guide for small shops notes that neither Shopify nor Square Online sends a reminder when an order sits uncollected. The platform sends the ready message and then goes quiet. That means the reminder, the final notice, and the release message from step one are yours to schedule, by hand or with a simple recurring check of uncollected orders. Shops discover this gap when a shelf of held orders builds up. Decide the reminder timing when you write the rule sheet, while the hold time is still a choice rather than a backlog.</p>
+
+<p>— Dex Carter, Tech Writer</p>
+    <section class="keep-reading"><h2>Keep reading: Operations</h2><ul>
+      <li><a href="/articles/ai-route-planning.html">AI Route Planning for Small Delivery Teams</a></li>
+      <li><a href="/articles/ai-appointment-reminders.html">AI Appointment Reminders That Cut No-Shows</a></li>
+      <li><a href="/articles/ai-faq-assistant.html">Build an AI FAQ Assistant for Your Website</a></li>
+    </ul></section>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p><strong>AI Small Business Playbook</strong>, practical starter guides for small business owners researching AI tools. AI products change quickly: verify features and pricing before you spend money. Nothing here is professional financial, legal, or tax advice.</p>
+    <nav><a href="/">Home</a><a href="/#guides">All guides</a><a href="/roi-calculator.html">ROI Calculator</a><a href="/ai-cost-simulator.html">Cost Simulator</a><a href="/about.html">About</a></nav>
+  <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

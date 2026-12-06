@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent vs Buy Calculator for Canadian First-Time Buyers | First-Time Home Buyer Money Guide</title>
+<meta name="description" content="A rent vs buy calculator built for Canadian first-time buyers: Canadian mortgage math, CMHC premiums, the stress test rate, and a year by year break-even over 30 years.">
+<link rel="stylesheet" href="style.css">
+<!-- AdSense: ad code goes here -->
+<style>
+/* ===== Rent vs buy calculator (scoped) ===== */
+.calc-group{margin:2em 0}
+.calc-group h2{font-size:1.3rem;margin:0 0 .25em}
+.calc-group .hint{color:var(--muted);font-size:.95rem;margin:0 0 1em}
+.calc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.calc-inputs label{display:block;font-size:.85rem;font-weight:700;margin-bottom:6px}
+.calc-inputs input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;color:var(--ink)}
+.input-note{font-size:.8rem;color:var(--muted);margin-top:4px}
+.calc-warn{display:none;border-left:4px solid var(--gold);background:#fbf6ea;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:.95rem}
+.calc-warn.show{display:block}
+.calc-panel{background:var(--accent-deep);color:#fff;border-radius:8px;padding:22px;margin-top:18px}
+.calc-panel .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:.98rem;border-bottom:1px solid rgba(255,255,255,.15);flex-wrap:wrap}
+.calc-panel .row.grand{border-bottom:none;font-size:1.3rem;font-weight:800;padding-top:14px}
+.calc-panel .fine{font-size:.8rem;opacity:.8;margin:12px 0 0}
+.calc-panel a{color:#fff}
+.headline-box{border:1px solid var(--line);border-radius:8px;background:var(--wash);padding:18px 20px;margin:18px 0;font-size:1.05rem}
+.headline-box strong{color:var(--accent-deep)}
+.table-scroll{overflow-x:auto;margin:18px 0}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px}
+.table-scroll th,.table-scroll td{border:1px solid var(--line);padding:8px 12px;text-align:right}
+.table-scroll th:first-child,.table-scroll td:first-child{text-align:left}
+.table-scroll th{background:var(--wash)}
+.table-scroll tr.be-row td{background:#e6f6ec;font-weight:700}
+.copy-btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border:none;border-radius:999px;padding:11px 22px;font-size:.95rem;cursor:pointer;margin-top:14px}
+.copy-btn:hover{background:var(--accent-deep)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="First-Time Home Buyer Money Guide logo">First-Time Home Buyer Money Guide</a>
+    <p class="tagline">The money side of buying your first home, in plain language</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="index.html">&larr; All guides</a>
+  <h1>Rent vs Buy Calculator for Canadian First-Time Buyers</h1>
+  <p class="meta">Calculator &middot; Renting vs buying, year by year</p>
+
+  <p>Renting feels like money out the door, and buying feels like money into an asset, but the honest comparison is total cost over the years you actually stay. This calculator adds up the full cost of renting and the full cost of buying, including the mortgage, taxes, insurance, maintenance, and what you would get back if you sold, then shows the first year buying comes out ahead, if it does. Change any number and the results update live.</p>
+
+  <section class="calc-group">
+    <h2>If you keep renting</h2>
+    <p class="hint">What renting costs you, month after month, with rent rising once a year.</p>
+    <div class="calc-inputs">
+      <div>
+        <label for="in-rent">Monthly rent ($)</label>
+        <input type="number" id="in-rent" min="0" step="10" value="2400">
+      </div>
+      <div>
+        <label for="in-rent-inc">Annual rent increase (%)</label>
+        <input type="number" id="in-rent-inc" min="0" step="0.1" value="2.5">
+        <div class="input-note">Applied once per year, starting in year two.</div>
+      </div>
+      <div>
+        <label for="in-rent-ins">Renters insurance ($ per month)</label>
+        <input type="number" id="in-rent-ins" min="0" step="1" value="30">
+      </div>
+      <div>
+        <label for="in-deposit">Rental deposit ($)</label>
+        <input type="number" id="in-deposit" min="0" step="10" value="2400">
+        <div class="input-note">Returned when you leave, so it is not counted in the net cost of renting. It is shown in the upfront cash comparison below because you still need it in hand on day one.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-group">
+    <h2>If you buy</h2>
+    <p class="hint">The purchase, the mortgage, and the ongoing costs of owning, all editable.</p>
+    <div class="calc-inputs">
+      <div>
+        <label for="in-price">Home price ($)</label>
+        <input type="number" id="in-price" min="0" step="1000" value="650000">
+      </div>
+      <div>
+        <label for="in-down">Down payment ($)</label>
+        <input type="number" id="in-down" min="0" step="1000" value="65000">
+        <div class="input-note">The default is 10 percent of the default price.</div>
+      </div>
+      <div>
+        <label for="in-rate">Mortgage rate (%)</label>
+        <input type="number" id="in-rate" min="0" step="0.05" value="4.5">
+        <div class="input-note">Your contract rate. Canadian fixed rates compound semi-annually, and the math below uses that.</div>
+      </div>
+      <div>
+        <label for="in-amort">Amortization (years)</label>
+        <input type="number" id="in-amort" min="1" max="35" step="1" value="25">
+      </div>
+      <div>
+        <label for="in-closing">Closing costs ($)</label>
+        <input type="number" id="in-closing" min="0" step="100" value="9750">
+        <div class="input-note">Legal fees, title insurance, inspections, and adjustments. The default is 1.5 percent of the price.</div>
+      </div>
+      <div>
+        <label for="in-ltt">Land transfer tax ($)</label>
+        <input type="number" id="in-ltt" min="0" step="100" value="0">
+        <div class="input-note">Enter the amount after any first-time buyer rebate. Not sure what yours is? Work it out in our guide to <a href="posts/land-transfer-tax-rebates-ontario-toronto.html">land transfer tax rebates for Ontario and Toronto</a>.</div>
+      </div>
+      <div>
+        <label for="in-tax-pct">Property tax (% of home value per year)</label>
+        <input type="number" id="in-tax-pct" min="0" step="0.05" value="0.85">
+      </div>
+      <div>
+        <label for="in-home-ins">Home insurance ($ per month)</label>
+        <input type="number" id="in-home-ins" min="0" step="1" value="125">
+      </div>
+      <div>
+        <label for="in-maint-pct">Maintenance (% of home value per year)</label>
+        <input type="number" id="in-maint-pct" min="0" step="0.1" value="1.0">
+        <div class="input-note">Repairs and upkeep. One percent of the home value per year is a common planning rule.</div>
+      </div>
+      <div>
+        <label for="in-appr">Annual home price appreciation (%)</label>
+        <input type="number" id="in-appr" min="0" step="0.1" value="3.0">
+        <div class="input-note">An assumption, not a promise. Try 0 percent to see how much the answer leans on prices rising.</div>
+      </div>
+      <div>
+        <label for="in-sell-pct">Selling costs (% of sale price)</label>
+        <input type="number" id="in-sell-pct" min="0" step="0.1" value="5.0">
+        <div class="input-note">Real estate commission and selling legal fees, counted when the comparison assumes you sell.</div>
+      </div>
+    </div>
+    <div class="calc-warn" id="down-warn" role="alert"></div>
+  </section>
+
+  <section class="calc-group">
+    <h2>The result</h2>
+    <div class="headline-box" id="headline"></div>
+    <div class="calc-panel">
+      <div class="row"><span>Monthly mortgage payment (your contract rate)</span><span id="r-payment"></span></div>
+      <div class="row" id="r-cmhc-row"><span>CMHC mortgage default insurance premium (financed into the loan)</span><span id="r-cmhc"></span></div>
+      <div class="row"><span>Qualifying rate under the <a href="posts/mortgage-stress-test.html">mortgage stress test</a> (information only)</span><span id="r-qualifying"></span></div>
+      <div class="row"><span>Upfront cash to rent: deposit plus first month of rent</span><span id="r-upfront-rent"></span></div>
+      <div class="row grand"><span>Upfront cash to buy: down payment plus closing costs plus land transfer tax</span><span id="r-upfront-buy"></span></div>
+      <p class="fine" id="r-cmhc-note"></p>
+    </div>
+    <button type="button" class="copy-btn" id="copy-link">Copy link to this result</button>
+    <span id="copy-note" style="margin-left:10px;font-size:.9rem;color:var(--muted)"></span>
+
+    <h3 style="margin-top:2em">Year by year, up to 30 years</h3>
+    <p class="hint">Each row answers one question: if you moved out, or sold the home, at the end of that year, what would each path have cost you in total? The average monthly figures are the totals divided by the months so far.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Year</th><th scope="col">Net cost of renting</th><th scope="col">Net cost of buying</th><th scope="col">Renting, average per month</th><th scope="col">Buying, average per month</th></tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2>How this works</h2>
+  <p>The net cost of renting is everything you paid in rent and renters insurance up to that year. Your deposit is left out of the net cost because you get it back when you leave; it only appears in the upfront cash comparison, where renting needs the deposit plus your first month of rent in hand, and buying needs the down payment plus closing costs plus land transfer tax.</p>
+  <p>The net cost of buying is the upfront cash (down payment, closing costs, and land transfer tax) plus everything you paid along the way (mortgage payments, property tax, home insurance, and maintenance), minus what you would walk away with if you sold at the end of that year. The walk away amount is the home value at that year, less the selling costs, less the mortgage balance still owing. Selling costs are counted only on the buying side because the comparison assumes you sell the home at the horizon year; a renter has nothing to sell.</p>
+  <p>The mortgage payment uses Canadian math: a nominal annual rate with semi-annual compounding, converted to a monthly rate, over the amortization you chose. Property tax and maintenance are charged as a percentage of each year&rsquo;s home value, and the home value grows once a year at the appreciation rate you set.</p>
+  <p>If your down payment is under 20 percent, the mortgage needs default insurance, and the <a href="posts/mortgage-default-insurance-cmhc-premiums.html">CMHC premium</a> is added to the loan and paid off inside your payment, which is how lenders normally handle it. The premium shown excludes provincial sales tax on the premium, which applies in some provinces and is usually paid in cash at closing. The qualifying rate line is the <a href="posts/mortgage-stress-test.html">mortgage stress test</a> rate, the higher of your contract rate plus 2 percent or 5.25 percent. Lenders use it to decide how much you can borrow; it does not change your actual payment.</p>
+  <p>What this leaves out: the investment return you might earn by investing the down payment instead, tax on a sale (a principal residence is generally exempt in Canada), condo fees, utilities, and the value of your time on repairs. Treat the break-even year as a planning guide, not a verdict. Staying put longer almost always helps buying, because the upfront costs get spread over more years and the mortgage balance keeps falling.</p>
+
+  <p class="disclaimer">General information only, not financial advice. This calculator is a simplified model with the assumptions stated above; your actual costs, rates, taxes, and premiums will differ. Confirm anything that matters with your lender, insurer, or a licensed professional before acting.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="disclaimer">This site is general information about Canadian home-buying programs and costs. It is not financial advice, legal advice, or tax advice. Program rules change, confirm anything time-sensitive with the Canada Revenue Agency, your lender, or a licensed professional before acting.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="sitemap.xml">Sitemap</a></p>
+  </div>
+</footer>
+
+<script>
+/* CALC-CORE-START */
+/* Pure rent vs buy model. No DOM access in this block, so the exact code
+   that runs on the page can be re-run and checked on its own. */
+function rvbCompute(inp) {
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function nonneg(v, d) { return Math.max(0, num(v, d)); }
+
+  var rent = nonneg(inp.rent, 0);
+  var rentInc = nonneg(inp.rentInc, 0) / 100;
+  var rentIns = nonneg(inp.rentIns, 0);
+  var deposit = nonneg(inp.deposit, 0);
+
+  var price = nonneg(inp.price, 0);
+  var downRaw = nonneg(inp.down, 0);
+  var ratePct = nonneg(inp.rate, 0);
+  var amortYears = Math.max(1, Math.round(num(inp.amort, 25)));
+  var closing = nonneg(inp.closing, 0);
+  var ltt = nonneg(inp.ltt, 0);
+  var taxPct = nonneg(inp.taxPct, 0) / 100;
+  var homeIns = nonneg(inp.homeIns, 0);
+  var maintPct = nonneg(inp.maintPct, 0) / 100;
+  var appr = num(inp.appr, 0) / 100;
+  var sellPct = Math.min(100, nonneg(inp.sellPct, 0)) / 100;
+
+  /* Minimum down payment: 5% of the first $500,000 plus 10% of the rest,
+     and 20% once the price reaches $1,500,000. */
+  var minDown;
+  if (price >= 1500000) minDown = 0.20 * price;
+  else if (price <= 500000) minDown = 0.05 * price;
+  else minDown = 25000 + 0.10 * (price - 500000);
+  var downClamped = downRaw < minDown;
+  var down = downClamped ? minDown : downRaw;
+  if (down > price) down = price;
+
+  /* CMHC premium on the mortgage amount, by loan to value band. */
+  var mortgage = price - down;
+  var ltv = price > 0 ? mortgage / price : 0;
+  var premiumRate = 0;
+  if (ltv > 0.80 && ltv <= 0.85) premiumRate = 0.028;
+  else if (ltv > 0.85 && ltv <= 0.90) premiumRate = 0.031;
+  else if (ltv > 0.90 && ltv <= 0.95) premiumRate = 0.040;
+  var premium = mortgage * premiumRate;
+  var loan = mortgage + premium;
+
+  /* Canadian mortgage math: semi-annual compounding to a monthly rate. */
+  var annualRate = ratePct / 100;
+  var i = Math.pow(1 + annualRate / 2, 1 / 6) - 1;
+  var totalMonths = amortYears * 12;
+  var payment = 0;
+  if (loan > 0) {
+    payment = i > 0 ? loan * i / (1 - Math.pow(1 + i, -totalMonths)) : loan / totalMonths;
+  }
+  var qualifyingPct = Math.max(ratePct + 2, 5.25);
+
+  var upfrontBuy = down + closing + ltt;
+  var upfrontRent = deposit + rent;
+
+  var balance = loan;
+  var cumRent = 0;
+  var cumBuyRunning = 0;
+  var rows = [];
+  var breakEvenYear = 0;
+  for (var y = 1; y <= 30; y++) {
+    var yearPayments = 0;
+    for (var m = 0; m < 12; m++) {
+      if (balance > 0) {
+        var interest = balance * i;
+        var principal = payment - interest;
+        if (principal > balance) principal = balance;
+        if (principal < 0) principal = 0;
+        balance -= principal;
+        if (balance < 0.01) balance = 0;
+        yearPayments += interest + principal;
+      }
+    }
+    var value = price * Math.pow(1 + appr, y);
+    cumBuyRunning += yearPayments + taxPct * value + homeIns * 12 + maintPct * value;
+    cumRent += 12 * (rent * Math.pow(1 + rentInc, y - 1) + rentIns);
+    var proceeds = value * (1 - sellPct) - balance;
+    var buyNet = upfrontBuy + cumBuyRunning - proceeds;
+    rows.push({
+      year: y,
+      rentNet: cumRent,
+      buyNet: buyNet,
+      rentAvg: cumRent / (y * 12),
+      buyAvg: buyNet / (y * 12),
+      balance: balance,
+      value: value
+    });
+    if (breakEvenYear === 0 && buyNet < cumRent) breakEvenYear = y;
+  }
+
+  return {
+    minDown: minDown,
+    downUsed: down,
+    downClamped: downClamped,
+    mortgage: mortgage,
+    ltvPct: ltv * 100,
+    premiumRatePct: premiumRate * 100,
+    premium: premium,
+    loan: loan,
+    payment: payment,
+    qualifyingPct: qualifyingPct,
+    upfrontBuy: upfrontBuy,
+    upfrontRent: upfrontRent,
+    breakEvenYear: breakEvenYear,
+    rows: rows
+  };
+}
+/* CALC-CORE-END */
+
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = [
+    { key: "rent", id: "in-rent" },
+    { key: "rentInc", id: "in-rent-inc" },
+    { key: "rentIns", id: "in-rent-ins" },
+    { key: "deposit", id: "in-deposit" },
+    { key: "price", id: "in-price" },
+    { key: "down", id: "in-down" },
+    { key: "rate", id: "in-rate" },
+    { key: "amort", id: "in-amort" },
+    { key: "closing", id: "in-closing" },
+    { key: "ltt", id: "in-ltt" },
+    { key: "taxPct", id: "in-tax-pct" },
+    { key: "homeIns", id: "in-home-ins" },
+    { key: "maintPct", id: "in-maint-pct" },
+    { key: "appr", id: "in-appr" },
+    { key: "sellPct", id: "in-sell-pct" }
+  ];
+  var fmt0 = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  var fmt2 = new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function money(n) {
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + fmt0.format(Math.abs(n));
+  }
+  function money2(n) {
+    var sign = n < 0 ? "-" : "";
+    return sign + "$" + fmt2.format(Math.abs(n));
+  }
+  /* Cache element references once at init: the input element on each
+     FIELDS entry, plus named refs for the panel nodes. */
+  FIELDS.forEach(function (f) { f.el = $(f.id); });
+  var warnEl = $("down-warn");
+  var headlineEl = $("headline");
+  var paymentEl = $("r-payment");
+  var cmhcRowEl = $("r-cmhc-row");
+  var cmhcEl = $("r-cmhc");
+  var cmhcNoteEl = $("r-cmhc-note");
+  var qualifyingEl = $("r-qualifying");
+  var upfrontRentEl = $("r-upfront-rent");
+  var upfrontBuyEl = $("r-upfront-buy");
+  var tbodyEl = $("results-body");
+  var copyBtnEl = $("copy-link");
+  var copyNoteEl = $("copy-note");
+  function readInputs() {
+    var inp = {};
+    FIELDS.forEach(function (f) { inp[f.key] = f.el.value; });
+    return inp;
+  }
+  function syncUrl(inp) {
+    var params = new URLSearchParams();
+    FIELDS.forEach(function (f) { params.set(f.key, inp[f.key]); });
+    history.replaceState(null, "", "?" + params.toString());
+  }
+  var syncTimer = null;
+  var pendingInp = null;
+  function scheduleSyncUrl(inp) {
+    pendingInp = inp;
+    if (syncTimer !== null) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      syncTimer = null;
+      var p = pendingInp;
+      pendingInp = null;
+      if (p) syncUrl(p);
+    }, 300);
+  }
+  function flushSyncUrl() {
+    if (syncTimer !== null) { clearTimeout(syncTimer); syncTimer = null; }
+    var inp = pendingInp || readInputs();
+    pendingInp = null;
+    syncUrl(inp);
+  }
+  function recalc() {
+    var inp = readInputs();
+    var r = rvbCompute(inp);
+    if (r.downClamped) {
+      warnEl.textContent = "Heads up: the down payment entered is below the legal minimum for this price. The minimum down payment is 5 percent of the first $500,000 of the price plus 10 percent of the portion above $500,000, and 20 percent of the price on homes of $1,500,000 or more. The results below use the minimum of " + money(r.minDown) + " instead.";
+      warnEl.className = "calc-warn show";
+    } else {
+      warnEl.textContent = "";
+      warnEl.className = "calc-warn";
+    }
+    headlineEl.innerHTML = r.breakEvenYear > 0
+      ? "Buying comes out ahead in <strong>year " + r.breakEvenYear + "</strong>. From that year on, the total cost of buying, including what you would get back on a sale, is lower than the total cost of renting for these inputs."
+      : "For these inputs, <strong>renting stays cheaper over the full 30 years</strong>. Buying never catches up within the 30 year window shown.";
+    paymentEl.textContent = money2(r.payment) + " per month";
+    if (r.premium > 0) {
+      cmhcRowEl.style.display = "";
+      cmhcEl.textContent = money(r.premium) + " (" + r.premiumRatePct.toFixed(2) + " percent of the mortgage, at " + r.ltvPct.toFixed(1) + " percent loan to value)";
+      cmhcNoteEl.textContent = "The premium is financed into the loan, so it is repaid inside the monthly payment. It excludes provincial sales tax on the premium, which applies in some provinces and is usually due in cash at closing. Your loan total with the premium is " + money(r.loan) + ".";
+    } else {
+      cmhcRowEl.style.display = "none";
+      cmhcNoteEl.textContent = "No CMHC premium applies at this down payment level, because the down payment is 20 percent or more of the price.";
+    }
+    qualifyingEl.textContent = r.qualifyingPct.toFixed(2) + " percent";
+    upfrontRentEl.textContent = money(r.upfrontRent);
+    upfrontBuyEl.textContent = money(r.upfrontBuy);
+    tbodyEl.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    r.rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      if (row.year === r.breakEvenYear) tr.className = "be-row";
+      var cells = [String(row.year), money(row.rentNet), money(row.buyNet), money(row.rentAvg), money(row.buyAvg)];
+      cells.forEach(function (c) {
+        var td = document.createElement("td");
+        td.textContent = c;
+        tr.appendChild(td);
+      });
+      frag.appendChild(tr);
+    });
+    tbodyEl.appendChild(frag);
+    scheduleSyncUrl(inp);
+  }
+  /* Load from the query string first, falling back to the defaults in
+     the HTML value attributes. The FIELDS def properties were removed:
+     setting values from them at init would have reformatted entries
+     such as 1.0, 3.0 and 5.0 to 1, 3 and 5, so the HTML attributes stay
+     the single source of truth for defaults. */
+  var params = new URLSearchParams(window.location.search);
+  FIELDS.forEach(function (f) {
+    var v = params.get(f.key);
+    if (v !== null && v !== "" && isFinite(parseFloat(v))) f.el.value = v;
+    f.el.addEventListener("input", recalc);
+  });
+  copyBtnEl.addEventListener("click", function () {
+    flushSyncUrl();
+    var done = function () { copyNoteEl.textContent = "Link copied. It carries every input above."; };
+    var failed = function () { copyNoteEl.textContent = "Copy did not work. Copy the address bar URL instead; it carries every input above."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).then(done, failed);
+    } else { failed(); }
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline backup copy basics: the copy ransomware cannot reach | Data Management Basics</title>
+<meta name="description" content="An offline backup protects because of its state between backups, not at the moment of copying. What counts as offline, offline vs immutable vs offsite, and a two-set rotation procedure with a recovery order.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Offline backup copy basics: the disconnected copy, and the rotation that keeps it current</h1>
+  <p class="meta">Backups &middot; Published October 19, 2026</p>
+
+  <p>Most backup advice counts copies. Ransomware counts <em>reachable</em> copies, and it counts them first, because destroying the backups is what turns an infection into a ransom. That is the gap in the classic 3-2-1 rule as it is usually taught: three copies, two media types, one offsite sounds complete, but if all three copies are mounted, synced, or signed in at the moment an attack lands, all three can be encrypted in the same incident. The modern extension of the rule adds a fourth element, 3-2-1-1, where the final 1 is a copy that is offline or immutable: physically disconnected, or logically locked, so that nothing running on the network can reach it at all. This guide covers that copy specifically: what counts as offline, what does not, and the rotation routine that keeps a disconnected copy current enough to be worth restoring.</p>
+
+  <h2>What "offline" actually means</h2>
+  <p>An offline backup is a copy stored disconnected from any network, and its protection comes from exactly that disconnection: ransomware spreading through a network cannot encrypt or delete files it cannot reach. The creation routine is deliberately mundane, copy the data to an external drive or standalone store, then disconnect it, power and network both, and store it securely. Suitable media are unglamorous: external hard drives and SSDs, tape, and write-once WORM storage, chosen by retention needs and tamper resistance rather than by speed.</p>
+  <p>Three common arrangements fail the definition, and naming them matters because each is widely believed to be an offline copy. A backup drive that stays plugged in for convenience is online, reachable, encryptable, deletable. A cloud folder that syncs continuously is online in the same way, whatever the marketing calls it; sync faithfully propagates deletions and encryption. And a network backup server administered with the same credentials as everything else is reachable through those credentials: attackers hunt backup shares, sync targets, and backup admin credentials specifically, which is why access to the backup system itself needs its own protection, including multi-factor authentication. The scale of that hunting is the sobering statistic in InventiveHQ's ransomware-backup analysis: attackers attempt to compromise backups in roughly 94% of ransomware attacks, a figure the article attributes to Sophos. The offline copy is not a refinement of the backup plan. It is the part of the plan the attack cannot negotiate with.</p>
+
+  <h2>Offline, immutable, offsite: three different protections</h2>
+  <table>
+    <tr><th>Protection</th><th>What it defeats</th><th>What it does not defeat</th><th>Typical form</th></tr>
+    <tr><td>Offline (air-gapped)</td><td>Network-spread ransomware, remote deletion, stolen credentials</td><td>Fire or theft at the storage location; its own media failure</td><td>External drive or tape, disconnected and stored securely</td></tr>
+    <tr><td>Immutable (locked)</td><td>Deletion or alteration during the lock period, even with admin credentials</td><td>Loss of the account or provider holding it</td><td>Cloud object lock, immutable backup appliance, WORM media</td></tr>
+    <tr><td>Offsite</td><td>Fire, flood and theft at the main location</td><td>Ransomware, if the offsite copy is network-reachable</td><td>A copy in a different location or a separate cloud region</td></tr>
+  </table>
+  <p>The three are complements, not substitutes, and the decision framework is to hold at least two of the three properties across the copy set. The humble rotated external drive quietly delivers two of them, offline always, offsite whenever the disconnected set is stored away from the computers, which is why it remains the standard recommendation for homes and small teams despite being the least automated option on the table.</p>
+
+  <h2>The two-set rotation, step by step</h2>
+  <ol>
+    <li>Buy two backup drives of the same adequate capacity and label them physically. SET A and SET B, with the label on the drive, not the box.</li>
+    <li>Connect Set A only. Run the full backup. Verify it completed and spot-restore one file.</li>
+    <li>Disconnect Set A completely, cable out, not merely powered off, and store it away from the computer, ideally in a different building.</li>
+    <li>Connect Set B and repeat: backup, verification, disconnect. From this point one set is always away and disconnected while the other is in use.</li>
+    <li>Swap on a fixed cadence written in a calendar, not on memory: the offline guides' general cadence is daily for critical data and weekly for less-critical data; for most homes and small teams a weekly full rotation is the honest sustainable version.</li>
+    <li>Never connect both sets at the same time. The rotation's entire value is that no single moment exposes every copy.</li>
+    <li>Keep more than one restore point per set where the backup tool supports it, so a problem copied last week can be rolled back past, not just restored.</li>
+  </ol>
+  <p>The rotation's honest cost is the gap: an offline copy is only as fresh as its last swap, so the recovery question to answer in advance is "how many days of work can be re-done?", the cadence follows from that answer, not from a guide. A set that is three months stale is still vastly better than no offline copy, but the time to learn its age is during setup, not during an incident.</p>
+
+  <h2>Recovery order after an incident</h2>
+  <p>If the worst happens, sequence matters more than speed. Isolate the infected machines from the network first, so the recovery does not rejoin the problem. Then verify the offline copy before restoring anything: the offline-backup guidance is explicit that backup integrity should be verified, checksums are the named method, because restoring corrupted or tampered files onto clean machines wastes the one clean start available. Restore to machines that are clean or rebuilt, not to the still-suspect originals. Finally, run the review the incident has earned: how the intrusion got in, which credentials it held, and why the online copies fell, and patch those gaps before the rotation resumes, or the new copies inherit the old exposure.</p>
+
+  <h2>What success looks like</h2>
+  <p>At any moment, including right now, unannounced, one complete copy of the important data sits disconnected, in a different place from the computers, with its set label and its backup date written on it. The swap cadence is in a calendar and has actually been kept for the last two cycles. A test restore from the offline set has been done at least once, so the copy is proven readable rather than assumed readable. And the maximum data loss the setup permits, the days since the last swap, is a number the owner has chosen knowingly, not a surprise waiting inside a crisis.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Is a cloud backup an offline copy?</strong> Not while it syncs or stays signed in and reachable. A cloud copy with an immutability lock (object lock) provides the locked-copy protection instead, a different, also valid member of the 3-2-1-1 family.</p>
+  <p><strong>Why two drive sets instead of one?</strong> With one set, the copy is at the computer, connected, exactly when it is being updated, and a single set is a single point of failure. Two sets guarantee one is always away and disconnected.</p>
+  <p><strong>Can the offline copy be automated?</strong> Only partly. Local scripts and appliances can attach, copy, and detach removable media on a schedule, but for most small setups the human swap is the mechanism, which is why the cadence belongs in a calendar.</p>
+  <p><strong>Sources checked 19 October 2026:</strong> EveZone offline-backups ransomware guide; InventiveHQ, What backup strategy defends against ransomware; Zmanda, How to prevent ransomware attacks on backups.</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

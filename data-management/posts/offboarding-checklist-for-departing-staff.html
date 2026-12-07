@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offboarding checklist for departing staff: files, access, and the order that prevents lockouts | Data Management Basics</title>
+<meta name="description" content="When someone leaves a small team, the order of the file-and-access steps matters more than the list. Suspend before delete, transfer ownership before closure, the Google and Microsoft deadlines, a two-speed checklist, and a verification pass.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Offboarding checklist for departing staff: files, access, and the order that prevents lockouts</h1>
+  <p class="meta">Permissions &middot; 8 min read</p>
+
+  <p><em>Published 2026-10-18.</em></p>
+
+  <p>When someone leaves a small team, the damage rarely comes from malice. It comes from sequence. Delete the account before transferring the files and the files go with it. Remove the licence before anyone has opened the mailbox and a deadline starts ticking. Forward the email, then delete the account the forwarding depends on, and the forwarding silently stops. This guide covers the file-and-access half of offboarding, not payroll, contracts, or the exit conversation, as one ordered procedure, drawn from Google's and Microsoft's own admin documentation, with the deadlines those documents set and a verification pass at the end. General information only; employment and privacy law vary by place, and anything contested belongs with HR or a lawyer, not a checklist.</p>
+  <h2>Why order matters more than completeness</h2>
+  <p>Both big suites are built around the same asymmetry: <strong>suspending is reversible and instant; deleting starts clocks.</strong> In Google Workspace, an administrator can suspend a user, which blocks their access to the organisation's services while their data stays exactly where it is. In Microsoft 365, Microsoft's official removal process likewise starts with preventing sign-in, and only ends, seven steps later, with deleting the account. Deletion is where the traps are. Google's documentation is blunt: a super administrator can transfer a departing user's files and data to a new owner at deletion, and if the content is not transferred, the content is deleted. Microsoft's documentation carries the matching warning in the other direction: do not delete an account you have set up email forwarding or a shared-mailbox conversion on, because both need the account to anchor them. The checklist below is ordered so that nothing irreversible happens until everything it would destroy has been moved, saved, or deliberately released.</p>
+  <h2>Before the last day: the inventory</h2>
+  <p>Most offboarding failures are inventory failures, the tool nobody remembered the leaver used, the spreadsheet that lived in their personal Drive. Build the list while the person is still there to ask.</p>
+  <ol>
+    <li>List the accounts: the main suite account (Google Workspace or Microsoft 365), plus every standalone tool, shared drive, and service the role touches, including the small ones, which are the ones that get forgotten.</li>
+    <li>List the shared passwords the person knows. A password manager's access report is the reliable version of this list; memory is not.</li>
+    <li>Identify the files the leaver <em>owns</em> inside team systems, documents in their personal Drive or OneDrive that colleagues open every week. Ownership, not access, is what deletion puts at risk.</li>
+    <li>Name the successor for each item: who receives the files, who reads the mailbox, who takes over each tool. Unassigned items default to a manager, not to nobody.</li>
+    <li>Collect the device list: company laptops, phones, and drives to come back, and any personal devices holding business data.</li>
+  </ol>
+  <h2>The last-day sequence, in order</h2>
+  <ol>
+    <li><strong>Suspend or block the main account first.</strong> Google: suspend the user, access stops, data remains. Microsoft: prevent sign-in, the first step of its official sequence. Do not delete anything yet.</li>
+    <li><strong>Revoke sessions and app access.</strong> Suspended accounts can leave signed-in phones and authorised third-party apps behind; sign out all sessions and revoke tokens so access actually ends, including on mobile apps.</li>
+    <li><strong>Rotate the shared passwords the leaver knew.</strong> Every shared login changes. The password manager shows what they had access to, which is the checklist for this step.</li>
+    <li><strong>Transfer file ownership.</strong> In Google Workspace, transfer the files the leaver owns in Drive to the named successor (an admin can do this, including as part of deletion, but doing it before deletion is the safer order). In Microsoft 365, give the successor access to the leaver's OneDrive and Outlook data before the account is deleted, per Microsoft's sequence.</li>
+    <li><strong>Set up mailbox continuity.</strong> Forward the address to the successor or convert the mailbox to a shared mailbox, and add an auto-reply naming the new contact. Then note the consequence: an account anchoring forwarding or a shared mailbox must not be deleted, it stays, unlicensed or suspended, for as long as the continuity is needed.</li>
+    <li><strong>Recover devices and clear personal ones.</strong> Collect company devices; check that nothing important lives only on them before any wipe. For the leaver's own phone or laptop, use the suite's remote wipe to remove just the business data.</li>
+    <li><strong>Remove the licence, not yet the account.</strong> Microsoft's guidance makes the point precisely: removing the licence while keeping the account leaves the OneDrive content accessible even beyond the post-deletion retention window, the cheap way to stop paying without starting the deletion clock.</li>
+  </ol>
+  <h2>Two speeds: planned departure, sudden departure</h2>
+  <p>The steps do not change; the timing does. One published IT checklist for small teams lays the two speeds out side by side, and the pattern generalises:</p>
+  <table>
+    <tr><th>Area</th><th>Planned departure</th><th>Sudden or difficult departure</th></tr>
+    <tr><td>Main account</td><td>Disable at the end of the last working day</td><td>Disable immediately, before or during the conversation</td></tr>
+    <tr><td>Active sessions</td><td>Revoke on the last day</td><td>Revoke immediately, including mobile apps</td></tr>
+    <tr><td>Shared passwords</td><td>Rotate after departure</td><td>Rotate the most critical ones the same day</td></tr>
+    <tr><td>Files and data</td><td>Hand over ownership during the notice period</td><td>Transfer ownership administratively</td></tr>
+    <tr><td>Devices</td><td>Collect, back up if needed, wipe and reissue</td><td>Lock or wipe remotely if not returned</td></tr>
+    <tr><td>Physical access</td><td>Collect keys and cards on the last day</td><td>Deactivate cards immediately</td></tr>
+  </table>
+  <p>The decision framework underneath the table is simple: the friendlier and more certain the departure, the more of the work can happen cooperatively during the notice period, the leaver can hand over files, explain the odd folder, and name the tools only they used. The moment the departure is sudden or strained, the order inverts: access steps move to the first hour, and the cooperative steps are replaced by administrative ones. What never changes is the rule one checklist states as its golden rule: access ends when employment ends, a former employee should not be able to sign in to a single system the day after they leave.</p>
+  <h2>The deadlines that punish delay</h2>
+  <table>
+    <tr><th>Deadline</th><th>Source platform</th><th>What it means</th></tr>
+    <tr><td>20 days</td><td>Google Workspace</td><td>A deleted user can be restored within 20 days of deletion so their data can still be transferred; after that, the route closes</td></tr>
+    <tr><td>30 days</td><td>Microsoft 365</td><td>After an account is deleted, its OneDrive and Outlook content is retained for 30 days, during which the account can be restored and access regained</td></tr>
+    <tr><td>~30 days</td><td>Microsoft 365</td><td>A deleted account stays inactive, and restorable, for approximately 30 days before permanent deletion</td></tr>
+    <tr><td>No clock</td><td>Microsoft 365</td><td>Remove the licence but keep the account, and the OneDrive content remains accessible past 30 days, the pause button the other rows lack</td></tr>
+  </table>
+  <p>Google offers the same idea under different names: instead of deleting, suspend the user, or use one of its documented preservation routes, an Archived User licence, a Vault export, the Data Export tool, or a Drive transfer, each suited to a different retention need. The practical reading of the table: deletion is a retention decision disguised as a tidy-up. Make it when the retention question is answered, not when the desk is cleared.</p>
+  <h2>Verify, then close the account on retention's schedule</h2>
+  <p>Finish with a pass that proves the sequence worked, because each step fails silently in its own way:</p>
+  <ol>
+    <li>Open three transferred files <em>as the new owner</em> and confirm they can be viewed and edited. A transfer that was requested is not a transfer that happened.</li>
+    <li>Send a test message to the leaver's address and confirm it lands with the successor or the shared mailbox.</li>
+    <li>Try the old shared passwords that were rotated; confirm they no longer work anywhere.</li>
+    <li>Attempt a sign-in on the suspended account from a clean browser; confirm it is refused.</li>
+    <li>Write the offboarding log: date, who ran it, what was transferred where, which accounts remain open (and why, forwarding anchor, retention hold), and the date on which deletion will be reconsidered.</li>
+  </ol>
+  <p>Only then does the account get deleted, on the date the retention decision sets, with the transfer step in Google's deletion flow used as the final safety net, not the first resort.</p>
+  <h2>What success looks like</h2>
+  <p>Success is a one-page log, written the week of the departure, that lets a stranger answer four questions: Can the leaver still sign in anywhere? (No, verified.) Who owns their files now, and was it checked? (Named, opened, confirmed.) Where does their email go? (Named destination, test message received.) And what is still open, why, and until when? A departure that produces that page will not generate a panicked discovery three months later.</p>
+  <h2>FAQ</h2>
+  <p>Should the account be deleted on the last day? Almost never. Suspend or block sign-in on the last day, that is what ends access. Deletion is a separate, later decision that starts the 20- and 30-day clocks above and destroys anything that was not transferred.</p>
+  <p>What about files in shared drives, do they need transferring? Shared drives are owned by the team rather than the person, which is exactly why they are safer; the exposure is concentrated in files the leaver personally owns in their own Drive or OneDrive. That asymmetry is an argument for moving team work into shared drives long before anyone resigns.</p>
+  <p>How long should the mailbox stay forwarded? As long as clients and suppliers still write to it, commonly a few months, with the account kept (unlicensed or suspended) for exactly that long, because forwarding and shared mailboxes stop working if the anchoring account is deleted.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

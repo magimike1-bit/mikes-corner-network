@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sync vs backup: what actually protects your files when something goes wrong | Data Management Basics</title>
+<meta name="description" content="Sync mirrors the current state of a folder; backup preserves recoverable earlier states. A side-by-side comparison, five loss scenarios scored, retention windows explained, and a procedure to classify your folders.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Sync vs backup: what actually protects your files when something goes wrong</h1>
+  <p class="meta">Backups &middot; 7 min read</p><figure class="post-figure">
+  <img class="post-image" src="../images/sync-vs-backup-what-actually-protects-files.jpg" alt="Two smiling computers exchanging files with circular arrows, beside an open safe holding neat file folders" loading="lazy" width="2736" height="912">
+  <figcaption>Sync keeps devices matched; backup keeps folders safe, two different jobs.</figcaption>
+</figure>
+
+
+  <p><em>Published 2026-10-16.</em></p>
+
+  <p>Sync and backup are sold in the same menus, live in the same apps, and both end with files existing somewhere else, which is why they are so often confused. They solve different problems. Sync keeps the current state of a folder the same across devices and the cloud. Backup preserves recoverable earlier states over time. Vendor explainers draw the line the same way: cloud sync exists so multiple devices or users can reach the same files, while cloud backup exists to copy data to storage it can later be restored from. The distinction sounds academic until the day a folder is deleted, overwritten, or encrypted, at which point it is the only distinction that matters, because sync faithfully reproduces the disaster everywhere, while backup is the thing that can undo it.</p>
+  <h2>The two jobs, side by side</h2>
+  <table>
+    <tr><th>Question</th><th>Sync</th><th>Backup</th></tr>
+    <tr><td>What is it for?</td><td>Access and collaboration, the same current files on every device</td><td>Protection and recovery, getting data back after loss</td></tr>
+    <tr><td>Direction</td><td>Typically two-way: changes anywhere propagate everywhere</td><td>Typically one-way: copies flow to the backup store</td></tr>
+    <tr><td>What happens on delete?</td><td>The deletion propagates; a limited trash or version window may apply</td><td>Nothing, the backup copy stays until its retention expires</td></tr>
+    <tr><td>What happens on a bad edit?</td><td>The bad version becomes the version everywhere</td><td>Earlier versions remain available to restore</td></tr>
+    <tr><td>How far back can you go?</td><td>Days to months, set by the service and plan</td><td>As far as the backup retention you configured</td></tr>
+    <tr><td>Scope</td><td>Files inside the synced folders</td><td>Can include whole folders, drives, and system state</td></tr>
+  </table>
+  <p>Storage vendors make a related three-way split worth knowing: cloud storage is primarily for making files accessible and shareable, cloud sync creates matched folders between computers and the cloud, and cloud backup stores secondary copies whose primary purpose is restoration. Many households use the first two and assume they own the third.</p>
+  <h2>Run the five loss scenarios</h2>
+  <p>The fastest way to see which tool a folder actually has is to walk it through the ways files are really lost, and ask what happens next in each case.</p>
+  <ul>
+    <li><strong>Accidental deletion.</strong> Under sync, the deletion propagates to the cloud and other devices; recovery depends on the service trash window, commonly around 30 days on standard plans. Under backup, the file simply remains in the backup set until retention removes it.</li>
+    <li><strong>A bad overwrite.</strong> Sync replaces the good version with the bad one everywhere, subject to whatever version history the plan keeps. Backup holds the earlier version as a matter of design.</li>
+    <li><strong>Ransomware or corruption.</strong> Encrypted files inside a synced folder can become the newest synced state on every device. A backup that keeps multiple dated versions, especially one copy that is offline or immutable, offers a pre-attack state to return to.</li>
+    <li><strong>A lost or dead device.</strong> Here sync genuinely shines: sign in on the replacement device and the current files arrive. Backup also covers this, more slowly but more completely. This is the one scenario where the two look interchangeable, and it is the least dangerous of the five.</li>
+    <li><strong>Account loss or lockout.</strong> If the only other copy lives inside the same cloud account, losing the account can mean losing both copies at once. A backup held somewhere independent, a local drive, a different service, survives the account.</li>
+  </ul>
+  <p>Scored honestly, sync wins scenario four, draws nothing, and loses or merely time-limits the rest. That is not an argument against sync; it is an argument against asking sync to do a second job it was never built for.</p>
+  <h2>The fine print: retention windows</h2>
+  <p>Sync services are not defenceless, most keep deleted files and earlier versions for a limited window, and that window quietly decides how much recovery they really offer. Reporting on mainstream services puts the standard deleted-file window at about 30 days on a basic plan, extending to around 120 days or more on higher tiers in at least one well-known case. Thirty days is generous for a mistake noticed this week and useless for a deletion discovered next quarter, a missing tax folder found at filing time, a project folder a colleague emptied months ago. Backup retention, by contrast, is a setting the owner chooses, and serious backup tools are expected to recover files deleted long ago and to step back through a file history rather than only its recent past. When comparing any two services, the retention window, for deletions and for versions, stated separately, is the number that predicts how a bad day ends.</p>
+  <h2>Classify your folders: a short procedure</h2>
+  <ol>
+    <li>List the folders that matter and, for each, write down where its copies live today: this device only, a sync service, a backup destination, or several.</li>
+    <li>For each folder, name the worst realistic loss from the five scenarios above, deletion, overwrite, encryption, device loss, account loss.</li>
+    <li>Check the recovery path for that worst case, in the actual service: open the trash or version history, find its retention window in the plan details, and note the date after which recovery becomes impossible.</li>
+    <li>Mark each folder sync-only, backup-only, or both. Working folders shared across devices usually deserve both: sync for daily access, backup for recovery.</li>
+    <li>Fix the gaps in order of irreplaceability: photos and financial records first, re-downloadable material last or never.</li>
+    <li>Record the classification and the retention windows in one short note, and revisit it when a plan changes, windows shrink quietly when a subscription is downgraded.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Every folder that would hurt to lose has a named recovery path that does not depend on noticing the loss within a few weeks: a backup copy with retention the owner chose, tested by restoring one file. Sync still does its real job, the same current files on every device, but nobody describes it as the backup any more, because the classification note says, folder by folder, which tool is actually standing guard.</p>
+  <h2>FAQ</h2>
+  <p>Is a synced folder with version history good enough as a backup? For recent, noticed mistakes, often yes. The limits are the window, the scope, only synced folders are covered, and the account itself being the single point of failure. Irreplaceable data deserves a copy outside those limits.</p>
+  <p>Can one service do both jobs? Some products bundle sync and backup features, and that is fine, what matters is which feature protects which folder, and whether the backup side keeps independent, dated versions rather than a mirror.</p>
+  <p>What is the cheapest real improvement? Add one backup destination for the sync-only folders that matter most, an external drive on a schedule is enough to change the outcome of four of the five scenarios. General information only; business continuity obligations vary and are not covered here.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

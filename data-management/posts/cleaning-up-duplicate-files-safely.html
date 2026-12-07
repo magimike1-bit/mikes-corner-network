@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cleaning up duplicate files safely: prove it is a copy before you delete it | Data Management Basics</title>
+<meta name="description" content="Same name does not mean same file, and same file does not need the same name. Size first, hash second, dry run always, Recycle Bin before permanent: a safe duplicate cleanup for a home or small-office drive.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Cleaning up duplicate files safely: prove it is a copy before you delete it</h1>
+  <p class="meta">Cleanup &middot; 5 min read</p>
+  <p><em>Published 2026-10-14.</em></p>
+  <h2>The two lies duplicate files tell</h2>
+  <p>Duplicate cleanup goes wrong in two opposite ways, and both start with trusting names. Lie one: two files with the same name are the same file. They may be two versions of a report, two different photos from a camera that restarted its numbering, or a draft and the signed final that happen to share a title. Delete by name and you can destroy the only good version. Lie two: two files with different names are different files. The downloads folder of any long-lived computer holds the same installer, statement, and photo under three names each, invisible to every name-based search.</p>
+  <p>The way out is to stop asking names entirely. A duplicate is a fact about content: two files are duplicates when their contents are byte-for-byte identical, and there is a cheap, exact test for that, which the rest of this guide builds a safe procedure around. Everything else (names, sizes, dates) is a hint for where to look, never the verdict.</p>
+  <h2>Why size comes first, and hashes decide</h2>
+  <p>Hashing a whole drive takes time, so practical duplicate finders work in passes. The first pass groups files by size, because files of different sizes cannot possibly be identical, and this discards most of the drive instantly without reading a byte of content. Only same-size candidates go to the second pass: a cryptographic hash, a short fingerprint computed from the file&#x27;s contents. Files whose hashes match are exact copies, whatever their names, folders, or dates say. Tools implement exactly this escalating logic, grouping by size, then partial hashes, then a full hash for the survivors.</p>
+  <p>On Windows you can run the deciding pass yourself: a PowerShell line using Get-FileHash across a folder groups files by hash value, and every group with more than one member is a set of identical files. Note what that command does not do: it deletes nothing. Detection and deletion are separate steps, and keeping them separate is the entire safety model of this guide.</p>
+  <h2>The procedure, end to end</h2>
+  <p>Work one folder tree at a time, starting where duplicates breed: Downloads, then photo imports, then shared work folders. The full sequence:</p>
+  <ol>
+    <li>Back up the folder tree, or at minimum confirm your regular backup has run, before deleting anything at all.</li>
+    <li>Group candidates by size, and hash only the same-size groups (or point a reputable duplicate finder at the folder and let it do the same).</li>
+    <li>Produce the duplicate groups as a list, a dry run, and read it. Every group gets a decision in the next step before anything is deleted.</li>
+    <li>Choose the surviving copy in each group using the rule below, and mark the rest for removal.</li>
+    <li>Delete to the Recycle Bin or Trash, never permanently on the first pass, and live with the result for a week or two before emptying it.</li>
+    <li>Success check: after deletion, open two or three surviving files from the biggest groups and confirm they are the content you meant to keep. If the dry run surprised you at any point, stop and re-read before deleting more.</li>
+  </ol>
+  <h2>Which copy survives: location beats date</h2>
+  <p>When a group has three identical copies, any of them preserves the content, but they are not equal as records. Keep the copy that lives in the right place: the one inside the organised folder, the project directory, or the photo library, over the stray copies in Downloads, on the desktop, or inside an email-attachment folder. Keep the copy with the meaningful name over the one called copy, final (2), or a string of numbers. Newest is a weak tiebreaker, not the rule: the newest copy of a file is sometimes the one something synchronised badly, while the correctly filed original sits older and correct.</p>
+  <p>Two exclusions protect you from the classic disasters. Never include system folders, program folders, or application data in a duplicate sweep: programs legitimately install identical files in several places, and deleting their copies breaks them in ways that surface weeks later. And treat synced folders, OneDrive, iCloud Drive, Dropbox and their kin, as one location, not several: deleting a file inside them deletes it on every device at the next sync, which is a feature when you meant it and a catastrophe when you were only tidying the laptop.</p>
+  <table>
+    <tr><th>Signal</th><th>What it proves</th><th>What it does not prove</th></tr>
+    <tr><td>Same name</td><td>Worth a look</td><td>That the contents match</td></tr>
+    <tr><td>Same size</td><td>Worth hashing</td><td>That the contents match</td></tr>
+    <tr><td>Same content hash</td><td>The files are byte-for-byte identical</td><td>Which copy you should keep</td></tr>
+    <tr><td>Newest date</td><td>A weak tiebreaker</td><td>That it is the correct or filed copy</td></tr>
+  </table>
+  <h2>Photos and the special cases</h2>
+  <p>Photo libraries deserve their own lane. On a Mac, the Photos app maintains a Duplicates collection under Utilities that finds duplicate photos and videos inside the library and can merge them, which is safer than deleting image files behind the library&#x27;s back. Similar near-duplicates, the burst of five near-identical shots, are not content duplicates at all: a hash will correctly call them different files, and choosing among them is a photograph decision, not a cleanup step. Keep the cleanup for exact copies, and make the burst decision separately, with your eyes.</p>
+  <p>When the sweep finishes, expect the real win to be clarity more than gigabytes, unless your drive was carrying many large installers and video copies. A folder tree where every file exists once, in its proper place, is one you can back up, search, and reason about. That, more than the reclaimed space, is what the afternoon buys.</p>
+  <h2>Worked example: the downloads folder, audited</h2>
+  <p>A realistic downloads folder, swept by the procedure, shows what each pass contributes. The size pass groups a handful of large installers that have been downloaded repeatedly, several PDF statements saved under a new name every month, and a video exported twice. Nothing has been read yet and the candidate list is already short, which is the size pass doing its silent work: the thousands of unique-sized files in the folder were never candidates at all, and no tool needed to open them.</p>
+  <p>The hash pass then separates the group into truths. The installers are exact duplicates, four copies of one file, of which the correctly filed copy in the software folder survives. The statements split unexpectedly: most months are duplicates of one download, but two are different files wearing similar names, revised statements whose contents changed. A name-based cleanup would have destroyed one of those revisions while congratulating itself; the hash kept the distinction because it never consulted the names. The two video exports differ by a few seconds of trimmed footage and are not duplicates at all, whatever the folder&#x27;s appearance suggested.</p>
+  <p>The deletion, when it comes, is almost anticlimactic, and it should be: a short list, each item already decided, sent to the Recycle Bin rather than erased, and checked a week later before the bin is emptied. Total reclaimed space in folders like this is usually a few gigabytes. Total value is larger: a downloads folder that can be trusted at a glance, where every remaining file is the only copy of itself, filed where a person looking for it would think to look.</p>
+  <h2>FAQ</h2>
+  <p>Is it safe to let a duplicate finder delete automatically? Let it detect automatically and delete in dry-run-plus-review mode. The automatic deletion modes are exactly how the one good copy of something leaves through a door you were not watching.</p>
+  <p>What about empty files and zero-byte duplicates? They hash identically and appear as duplicates. Most are harmless placeholders apps create; delete them only inside your own document folders, never inside program or system areas.</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

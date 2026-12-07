@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ransomware Recovery Checklist for Small Teams: Contain, Report, Restore | Data Management Basics</title>
+<meta name="description" content="A practical ransomware recovery checklist for a small team: the first-hour steps that matter, what to do before touching any backup, and how to come back from clean copies without making it worse.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Ransomware recovery checklist for small teams: what to do in the first hour, and what not to touch</h1>
+  <p class="meta">Security &middot; 9 min read &middot; Published October 20, 2026</p>
+
+  <p><strong>Disclaimer:</strong> This guide is general information about incident response, not professional cybersecurity advice. An active ransomware incident is a job for your IT provider and, where relevant, law enforcement or a cyber-insurance response team.</p>
+
+  <p>Most backup advice counts copies. Ransomware counts <em>reachable</em> copies, and it counts them first,
+ because destroying the backups is what turns an infection into a ransom. That single fact reshapes the whole
+ recovery checklist: the order of the first hour matters more than its speed, a backup you touch too early can be
+ lost, and the question of paying never arises if the backup design was right. This guide is a checklist for a small
+ team with no dedicated security staff, built on the published CISA response sequence and post-incident write-ups.</p>
+
+  <h2>The first hour, in order</h2>
+  <ol>
+    <li><strong>Isolate, do not shut down.</strong> Work out which systems look affected and disconnect them from the
+ network, unplug Ethernet, drop Wi-Fi, and if several machines look affected, take the network offline.
+ Shutting a machine down destroys evidence held in memory, so isolation comes first wherever possible.</li>
+    <li><strong>Go out-of-band.</strong> Coordinate by phone or a channel off the affected network, not the email
+ or chat that may already be in the attacker's hands. This is the step most improvised responses skip, and skipping
+ it can tip the attacker off to everything you do next.</li>
+    <li><strong>Call your IT support, then your cyber-insurer.</strong> Many insurers require early notification and
+    will supply an incident-response team. Work from a written plan, not from memory.</li>
+    <li><strong>Record what is visible.</strong> Capture the ransom note, changed file extensions, affected devices,
+    times, error messages and what has already been done. Recording comes before any wiping or restoring.</li>
+    <li><strong>Preserve evidence, then report.</strong> Save logs and snapshots under the incident lead's direction,
+ then report the incident. CISA's StopRansomware channel, the local FBI field office, the FBI's Internet
+ Crime Complaint Center (ic3.gov), or the US Secret Service, and consider asking for their help.</li>
+  </ol>
+
+  <h2>What to do before touching any backup</h2>
+  <p>This is where small-team recoveries most often go wrong, in both directions: restoring too eagerly, or signing in
+ to the backup platform from a workstation that is itself compromised and handing the attacker the backup console.
+ The published sequence is explicit, contain the incident and protect the recovery path before any backup is
+ opened. Keep backup consoles, storage accounts, recovery keys and administrative devices separated from the affected
+ environment, and never sign in to a backup platform from a machine that may be compromised. Then assess: were the
+ backups actually clean, and were they disconnected or air-gapped at the time of the attack? This one assessment
+ usually determines how the whole recovery goes. If the backups were connected to the network and got encrypted too,
+ options narrow sharply.</p>
+
+  <h2>The restore: clean systems first, backups second</h2>
+  <p>Only after the threat is contained do you rebuild. The published procedure: wipe the affected machines and
+ rebuild them from known-good images, restore data from backups you have verified are clean, and prioritise the
+ systems that matter most for safety, revenue and customer access first. Rebuild in a segmented environment so
+ nothing rejoins the live network until it is confirmed clean. Then run full malware scans on restored systems before
+ they reconnect, moving too fast here can reinfect an environment you just cleaned. Check cloud infrastructure
+ too: new firewall rules, modified identity permissions or automation scripts can be the attacker's way back in.</p>
+
+  <h2>The ransom question, decided before the crisis</h2>
+  <p>The FBI and CISA discourage paying. Payment funds more attacks, it may carry legal risk, and it does not
+ guarantee a working decryption key, or that the key arrives at all. The honest version of this advice for a
+ small team is that the decision should never be made at 2 a.m. under pressure: it is a decision for leadership,
+ legal counsel and law enforcement together. And the operational reason the question can often be avoided entirely is
+ backup design: tested backups that ransomware cannot encrypt or delete, offline copies, immutable copies,
+ restoration drills run on a schedule, are what let an organisation decline the ransom and rebuild instead.</p>
+
+  <h2>After: the review that closes the entry point</h2>
+  <p>Once operations are stable, run a proper post-incident review. Identify the entry point, a phishing email,
+ an exposed remote-desktop port, an unpatched vulnerability, and fix that specific gap rather than buying
+ generic security. Update the written plan with what was actually learned, not what the textbook says: who was
+ called, what worked, what was improvised. Then strengthen the posture the review found weak: software kept current,
+ a second sign-in step on every account including administrators, administrator rights granted only where needed,
+ and a restore drill that proves the backups still work.</p>
+
+  <h2>Your one-page plan, written this week</h2>
+  <p>Everything above assumes the plan exists, and for a small office one page is enough. The published small-office
+ version covers four items: who to call (IT provider, insurer), how to disconnect affected computers, where the
+ backups are, including which copy is offline or immutable, and who talks to clients. Two extra lines
+ complete it: when the backups were last restore-tested, and which channel the team uses if the normal one is
+ compromised. A plan nobody has read is a suggestion; walk the team through it once, date it, and revisit it when
+ any of its facts change.</p>
+
+  <h2>What success looks like</h2>
+  <p>Success is an incident that never becomes a ransom: systems isolated within the first hour without wiping
+ evidence, a clean verified backup restored onto rebuilt machines, a report filed with the proper authorities, and a
+ review that names the entry point and closes it. The measure of the plan is not how fast it runs, it is that
+ it runs in the right order.</p>
+
+
+  <h2>The backup design that makes this checklist short</h2>
+  <p>Everything in the first-hour list gets easier when the backup design was finished before the incident. The
+ modern extension of the classic 3-2-1 rule adds a copy that is offline or immutable, physically disconnected,
+ or logically locked so nothing running on the network can alter or delete it, precisely because ransomware
+ hunts reachable backups first. Pair that with two disciplines: backups taken on a schedule rather than when
+ someone remembers, and restore tests run often enough that the team has <em>practised</em> recovery on a quiet
+ Tuesday instead of debuting it during an attack. Published readiness guidance asks the questions directly: when was
+ a file, and a mailbox, last restored, and did it work? Is at least one copy stored where office computers
+ cannot change or delete it? Does every account, administrators included, use a second sign-in step? Are all
+ computers on a supported, updated system? Who holds administrator rights, and does each of them need it? Clear,
+ specific answers mean the plan is real. Vague answers name this week's work, at a fraction of an incident's cost.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Can ransomware really infect my backups?</strong> Yes, any backup that is connected, mounted or
+ reachable from the network at the time of the attack can be encrypted or deleted with everything else. The
+ protection is design: offline copies, immutable storage, and a backup console no compromised workstation can reach.</p>
+  <p><strong>Should a small business pay the ransom?</strong> The FBI and CISA advise against it: it funds further
+  attacks, may be legally risky, and does not guarantee recovery. Make the decision with law enforcement and legal
+  counsel, and make your backups the reason you never have to ask the question.</p>
+  <p><strong>How often should a small team test restores?</strong> On a schedule, not on memory. The published
+ guidance is to restore from backups regularly and document the procedure so any team member can run it, an
+ untested backup is a hope, not a plan.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

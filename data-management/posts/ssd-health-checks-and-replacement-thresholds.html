@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSD Health Checks and Replacement Thresholds: Read the Log Before the Drive Decides | Data Management Basics</title>
+<meta name="description" content="How to read an SSD health log in the right order: critical warnings and media errors first, wear last. Which readings mean replace now, which mean watch, and a recheck cadence for households and small teams.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>SSD health checks and replacement thresholds: read the log before the drive decides</h1>
+  <p class="meta">Storage &middot; 7 min read</p>
+
+  <p><em>Published 2026-11-28.</em></p>
+
+  <p>Your SSD shows 92 percent health. Is that good, bad, or meaningless? The honest answer is that the percentage alone cannot tell you. A health figure is a vendor estimate of how much of the drive's rated write endurance has been consumed, not a verdict on the drive's condition. Two drives can show the same percentage and be in completely different shape, because one carries a clean error history and the other has started logging errors the percentage does not describe. This guide reads the health log in the order that matters, errors before wear, and turns each reading into a decision: replace now, plan a replacement, or simply check again in a few months.</p>
+
+  <h2>The direction problem: wear counts both ways</h2>
+  <p>The first trap is direction. On an NVMe drive, the standard field is called Percentage Used, and it counts up from 0 on a new drive. It is the maker's estimate of consumed endurance, and it is allowed to pass 100, because reaching 100 means the rated endurance estimate has been used up, not that the drive stops that day. Many SATA tools show the mirror image instead, a life remaining figure that counts down from 100, and the exact meaning of individual SATA wear attributes depends on the drive's firmware. Read a count-up number as if it were count-down and a healthy drive looks nearly dead; read it the other way and a worn drive looks new. Before acting on any percentage, name which direction your tool counts. That single check prevents the most common misreading in this whole topic.</p>
+
+  <h2>Read the log in this order</h2>
+  <table>
+    <tr><th>Priority</th><th>Signal</th><th>What it means</th><th>Action</th></tr>
+    <tr><td>1</td><td>Critical warning raised, or the drive has gone read-only</td><td>The drive itself is reporting a serious condition</td><td>Back up immediately, then replace</td></tr>
+    <tr><td>2</td><td>Media errors or uncorrectable errors above zero</td><td>Data has already failed to read or write correctly; error history predicts further errors better than wear does</td><td>Back up, replace soon, do not wait for the percentage to move</td></tr>
+    <tr><td>3</td><td>Available spare below its threshold</td><td>The reserve cells used to replace worn cells are nearly exhausted</td><td>Plan replacement this cycle</td></tr>
+    <tr><td>4</td><td>Percentage Used near or past 100, no errors</td><td>Rated endurance consumed, drive still functioning</td><td>Watch closely, budget for replacement, shorten the recheck interval</td></tr>
+    <tr><td>5</td><td>Wear rising, everything else clean</td><td>Normal ageing</td><td>Note it in the log and check again on schedule</td></tr>
+  </table>
+  <p>The order is the point. Fleet research summarised in the technical guides makes the same argument from the other side: a drive that has logged uncorrectable errors is far more likely to log more of them, while wear on its own grows slowly and predictably. Symptoms outrank numbers, too. A drive that disconnects, freezes a machine, or returns corrupted files has told you its condition directly, and that testimony beats a reassuring health badge every time.</p>
+
+  <h2>Where to find the readings</h2>
+  <p>On Windows, NVMe drives report health with nothing installed. Open Settings, then System, then Storage, then Advanced storage settings, then Disks and volumes, and open Properties for the drive. Windows shows estimated remaining life, available spare, and temperature, and it can raise three critical warnings: spare capacity low, reliability degraded, and the drive set to read-only. The catch is scope: Windows monitors NVMe SSDs only, not SATA SSDs or hard drives, so a missing health section on a SATA drive is the drive type, not a fault. For SATA drives on Windows, use the drive maker's own utility or a SMART reader. On a Mac, Disk Utility gives only a coarse verified or failing status; the full record needs smartmontools, installed through Homebrew, running smartctl against the drive. Linux uses the same smartctl tool, which prints the complete NVMe health log or the SATA SMART table.</p>
+
+  <h2>The check procedure, start to finish</h2>
+  <ol>
+    <li>Confirm the drive's contents are backed up before you start. Health checks are read-only, but a drive you are worried about deserves a current backup regardless of what the log says.</li>
+    <li>Record the drive's model, serial number, firmware version, and capacity in a short log file or note. Thresholds and attribute meanings are model and firmware specific, so the log entry is useless without them.</li>
+    <li>Read the full health log, not just the summary percentage, using the paths above for your operating system and drive type.</li>
+    <li>Work down the priority table: critical warning and read-only state first, then media and uncorrectable errors, then available spare against its threshold, then Percentage Used, then temperature and unsafe shutdown counts as context.</li>
+    <li>Assign the drive its action from the table, replace now, replace this cycle, or watch, and write the date, the key readings, and the action into the log.</li>
+    <li>Set the next check date before you close the log: quarterly for a drive in the watch band, every six to twelve months for a clean drive in a home machine, and monthly for a drive that holds the only copy of anything, which should not exist in the first place.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Every SSD in the household or the small team has a dated log entry with its readings and an action, no drive's condition rests on a single percentage, and the next replacement is a planned purchase made while the old drive still works, not an emergency made the morning it does not. The check itself takes about five minutes per drive once the first one is done.</p>
+
+  <h2>The trade-off nobody mentions</h2>
+  <p>Checking health is cheap; acting on it early costs money. Replacing a drive at the first sign of wear wastes the life left in it, and endurance ratings are estimates, so drives routinely work past them. Replacing late risks the data. The priority order above is the compromise: errors and warnings trigger action at any wear level, while wear alone triggers only attention. A drive at high wear with a clean error history is a drive to watch and to budget for, not a drive to panic about, and a drive at low wear with fresh media errors is the opposite. Keep the backup current either way, because the log is a forecast, and forecasts are sometimes wrong in both directions.</p>
+
+  <p>&mdash; Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

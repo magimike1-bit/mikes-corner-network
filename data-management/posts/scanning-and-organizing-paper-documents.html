@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanning and organizing paper documents: settings, searchable PDFs, and which originals to keep | Data Management Basics</title>
+<meta name="description" content="Scan paper once, properly: a settings table by document type from library and archives guidance, the OCR step and a search test that proves it worked, a naming pattern, and a decision framework for which paper originals still matter.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Scanning and organizing paper documents: settings, searchable PDFs, and which originals to keep</h1>
+  <p class="meta">Workflows &middot; 7 min read</p>
+
+  <p><em>Published 2026-10-17.</em></p>
+
+  <p>A scanner's default output is a photograph of a page: readable by a person, invisible to search, and usually named something like <em>scan0047.pdf</em>. A home scanning project succeeds or fails on the difference between that and a real digital archive, files whose text can be searched, whose names say what they are, and whose paper originals were kept or discarded by decision rather than by enthusiasm. This guide covers the whole job in that order: settings by document type, drawn from library and national-archives guidance rather than scanner marketing; the optical character recognition (OCR) step that makes a scan searchable, with a test that proves it worked; a naming and filing pattern; and finally the originals question, including published tax-record retention periods. The retention material is general information only, drawn from one tax authority's published guidance as an example, it is not tax or legal advice, periods differ by country and by record type, and anything with legal consequences deserves advice for the specific situation.</p>
+  <h2>The goal is a searchable archive, not a pile of pictures of paper</h2>
+  <p>The fact everything else follows from is Adobe's plain statement of what a fresh scan is: a PDF made by scanning a paper document contains only image data, not searchable text, until OCR converts the image of the words into a text layer. That is why a folder of default scans feels so disappointing a year later, nothing inside them can be found by searching for a name, a date, or an amount. Every setting and step below serves one of two purposes: keeping the image good enough for OCR to read accurately, and making sure OCR actually runs before the file is put away.</p>
+  <h2>Settings by document type</h2>
+  <table>
+    <tr><th>Document type</th><th>Resolution</th><th>Colour mode</th><th>Notes</th></tr>
+    <tr><td>Ordinary typed or printed pages (letters, statements, forms)</td><td>300 dpi</td><td>Grayscale</td><td>300 dpi is the generally recommended resolution for OCR accuracy in the Tulane University library guide and the business-as-usual figure in the National Archives of Australia specifications, at 100% original size</td></tr>
+    <tr><td>Small print (below 10-point type), dense fine print, faint originals</td><td>400 dpi</td><td>Grayscale</td><td>The library guide raises the recommendation to 400 dpi when the font size is below 10 points, because OCR needs more detail to separate small characters</td></tr>
+    <tr><td>Clean black-and-white text pages where file size matters</td><td>600 dpi</td><td>Black and white</td><td>Adobe's Acrobat optimisation guidance pairs black-and-white scans with 600 dpi (and grayscale or colour with 300 dpi); the library guide warns grayscale keeps more detail than black-and-white, so use this row for crisp originals, not faded ones</td></tr>
+    <tr><td>Pages where colour carries meaning (stamps, colour charts, annotated forms, photos in documents)</td><td>300 dpi</td><td>Colour</td><td>Both guides agree colour mode is for documents whose colour is information; the Australian specifications set non-colour documents to 8-bit greyscale instead</td></tr>
+    <tr><td>Photographs kept as photographs</td><td>Higher than document settings; out of this guide's scope</td><td>Colour</td><td>A photo being preserved as an image is a different job from a document being made searchable; do not let document settings flatten it</td></tr>
+  </table>
+  <p>Three supporting settings matter as much as the headline resolution. Format: the library guide recommends PDF, TIFF, and PNG, and warns that JPEGs lose quality with each edit and save, for documents, PDF is the practical home format, and the Australian specifications recommend PDF/A at maximum image quality with OCR applied, as the archival form. Alignment: straightness affects OCR quality, and skewed pages lead to inaccurate recognition, so pages should sit squarely; Acrobat's Deskew filter can straighten a tilted scan afterwards, and its Descreen and Text Sharpening filters exist for printed halftones and soft text respectively. Brightness and cleanliness: the library guide suggests medium brightness for most scans and notes that noise, speckles, streaks, watermarks, stamps, interferes with recognition, which is the technical version of "wipe the glass and flatten the page." One honest limit, from the same guide: OCR works best on good-quality typed documents, and handwriting is not easily read by it, so handwritten notes should be filed by name and date, not by expected search.</p>
+  <h2>The workflow: prepare, scan, recognise, verify, name, file</h2>
+  <ol>
+    <li>Prepare the batch. Sort paper into one document per scan, a statement, a letter, a receipt set, remove fasteners, and order the pages. Decide the destination folder and the name before scanning, not after.</li>
+    <li>Set the scanner from the table above: resolution and colour mode for the document type, output to PDF, and 100% size. In Acrobat's scan settings these are the Colour mode, Resolution, and Output choices (Create New PDF for a new document, Append to File only when genuinely extending one).</li>
+    <li>Scan, then run OCR immediately, while the paper is still in hand. In Acrobat: open the scanned PDF, choose All tools, then Scan &amp; OCR, then <em>In this file</em>, set the page range and the document's language, and select Recognize Text. Acrobat creates a searchable text layer; batches can be recognised across multiple files in one run with a chosen target folder.</li>
+    <li>Verify with a search test. Open the finished PDF and search (Ctrl+F or Cmd+F) for a distinctive word or number from the middle of the document, an amount, a surname, a reference number. If the search finds and highlights it, OCR worked. If the whole page highlights as one image or nothing is found, OCR did not run or failed; re-run it now, while re-scanning is still trivial.</li>
+    <li>Spot-check accuracy, as Acrobat's guidance directs after OCR: glance at a few recognised passages against the paper, especially numbers. OCR errors in prose are a nuisance; OCR errors in amounts and dates are wrong records.</li>
+    <li>Name and file the PDF at once (pattern below), and only then make the originals decision for that document, kept, or recycled, using the framework in the next section but one.</li>
+  </ol>
+  <h2>Naming and folders scans can actually be found in</h2>
+  <p>Searchable text does most of the finding, but names do the browsing. A workable pattern mirrors this site's file-naming guide: date first in year-month-day order so files sort chronologically, then who or what, then the document type, <em>2026-03-14_power-utility_march-statement.pdf</em>. Keep one folder per category (tax records by year, property, vehicles, health, household) rather than one folder per scanning session: a session folder records when scanning happened, which is never what a future search is about. The Australian archives guidance adds a professional habit worth borrowing at home scale: digitisation processes should include quality checks that copies are fit for purpose, at home, that is the search test in step 4, applied to every document rather than sampled occasionally.</p>
+  <h2>Which originals still matter</h2>
+  <p>Separate three questions that are often merged. Does an organisation need the paper itself? Does a retention period still cover the record? And does the paper carry something a scan cannot, seals, signatures, watermarks, the physical artifact's value? Decide per document:</p>
+  <table>
+    <tr><th>Category</th><th>Default decision</th><th>Reasoning</th></tr>
+    <tr><td>Everyday paper with no legal or financial weight (manuals, general correspondence, old notes)</td><td>Recycle after the search test passes</td><td>The scan is a convenience copy of something nobody will demand in an original form</td></tr>
+    <tr><td>Tax-supporting records (returns, income slips, receipts and statements supporting a filing)</td><td>Keep the paper, or at minimum keep it until the published retention period has plainly passed</td><td>The IRS's Topic No. 305 says supporting records must be kept as long as they may become material, generally until the period of limitations expires for that return (detail below)</td></tr>
+    <tr><td>Property records (purchase, improvement, and sale documents)</td><td>Keep while the property is held, and beyond</td><td>The IRS states property records must be kept until the limitations period expires for the year the property is disposed of, because they establish basis for gain or loss</td></tr>
+    <tr><td>Identity and civil documents (birth and marriage certificates, citizenship, wills, powers of attorney, deeds)</td><td>Always keep the originals; the scan is a finding aid and a backup, never a replacement</td><td>Issuers and courts deal in originals and certified copies for these; a home scan settles nothing on its own</td></tr>
+    <tr><td>Signed, sealed, or notarised documents</td><td>Keep the originals</td><td>The physical features are part of the document's evidentiary character, and a scan flattens exactly those features</td></tr>
+  </table>
+  <p>The retention detail behind the tax row, from IRS Topic No. 305 and stated as general information about one jurisdiction's rules: the assessment period is generally 3 years from filing; it stretches to 6 years where income that should have been reported was not and exceeds 25 percent of the gross income shown on the return; there is no limit at all where a fraudulent return is filed or no valid return is filed. Refund claims run on the later of 3 years from filing or 2 years after the tax was paid, with 7 years for claims based on a bad-debt deduction or a loss from worthless securities, and employment tax records carry at least 4 years. Read conservatively, those periods are why experienced filers keep tax paper for years rather than months, and why "the scan exists" is not, on its own, a destruction argument while a period is still open. Rules in Canada and elsewhere differ in both periods and detail; the framework travels, the numbers do not.</p>
+  <h2>What success looks like</h2>
+  <p>Success is a small, boring archive: every PDF opens, every document passes the search test for a word from its own middle pages, every filename states its date and subject, and a note in the tax folder records which years' paper originals are still held and where. A document that cannot be found by search is a scan that has not finished being made.</p>
+  <h2>FAQ</h2>
+  <p>Is 600 dpi always safer? For ordinary text, no: the guidance converges on 300 dpi for accuracy, with 400 for small print, and higher settings mostly buy larger files and slower scanning. The exception in the sources is black-and-white mode, where Adobe's optimisation guidance uses 600 dpi.</p>
+  <p>Can a phone replace the scanner for this workflow? A phone capture is an image like any other scan: if the result is straight, evenly lit, at adequate resolution, and put through OCR and the search test, it can file alongside scanner output. The workflow's tests, not the capture device, decide whether a document counts as digitised.</p>
+  <p>Once a document passes every test, is shredding always safe? No. The tests prove the copy is good; they say nothing about retention periods, originals that issuers require, or signed and sealed paper. That decision is the framework above, made document by document, and where real money or legal standing rides on a record, professional advice beats any general guide, including this one.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

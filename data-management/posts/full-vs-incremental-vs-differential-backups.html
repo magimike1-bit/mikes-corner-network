@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full vs incremental vs differential backups: what a restore actually needs | Data Management Basics</title>
+<meta name="description" content="Full, incremental and differential backups differ in exactly one thing: what each run copies. A worked week of backups, a scored table of common home setups, the safe pruning rule, and how to tell which type you are already running.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Full vs incremental vs differential backups: what each type copies and what a restore actually needs</h1>
+  <p class="meta">Backups &middot; Published October 28, 2026</p>
+
+  <p>500 GB, 1 TB, 2.5 TB. Those are the amounts a differential backup copies on Monday, Tuesday and Friday of a single week, on a 10 TB dataset where 5% of the data changes each day and no change overlaps the day before. The incremental backup sitting next to it copies 500 GB every night and never grows. Same data, same week, same protection on paper, and a fivefold difference in what moves by Friday. The gap is not a quirk of one product. It falls straight out of what the three type names mean, and once the definitions are clear, the backup window, the storage bill and the restore procedure for any scheme can be worked out on paper before a single setting is changed.</p>
+  <p>The short verdict: a full backup is the only type that stands alone. An incremental backup is the cheapest run and the most fragile restore. A differential backup is the middle setting, a restore that never needs more than two sets. Which one belongs in a home or small-team setup depends on which of those three sentences matters most, and the sections below show the arithmetic behind each.</p>
+
+  <h2>The one definition that decides everything</h2>
+  <p>A <strong>full backup</strong> copies all data in the selected dataset, every time. It is the most time-consuming type and takes the most storage capacity, and in exchange it needs nothing else: each full backup is its own file, and data can be restored from any one of them. A full backup is also the base that the other two types stand on.</p>
+  <p>An <strong>incremental backup</strong> copies only the data changed since the last backup, of any type. That reference point is the whole story. Each run is small because yesterday's run already captured yesterday's changes, but a restore must rebuild the data from the last full backup plus every subsequent incremental backup, in order. Miss one link and the chain past that point cannot be rebuilt.</p>
+  <p>A <strong>differential backup</strong> copies all the data changed since the last full backup. Its reference point never moves during the cycle, so each run re-copies everything the earlier runs in the cycle already captured, plus the new changes. The restore is correspondingly short: the last full backup plus just the latest differential. Two sets, regardless of whether the cycle is three days old or three weeks.</p>
+  <p>Two modern variants reuse the same machinery. A <strong>synthetic full</strong> combines the last full backup with subsequent incrementals on the backup target to produce a full that is always up to date, so only changes travel from the source. <strong>Incremental-forever</strong> keeps a full and its subsequent incrementals so restores can land on chosen points in time without new full backups being taken from the source at all.</p>
+
+  <h2>A week of backups, counted</h2>
+  <p>Definitions are easier to compare with numbers attached. Take a 200 GB dataset, a plausible size for a household photo, document and project archive, and assume 10 GB of genuinely new or changed material per day, with no day's changes overlapping another's. A full backup runs on Sunday. Here is what each scheme copies, and holds, by Thursday:</p>
+  <table>
+    <tr><th>Day</th><th>Incremental copies</th><th>Differential copies</th><th>Restore to Thursday needs</th></tr>
+    <tr><td>Sunday (full)</td><td>200 GB</td><td>200 GB</td><td>The full alone</td></tr>
+    <tr><td>Monday</td><td>10 GB</td><td>10 GB</td><td>Full + Monday set</td></tr>
+    <tr><td>Tuesday</td><td>10 GB</td><td>20 GB</td><td>Full + all incrementals, or full + Tuesday differential</td></tr>
+    <tr><td>Wednesday</td><td>10 GB</td><td>30 GB</td><td>Full + all incrementals, or full + Wednesday differential</td></tr>
+    <tr><td>Thursday</td><td>10 GB</td><td>40 GB</td><td>Full + 4 incrementals, or full + Thursday differential</td></tr>
+    <tr><td><strong>Held on the backup drive</strong></td><td><strong>240 GB</strong></td><td><strong>300 GB</strong></td><td>—</td></tr>
+  </table>
+  <p>Read the table in both directions. The incremental column wins on storage and on the nightly window, and the win grows with the cycle: stretch the same pattern to a monthly full and the differential sets keep swelling toward the size of the dataset itself, while the incrementals stay flat. The restore column runs the other way. Restoring Thursday from incrementals is a five-set assembly job; from a differential it is two sets; from a fresh full it is one. The published enterprise example scales identically, on the 10 TB dataset with a 5% daily change rate, five days of incrementals total 2.5 TB of transfers, while the differentials total 7.5 TB across the week, each Friday restore still needing only the full and the last differential.</p>
+
+  <h2>Common setups, scored honestly</h2>
+  <table>
+    <tr><th>Setup</th><th>Type in disguise</th><th>Restore needs</th><th>Weak point</th></tr>
+    <tr><td>Weekly full backup only</td><td>Full</td><td>One set</td><td>Up to a week of work is simply not in any backup</td></tr>
+    <tr><td>Full on Sunday, incremental daily</td><td>Incremental chain</td><td>Full + every incremental since, in order</td><td>One lost or damaged link ends restores past that point</td></tr>
+    <tr><td>Full on Sunday, differential daily</td><td>Differential</td><td>Full + latest differential</td><td>Sets grow all week; the full is a single point of failure</td></tr>
+    <tr><td>Windows File History to an external drive</td><td>Versioned copies, no type label shown</td><td>Pick a version in Restore personal files</td><td>Covers personal files; the type question never appears, so the chain logic is invisible until a restore</td></tr>
+    <tr><td>Single-file backup archive (for example Acronis .tibx)</td><td>Full + incrementals merged into one file</td><td>The one archive file</td><td>The chain still exists, it lives inside the file, which the software maintains by marking outdated blocks free</td></tr>
+  </table>
+  <p>File History is the clearest example of the type going underground. It automatically keeps copies of personal files. Documents, Pictures, Desktop, Music, Videos and similar folders, on another drive, and its settings speak about frequency (from every 10 minutes up to once a day) and how long versions are kept, never about fulls or incrementals. Nothing there is wrong, but a reader who understands the three types can predict its behaviour, small frequent captures, version-based restore, while a reader who does not is trusting a black box.</p>
+
+  <h2>The pruning rule: what can be deleted and what cannot</h2>
+  <p>Space pressure is where incremental chains die, because the sets look interchangeable and they are not. The rules follow from the definitions:</p>
+  <ul>
+    <li><strong>Never delete a full backup that still has incrementals or differentials depending on it.</strong> Every later set in the cycle is a partial copy; without the base, none of them restores anything.</li>
+    <li><strong>Never delete one incremental from the middle of a chain.</strong> All of the backups in a chain must be present and good, if one incremental backup or the full backup is deleted, there is no way to restore the set, because the backups depend on each other.</li>
+    <li><strong>Older differentials in a cycle can go.</strong> Each differential contains everything since the full, so Tuesday's set is fully superseded by Wednesday's. If Tuesday's differential fails, Wednesday's generally remains viable for the same reason. Keep the full and the newest differential; the rest of that cycle is redundant.</li>
+    <li><strong>Delete whole cycles, not sets.</strong> The safe unit of deletion is a complete cycle: a full backup together with every set that hangs off it, removed only after a newer cycle exists and has been checked.</li>
+    <li><strong>Single-file archives are pruned by the software, not by hand.</strong> Where full and incremental versions are merged into one archive file, outdated blocks are marked free by the backup program. Deleting pieces of such an archive from outside the program is the middle-of-the-chain mistake in a less visible form.</li>
+  </ul>
+
+  <h2>Check which type you are already running</h2>
+  <ol>
+    <li>Open the backup program's history or the backup destination folder and find the most recent complete cycle: the oldest set in the current group is normally the full backup. Note its size.</li>
+    <li>Compare the nightly sets after it. Sets of roughly equal, small size point to incrementals. Sets that grow steadily day by day point to differentials.</li>
+    <li>Count the restore sets for the most recent day: full plus one set means differential (or a full-only scheme); full plus a growing list means an incremental chain.</li>
+    <li>Check the retention setting next, in File History it sits under More options as how long versions are kept; in other tools it is the rule that decides when old cycles are pruned. Confirm it deletes cycles rather than individual sets.</li>
+    <li>Restore one unimportant file from the oldest day of the current cycle, using the program's restore view (in File History: Control Panel &gt; File History &gt; Restore personal files). Pick a day several sets deep, not yesterday.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the type is named, the restore-set count for the oldest day matches the definition of that type, and the file from step 5 opens. A setup that cannot produce that file has a chain problem, and finding that out during a check is the entire reason to run one.</p>
+
+  <h2>Pick by restore, not by backup window</h2>
+  <p>The decision reduces to three questions, in this order. First: how much work can be lost, a scheme with a weekly full and nothing between it risks a week; daily sets of either kind risk a day. Second: who will perform the restore, and under what stress, a two-set differential restore is the one most likely to succeed in a bad moment, and a long incremental chain is the one most likely to be assembled wrongly or to be missing a link. Third: how fast does the data change, the faster it changes, the faster differential sets grow toward full size, and the stronger the case for incrementals or for a tool that builds synthetic fulls so the source only ever sends changes. Small, slowly changing archives with an impatient restorer point to full plus differential. Large, fast-changing datasets with limited backup storage point to incremental, with the chain kept short and whole cycles pruned. Either answer is defensible. The indefensible position is the common one: a backup running nightly, of a type nobody has named, that has never been asked to give a file back.</p>
+
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

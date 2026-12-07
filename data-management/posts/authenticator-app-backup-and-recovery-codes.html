@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authenticator app backup and recovery codes: the three backups that are not the same thing | Data Management Basics</title>
+<meta name="description" content="An authenticator app's sync, each account's recovery codes, and a manual transfer are three different backups that restore different things. What each one covers, where recovery codes should live, a pre-loss audit, and the lost-phone sequence.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Authenticator app backup and recovery codes: the three backups that are not the same thing</h1>
+  <p class="meta">Security &middot; 7 min read</p>
+
+  <p><em>Published 2026-10-17.</em></p>
+
+  <p>Ask whether an authenticator app is backed up and most people give one answer, when there are really three separate mechanisms, each restoring something different. The app itself may sync or back up its codes to the maker's cloud. Separately, every account protected by the app may have issued its own recovery codes when two-factor authentication was switched on. And separately again, most apps offer a transfer that moves codes to a new phone, but only while the old phone is still in hand. Losing a phone tests all three at once, and they fail independently: sync can be switched off without any warning on the home screen, recovery codes exist only for accounts where someone saved them, and a transfer is impossible once the old device is gone. This guide separates the three, states what each one genuinely restores using Google Authenticator and Microsoft Authenticator as the documented examples, and gives an audit to run while the phone still works. General information only, not security advice for a specific situation; for a work or school account, the organisation's own IT support controls the reset process.</p>
+  <h2>Three backups that get called one backup</h2>
+  <p><strong>The app backup</strong> belongs to the authenticator app. Google Authenticator can synchronise verification codes across devices simply by signing in to a Google Account, and Microsoft Authenticator backs account credentials up to the maker's cloud for restore on a new device. This backup travels with the app maker's account, not with any of the accounts inside the app.</p>
+  <p><strong>The recovery codes</strong> belong to each individual account. When two-step verification is turned on for a service, the service may offer a set of one-time codes to be used when the normal second step is unavailable. Google Account describes its backup codes in exactly those terms, for use after losing a phone or changing a phone number. There is one set per account, stored wherever the account holder put it, and the authenticator app knows nothing about it.</p>
+  <p><strong>The transfer</strong> belongs to a planned phone change. Google Authenticator, used without an account, can still move codes to a new device manually with a QR code, a process that explicitly requires the old device, with the codes on it and the latest version of the app installed. A transfer is a migration tool, not a safety net: it cannot help after a loss, a theft, or a dead phone.</p>
+  <h2>What each backup actually restores</h2>
+  <table>
+    <tr><th>Mechanism</th><th>What it restores</th><th>What it does not do</th></tr>
+    <tr><td>Google Authenticator signed-in sync</td><td>Codes appear on a new device when the same Google Account signs in there; sync needs app version 6.0 or above on Android or 4.0 or above on iOS, and Google encrypts the codes in transit and at rest</td><td>Nothing if the app was used without an account, codes then live only on the one device, and the sync account itself becomes the thing that must never be lost</td></tr>
+    <tr><td>Microsoft Authenticator cloud backup and restore</td><td>One-time password codes, including third-party accounts such as Amazon, Facebook, or Gmail, are available once restored</td><td>Restore works only on the same device type, an iOS backup cannot be restored on Android, and for passwordless Microsoft accounts and work or school accounts only the account name is restored; each must sign in again</td></tr>
+    <tr><td>Per-account recovery codes</td><td>Sign-in to that one account when the authenticator is unavailable, one code per sign-in</td><td>Nothing for any other account, and nothing at all if the set was never saved; each code works once</td></tr>
+    <tr><td>Manual QR transfer (Google, no account)</td><td>Moves the codes to a new phone during a planned upgrade</td><td>Requires the old phone working and in hand, so it is useless after a loss</td></tr>
+  </table>
+  <p>Two details in that table catch people out. The first is Microsoft's restore scope: a restore that completes successfully can still leave the most important accounts, the Microsoft account itself in passwordless mode, and any work or school account, as names that must sign in again and re-verify, in the work case with a password plus confirmation of an email address or phone number. The second is Google's deletion behaviour: with sync on, deleting a code deletes it from every device where the codes are synced, so tidying up on a new phone edits the backup too.</p>
+  <h2>Recovery codes: the backup that belongs to the account, not the app</h2>
+  <p>Google's backup-code rules, stated in its help pages, are the pattern most services follow. A set contains 10 codes. Each code is 8 digits, is entered at sign-in through <em>Try another way</em> and then <em>Enter one of your 8-digit backup codes</em>, and becomes inactive the moment it is used. Creating a new set, the fix when codes are lost, used up, or suspected stolen, automatically makes the old set inactive, which means a stray old printout quietly stops working the day the set is refreshed. Backup codes also require two-step verification to be switched on, cannot be downloaded by members of Google's Advanced Protection Program, and should never be shared: Google states it never asks for a backup code other than at sign-in, so any other request for one is a warning sign by definition.</p>
+  <p>The codes also have a quiet weakness as a storage problem: a set saved as a screenshot or a text file on the same phone as the authenticator is not a backup of anything, because it shares the phone's fate. Google's own suggestion is to store them somewhere safe, like the place a passport or other important documents are kept, with printing offered as the way to get them there.</p>
+  <h2>Where recovery codes should live</h2>
+  <p>Choose storage by asking what has to survive, and what has to stay secret. A printed set kept with important paper documents survives a lost phone, a dead phone, and a locked cloud account, and Google's guidance points the same way. A copy in a password manager survives a house fire that takes the paper, and stays reachable from a second device, but it concentrates risk: the manager account becomes the key to the codes that are the key to everything else, so it needs its own strongest protection and its own recovery path that does not depend on the phone. A sensible household pattern is one of those two as the primary store, the other as the second copy, and a note of which accounts actually have codes saved, because the most common discovery after a loss is that codes exist for the accounts that matter least. What to avoid in all cases: codes only on the phone they protect, codes in an email account that itself needs the authenticator to open, and codes shared with anyone, since a shared one-time code is a spent secret whether or not it has been used.</p>
+  <h2>The pre-loss audit: run it while the phone still works</h2>
+  <p>This audit takes about twenty minutes and converts three vague hopes into three checked facts.</p>
+  <ol>
+    <li>Confirm the app backup is actually on. In Google Authenticator, that means the app is signed in to the intended Google Account rather than running in use-without-an-account mode, which stores codes only on the device. In Microsoft Authenticator, confirm the cloud backup is enabled and note which recovery account it belongs to.</li>
+    <li>Record the restore limits that apply. Note the phone's platform: a Microsoft backup made on iOS will not restore on Android, so a platform switch at upgrade time needs the manual route planned in advance, while both phones are available.</li>
+    <li>List the accounts inside the app, and mark the critical few: the email account that receives password resets, the password manager account, money accounts, and the app maker's own account (the Google Account for Google sync, the Microsoft recovery account for Microsoft backup).</li>
+    <li>For each critical account, confirm recovery codes exist and find them. Sign in, open the security settings, and check whether a code set is offered and saved. If a set was saved so long ago that its location is a guess, generate a fresh set, remembering that the new set inactivates the old one, and store it deliberately.</li>
+    <li>Mark used codes as used. Google's own tip is to mark each code once spent; an unmarked set invites a stressful guessing game during a real recovery.</li>
+    <li>Write down, on paper kept with the codes, what restores what: which app, which sync or recovery account, which accounts have code sets, and the date of this audit. Recovery under stress is a reading task, not a reasoning task.</li>
+  </ol>
+  <h2>If the phone is already gone</h2>
+  <p>Work in recovery order, not in the order the missing codes are missed. First, the sync or recovery account: sign in to the app maker's account on the new phone, because if sync or backup was on, most codes simply come back. Google's return on sign-in, Microsoft's through its Begin recovery flow. Second, the email account, using its recovery codes if needed, because email is the reset path for nearly everything else. Third, the password manager, for the same reason. Fourth, work down the remaining accounts, using each one's saved recovery codes where they exist. Where no codes exist and no backup was on, Google's guidance for unsynced codes is blunt: each site must be visited individually to remove the old authenticator and relink the new device, which means each service's own account-recovery process, at that service's speed. Do not forget the lost device itself: Google advises removing a lost device's access, remote erase where available, or removing the device from the account, so codes that were on it cannot be used by whoever finds it.</p>
+  <h2>What success looks like</h2>
+  <p>Success is a short written record, dated, that answers three questions without touching the phone: how the app's codes come back on a new device (and on which platform), which critical accounts have recovery codes and exactly where those codes are, and which account gets recovered first and why. If any answer is "it should just work," that answer is the next job.</p>
+  <h2>FAQ</h2>
+  <p>Do authenticator codes need the internet? No. Google states codes can be generated without an internet connection or mobile service, which is also why a phone in airplane mode still signs its owner in, and why losing the phone, not losing signal, is the real event to plan for.</p>
+  <p>Is turning on sync enough on its own? Sync covers the codes, but the sync account becomes a single point of failure: lose access to the Google Account and the synced codes are behind the same locked door. That is why the audit pairs sync with recovery codes for the sync account itself, stored off the phone.</p>
+  <p>A service never offered recovery codes. Is that account unrecoverable after a loss? Not necessarily, but recovery runs through that service's own identity checks rather than a code, on its timetable. Accounts like that are the strongest argument for keeping the app backup on, since the app backup may be the only self-service way back.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migrating to a New Computer Without Losing Files: Backup, Transfer, Verify | Data Management Basics</title>
+<meta name="description" content="A migration routine that treats the old machine as evidence until the new one proves itself: verified backup first, ordered transfer, then verification, and only then the secure wipe.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Migrating to a new computer without losing files: backup, transfer, verify</h1>
+  <p class="meta">Workflows &middot; 9 min read &middot; Published October 20, 2026</p>
+
+  <p>Moving to a new computer should be the easiest data operation in a person's life, and it is where the most
+ avoidable data loss happens. The pattern is always the same: files get copied, the copy is never properly checked,
+ and the old machine gets wiped or handed away on the assumption that it worked. The routine in this guide inverts
+ that assumption. The old computer is treated as <em>evidence</em> until the new one proves itself: backup first,
+  transfer second, verify third, and only then deal with the old machine.</p>
+
+  <h2>Step 0: the independent backup (non-negotiable)</h2>
+  <p>Before anything is moved, make a complete, independent backup of the most critical data, irreplaceable
+ files like photos, personal documents and financial records, on an external drive or a cloud service. This is
+ the copy that survives the migration even if a cable fails, a sync tool misbehaves, or the old machine stops
+ booting halfway through. Never rely on a single copy during a migration. This step is what separates a transfer
+ from a gamble.</p>
+
+  <h2>Step 1: declutter and inventory</h2>
+  <p>A migration is the cheapest spring clean you will ever do. Work through the old machine first:</p>
+  <ol>
+    <li><strong>Declutter.</strong> Go through documents, downloads and desktop files and archive or delete what no
+    longer matters. The practical rule: if you would not notice a file was gone in six months, question whether it
+    needs to move. This reduces transfer time, saves space on the new machine, and gives it an organised file
+    structure from the start.</li>
+    <li><strong>Consolidate.</strong> Gather scattered files into clearly named standard folders. If files are
+    organised before transferring, they transfer cleanly and you can confirm later that everything arrived.</li>
+    <li><strong>Inventory.</strong> Make a short app list of what you actually use, rebuilding only what
+ matters saves time. Collect installers, licence keys and account access for paid software, VPNs and office tools
+ now, while the old machine is still running. Classic desktop applications are <em>not</em> migrated automatically;
+    plan to reinstall them from original sources and re-enter licence keys.</li>
+    <li><strong>Scan.</strong> Run a full antivirus and malware scan on the old computer before transferring, so you
+    do not move hidden threats to the new PC.</li>
+    <li><strong>Decrypt.</strong> If you rely on device or BitLocker encryption, decrypt any volumes you want
+ included, encrypted volumes are excluded from most local transfers.</li>
+  </ol>
+
+  <h2>Step 2: choose the transfer method</h2>
+  <table>
+    <tr><th>Method</th><th>Best for</th><th>Watch out for</th></tr>
+    <tr><td>External drive</td><td>Large libraries, one-shot moves</td><td>Drive must have room for the whole set, with space to grow</td></tr>
+    <tr><td>Cloud storage / backup sync</td><td>Gradual moves, small-to-medium sets</td><td>Upload time on large libraries; finish setup on the new machine first</td></tr>
+    <tr><td>Direct network / cable transfer</td><td>Big moves between two healthy machines</td><td>Pause VPNs that tunnel traffic off the LAN; keep both machines awake and plugged in</td></tr>
+    <tr><td>Built-in OS backup and restore</td><td>Settings plus files in one pass</td><td>Classic desktop apps still need reinstalling afterwards; licence keys needed</td></tr>
+  </table>
+  <p>The method is the least important choice in this guide, all of them work when the steps around them are
+ followed. Pick by size and patience: external drive for big libraries, cloud for gradual moves, network transfer
+ when both machines are healthy and local. Before starting, finish basic setup on the new computer, updates,
+ sign-in, drivers, so the transfer lands on a working machine. If the new computer cannot hold the full set,
+ decide now what stays behind; discovering that mid-transfer is how copies get left half-done.</p>
+
+  <h2>Step 3: the verification pass</h2>
+  <p>This is the step people skip, and it is the whole point. After the transfer, verify, do not assume:</p>
+  <ol>
+    <li><strong>Count, then sample.</strong> Check folder sizes and file counts against the old machine, then open a
+    sample of documents and images on the new machine to confirm they are intact. File corruption and silent transfer
+    failures happen without warning; catching them now leaves you the old machine to retry from.</li>
+    <li><strong>Test the applications.</strong> Open the essential ones, confirm they launch, activate and open their
+ data. Reinstall whatever did not transfer, most migration tools move settings and files, not classic
+ installed programs.</li>
+    <li><strong>Check the accounts.</strong> Browser data and passwords transfer best through the browser's own sync
+ features rather than by copying profiles, set up sync before you retire the old machine.</li>
+    <li><strong>Baseline the new machine.</strong> Once verification passes, take a fresh full backup from the new
+    computer. This establishes the new baseline and retires the migration backup as the emergency copy.</li>
+  </ol>
+
+  <h2>Step 4: only then, the old machine</h2>
+  <p>The old machine keeps its files until verification is complete and the new baseline backup exists. Only then:
+ deauthorise it from software licences, cloud services and digital accounts so you stay within permitted device
+ counts, and if it is being disposed of, recycled or sold, securely wipe the drive. A thorough wipe, a secure
+ erase tool or full reformat, not just deleting folders and emptying the Recycle Bin, is the standard for
+ anything leaving your control. Keep the old backup data for at least a few weeks after confirming the new machine's
+ backups work, as a final fallback.</p>
+
+  <h2>What success looks like</h2>
+  <p>Success is a new computer on which you opened real documents and ran real applications and everything worked, a
+ fresh baseline backup taken from it, and an old machine whose drive is wiped and whose licences are released, with the migration backup still on a shelf for a few weeks in case anything surfaces late. Every step in this guide
+ is cheap; the expensive version is discovering a gap after the old machine is gone.</p>
+
+
+  <h2>The scattered places files actually hide</h2>
+  <p>The standard folders are the easy half of a migration. The losses happen in the scattered places: files saved to
+ the desktop because it was convenient, downloads that became an archive by accident, application data that lives
+ outside the documents folder, email stored locally, photo libraries managed by an app rather than a folder,
+ browser profiles, game saves, and the working files of any specialist software the machine runs. The inventory step
+ exists to hunt these down deliberately: sort the old drive by size and by date, open the top-level folders that are
+ not standard ones, and check each application's own storage location before the transfer method is chosen. A second
+ trap sits in the cloud folders: a sync folder on the old machine may show placeholders for files that were never
+ downloaded locally, and a naive copy moves the placeholders, not the files. Force a full download of anything that
+ must travel by drive or cable, or let the sync service itself repopulate the new machine, but know which of
+ the two you are doing, folder by folder, before the old machine is retired.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Do I really need a backup if I am just copying files?</strong> Yes. The backup is not the copy, it is the insurance against the copy going wrong. Transfers fail: cables drop, sync tools behave badly, machines
+ stop booting. The independent backup is what makes those failures cheap.</p>
+  <p><strong>Can I move my programs too, or just my files?</strong> Files move; programs mostly do not. Plan to
+  reinstall applications from original sources and reactivate licences, and collect installers and keys while the old
+  machine is still available.</p>
+  <p><strong>When is it safe to wipe the old computer?</strong> After the new machine is verified, files
+ opened, apps tested, fresh baseline backup taken, and licences deauthorised. Until then, the old machine is
+ evidence, not scrap.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

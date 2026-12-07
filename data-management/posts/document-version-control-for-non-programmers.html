@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document version control for non-programmers: stop saving Final_v2_REALLYFINAL | Data Management Basics</title>
+<meta name="description" content="One live document whose name never changes, named versions at decision points, and a dated milestone copy before built-in history expires: version control for Word, PDF and Google documents, with no Git and no new software to learn.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Document version control for non-programmers: stop saving Final_v2_REALLYFINAL</h1>
+  <p class="meta">Workflows &middot; Published October 30, 2026</p>
+
+  <h2>Which file is the real one?</h2>
+  <p>That question, asked over a folder holding Proposal_final.docx, Proposal_final_v2.docx, and Proposal_FINAL_reallyfinal.docx, has a short answer: the one whose name never changes. Version control for ordinary documents is not a program to install. It is three habits, one live file, a named version at each decision point, and a dated copy at each milestone, run inside tools most people already have. No Git. No branching diagrams. The filename stops carrying the history because the history has a proper home.</p>
+  <p>Programmers solved this problem with dedicated systems, and the concepts translate even though the tools do not. A plain-language mapping from non-code project guidance: the authoritative working version is the main line of the work, a meaningful checkpoint is a state someone may need to return to, and an approved or delivered version is a release. Keep those three ideas and drop the rest of the vocabulary.</p>
+
+  <h2>The three ordinary systems, compared</h2>
+  <p>Almost every non-programmer is already using one of these three, usually by accident. The choice should be deliberate, because each fails in a different place.</p>
+  <table>
+    <tr><th>System</th><th>How history is kept</th><th>Best for</th><th>Where it breaks</th></tr>
+    <tr><td>One live cloud document (Google Docs, Word in OneDrive)</td><td>Built-in version history on the single file; milestones named inside it</td><td>Documents several people edit together</td><td>History expires (next section), and emailed copies escape it entirely</td></tr>
+    <tr><td>One live local file + milestone folder</td><td>The working file keeps one name; dated read-only copies go to a Milestones subfolder at each decision point</td><td>Solo work, or files that cannot go to a cloud account</td><td>Nothing automatic, a skipped milestone is a gap, and two people editing at once still collide</td></tr>
+    <tr><td>Save-As copies with version names (the Final_v2 method)</td><td>The filename itself</td><td>Nothing, beyond a single quick draft</td><td>Nobody can tell which copy is current, copies diverge silently, and the folder becomes the argument</td></tr>
+  </table>
+  <p>Read the table by failure mode, not by features. If the document is edited together, the cloud row wins because simultaneous editors need one file, not discipline. If it is edited alone, the local row is enough and adds no account or subscription. The third row is not a system at all; it is what happens while no system has been chosen.</p>
+
+  <h2>The expiry problem: history is not permanent</h2>
+  <p>Here is the spec detail the cheerful version of this advice skips. Built-in history has a shelf life, and it is shorter than most projects.</p>
+  <p>On Google Drive, revisions of an uploaded file, a Word document, a PDF, an image, are purgeable. Google's developer documentation puts it plainly: a purgeable revision is typically preserved for 30 days, but it can be purged earlier if the file reaches 100 revisions that are not marked to keep, and a new revision is uploaded. A revision marked "Keep Forever" cannot be automatically purged; up to 200 revisions per file can be marked that way, and those marked revisions count toward the storage limit. The current version itself is never auto-purged.</p>
+  <p>Microsoft's support documentation gives OneDrive the same headline number: file version history is retained for 30 days. Version history there works across file types, including Microsoft 365 files, PDFs, CAD files, photos, and videos, and restoring is a right-click away, but the window is the window. Two more details from the same page matter for teams: restoring makes the chosen version current and turns the previous current version into the previous entry in the list, so a restore does not erase what came after; and on a work or school account, an administrator may have turned versioning off altogether, in which case the history a reader expects simply is not there.</p>
+  <p>The practical consequence is one sentence. Any version older than about a month that somebody might need again, the draft the client approved, the figures as submitted, cannot be left to automatic history. It needs a milestone copy under a dated name, or a Keep Forever mark where the platform offers one, made at the moment it matters.</p>
+
+  <h2>Set it up: one live name, named versions, milestone copies</h2>
+  <p>The setup takes one pass per document that matters. Documents that carry real consequences, a client deliverable, a contract draft, a report other work depends on, get the full treatment. A shopping list does not.</p>
+  <ol>
+    <li><strong>Fix the live name.</strong> Rename the current file once, to a plain name with no date, no version, and no status word: Client-Proposal.docx, not Client-Proposal_v3_FINAL.docx. Every shortcut, link, and habit now points at the file that is always current.</li>
+    <li><strong>Work only in that file.</strong> Edits happen in the live document or not at all. A copy made to "try something" gets the word DRAFT and a date in its name, lives in the same folder, and is deleted or archived the day the experiment is decided.</li>
+    <li><strong>Name a version at each decision point.</strong> Checkpoints belong around decisions, not around every edit: the first complete draft ready for review, feedback addressed, a budget figure changed, the client approving the direction, the version ready to send. In Google Docs and in Word on OneDrive, name the current version at those moments with the decision, not a number, "Client approved scope" says more than "v14".</li>
+    <li><strong>Attach a change note.</strong> One or two sentences, in the document's change log, a comment, or a notes file beside it: what changed, why, and who asked for it or approved it. A history can show that a file changed. Only the note explains why the rejected figure will not quietly come back next quarter.</li>
+    <li><strong>Take a milestone copy before history can expire.</strong> At approval, delivery, or submission, export or copy the file into a Milestones subfolder with the date first, so it sorts: 2026-10-30_Client-Proposal_approved.pdf. Make it read-only. Milestones are never edited; if one is wrong, a new milestone is added and the old one stays as evidence of what was actually sent.</li>
+    <li><strong>Keep experiments separate, briefly.</strong> A genuinely different direction, a restructured proposal, an alternate design, earns a parallel copy, because merging two directions inside one live file destroys both. Once the direction is chosen, the winning material goes into the live file, the losing copy is labelled Superseded with its date, and the folder goes back to holding one candidate for the truth.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a new colleague, shown the folder, finds the current document in under ten seconds, can name the last decision recorded for it, and can produce the exact version that was sent to the client last month, without asking anyone and without opening more than two files.</p>
+
+  <h2>Rescue the folder that already has five finals</h2>
+  <p>Existing piles need one cleanup pass before the rules above can hold. Guessing is not part of it.</p>
+  <ol>
+    <li>Move every candidate copy into one folder and sort by modification date. Then compare content, not names: most piles hold fewer real variants than filenames, because several copies differ only in formatting or in nothing at all.</li>
+    <li>Choose the survivor by evidence. The copy whose contents reconcile with what was last sent, reported, or approved becomes the live file. If two copies each hold real changes the other lacks, merge them deliberately, section by section, and write the merge down as the first change note.</li>
+    <li>Rename the survivor to the plain live name. Move every loser, untouched, into an Archive subfolder with its date added to its name. Untouched matters: the archive is the appeal process if the merge missed something.</li>
+    <li>Announce the change once, with the live file's location, and set a date after which stray desktop and email copies are deleted on sight. A rule with no switchover date coexists with the old habit indefinitely.</li>
+  </ol>
+  <p>One caution belongs with the rescue. Removing something sensitive from the current version does not remove it from earlier versions, in the archive or in cloud history. Material that should never have been in the document, a password, a client's private details pasted in by mistake, needs the history itself dealt with, not just the top copy edited.</p>
+
+  <h2>Bottom line: pick by who edits and where it travels</h2>
+  <p>Solo author, file stays on one computer: the local system is enough, one live name, a Milestones folder, a short change note. Several editors, one shared account: work in the single cloud document, name versions at decisions, and still take milestone copies, because the platform's 30-day history will not remember the approved draft for you. Document regularly leaves the team, sent to clients, filed, submitted: the milestone copy is the system, and the live file is almost a detail; what was sent, dated and read-only, is the version that settles every later question. And when a document needs a tamper-evident approval trail or several reviewers signing in sequence, it has outgrown all three rows of the table, that is the one case where a dedicated document system earns its cost.</p>
+  <p><strong>Sources checked 30 October 2026:</strong> Google for Developers, Manage file revisions (30-day typical preservation, 100-revision early purge, Keep Forever up to 200, storage counted); Microsoft Support, Restore a previous version of a file stored in OneDrive (30-day retention, restore steps, administrator-disabled versioning); Editorialge, Version Control for Non-Code Projects (checkpoint, change-note, and restore principles).</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

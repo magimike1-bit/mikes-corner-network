@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Takeout, done properly: download the archive, then prove it opens | Data Management Basics</title>
+<meta name="description" content="Google Takeout exports around 50 Google services, but the download is only half the job. Product selection, archive sizes and split parts, the format conversions inside the export, and the verification pass that turns a zip file into an actual archive.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Google Takeout, done properly: download the archive, then prove it opens</h1>
+  <p class="meta">Backups &middot; Published December 3, 2026</p>
+  <p>The verdict first: Google Takeout is the right tool for getting a copy of your Google data out of Google, and the export it produces is not yet an archive. Takeout covers around 50 services, from Gmail and Drive to Calendar, Contacts, and Photos. Downloading the data does not delete anything from Google servers, which makes the export safe to attempt. What makes it an archive rather than a large zip file sitting in a downloads folder is the second half of the job: downloading every part, understanding the format conversions inside, and opening samples from each product before the download link expires.</p>
+  <h2>What comes out, and in what shape</h2>
+  <p>Formats are decided per product, and several involve conversion. Gmail messages export in MBOX format, which mail programs such as Thunderbird can import. Contacts arrive as CSV or vCard files. Calendars arrive in iCalendar format. Files you own in Drive are exported with Docs, Sheets, and Slides converted to Microsoft Office formats, while other file types keep their original format, so a PDF stays a PDF. Delivery can be a download link sent by email, or delivery into Drive, Dropbox, OneDrive, or Box. Frequency can be a single export, or scheduled exports every two months for a year, six exports in total. Archives come as zip or tgz files, and anything larger than the archive size you select is split into multiple parts, every one of which is required.</p>
+  <table>
+    <tr><th>Product</th><th>Export format</th><th>What to verify</th></tr>
+    <tr><td>Gmail</td><td>MBOX</td><td>Import one label into a mail program and open a message with an attachment</td></tr>
+    <tr><td>Drive</td><td>Office formats for Docs, Sheets, Slides; originals for other files</td><td>Open a converted spreadsheet and check formulas and formatting survived</td></tr>
+    <tr><td>Contacts</td><td>CSV or vCard</td><td>Count the contacts and spot check three entries</td></tr>
+    <tr><td>Calendar</td><td>iCalendar</td><td>Import into a scratch calendar and check a recurring event</td></tr>
+    <tr><td>Photos</td><td>Image and video files with metadata sidecars</td><td>Open originals at full resolution, not thumbnails</td></tr>
+  </table>
+  <h2>The export procedure</h2>
+  <ol>
+    <li>Confirm the account. Open Takeout in a desktop browser and check the account shown matches the one you mean to archive; exports faithfully copy whichever account is signed in.</li>
+    <li>Select products deliberately. Everything with data is selected by default. Use Deselect all and recheck only what this archive is for, or keep the full selection for a whole account archive, and use the per product controls to include or exclude specific labels, albums, and folders where offered.</li>
+    <li>Choose delivery and size. Send download link via email is the simplest route onto your own storage. Pick an archive size small enough that a failed part is cheap to download again; large archives split into parts either way.</li>
+    <li>Create the export and wait properly. Depending on the amount of data, preparation can take from hours up to about a week. The archive reflects the account as Google assembles it, and changes made between the request and the creation may not be included, so treat the request date as the archive cutoff date and write it down.</li>
+    <li>Download every part. A split archive with a missing part is not a partial archive; it is a broken one. Count the parts against the list in the delivery email before moving anything.</li>
+    <li>Store the parts together, unextracted, in a folder named with the account and the cutoff date, and copy that folder to a second location before verifying. Verification on the only copy risks the copy.</li>
+    <li>Verify by opening, per the table above. Extract a working copy, open one item from each product included, and record what was checked and when in a small text file stored with the archive.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Success is a folder that a stranger could use: every archive part present, the account and cutoff date in the folder name, a verification note listing one opened item per product, and a second copy of the whole folder somewhere else. Two limits deserve honesty. Takeout exports the data Google makes available for each product; it does not guarantee every setting, deleted item, or service feature appears in reusable form. And a Gmail archive attempt is rate limited, three attempts a day and seven a week in the university guide that documents the limits, so a failed mail export is a scheduling problem, not a reason to keep retrying in a loop.</p>
+  <h2>One export or scheduled exports?</h2>
+  <p>Choose the scheduled option, six exports across a year, when the account is actively accumulating mail and photos you cannot recreate, and treat each arrival as a prompt to repeat the download and verification steps, not as a backup that runs itself. Choose a single export when the purpose is a transition: closing an account, leaving a school or employer, or taking a dated snapshot before a major cleanup. Either way, the archive earns its name only after step 7. An unverified export is a hope stored as a zip file.</p>
+  <h2>Keeping a series of exports usable</h2>
+  <p>Scheduled exports create a problem a single export never faces: six archives across a year, each a snapshot of an account that kept changing, stored in parts with near identical names. The naming discipline from step 6 is what keeps the series honest. Every export gets its own folder with the account and its cutoff date, its own verification note, and no shared working folder where extracted files from different dates can mingle. Keep at most the newest two series extracted for use; the rest stay as untouched parts. When a question arises about what the account held on a given date, the answer comes from the folder bearing that date, not from whichever export happens to be open.</p>
+  <p>By Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

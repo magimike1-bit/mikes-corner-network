@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browser Profile Backup, Sync and Recovery Across Computers | Data Management Basics</title>
+<meta name="description" content="Sync is a live mirror, not a backup. Compare sync, exports and a profile-folder copy, back up with the browser fully closed, and recover by ladder.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Browser profile backup, sync and recovery across computers: sync is not a backup</h1>
+  <p class="meta">Backups &middot; 7 min read &middot; Published October 24, 2026</p>
+  <p>A browser profile is years of accumulated state: bookmarks organised by habit, saved logins, extensions tuned just so, open tabs that function as a to-do list. It is also one of the least-backed-up things on most computers, because the sync sign-in creates a feeling of safety it does not fully earn. Sync is genuinely useful, it is also a live mirror, not a backup. Whatever happens to the data on one signed-in device, including a deletion, a bad merge or a profile gone corrupt, is faithfully carried to the others; there is no earlier point in time to return to. The honest toolkit has three parts, each with a different failure mode: sync for day-to-day continuity across computers, portable exports for the pieces that must survive anything, and a copy of the profile folder as the point-in-time snapshot sync never makes. This guide compares the three, shows what actually lives inside Chrome and Firefox profiles, and orders recovery from least destructive to last resort.</p>
+  <h2>Sync, export, profile copy: three tools, three failure modes</h2>
+  <p>Signed in to Chrome, the information saved to the Google Account and available on every signed-in device includes bookmarks, the reading list, passwords, payment information, extensions, web apps, and settings and preferences, with tabs and browsing history syncing once the History and tabs option is on. Firefox Sync covers a similar set: bookmarks, history, open tabs, passwords, saved addresses, payment methods, installed add-ons and selected settings, and in both browsers the reader can choose which data types participate. That is continuity, and for a new computer it is the fastest route back to a familiar browser. Its limits are structural. Sign out, and new information is saved only on the device. Lose access to the account and the picture darkens: Firefox is explicit that resetting the account password without recovery keys wipes the synced data for security reasons. And neither service keeps yesterday's version of anything. Exports sit at the opposite pole: a bookmarks HTML or JSON file and a passwords CSV are portable to almost anything, but a password CSV is an unencrypted, readable file that must be stored with the care that fact deserves. The profile-folder copy is the snapshot: everything, as of a date, restorable without any account, at the price of being only as recent as the last copy.</p>
+  <table><thead><tr><th></th><th>Sync</th><th>Exports</th><th>Profile-folder copy</th></tr></thead><tbody>
+  <tr><td>What it holds</td><td>Chosen data types, continuously updated</td><td>Bookmarks file; passwords CSV</td><td>The whole profile, as of the copy date</td></tr>
+  <tr><td>Point-in-time recovery</td><td>No, changes propagate to all devices</td><td>Yes, for the exported items only</td><td>Yes, for everything in the profile</td></tr>
+  <tr><td>Account needed to restore</td><td>Yes, the same account</td><td>No</td><td>No</td></tr>
+  <tr><td>Main risk</td><td>Deletion or corruption syncs everywhere; account loss can end access</td><td>Password CSV is plaintext; partial coverage</td><td>Stale if not refreshed; copy must be made with the browser closed</td></tr>
+  <tr><td>Best job</td><td>Daily continuity across computers</td><td>Portable fallback for the crown jewels</td><td>New-computer moves and pre-update insurance</td></tr>
+  </tbody></table>
+  <h2>What is actually inside a profile</h2>
+  <p>Knowing the load-bearing files turns a scary folder into a manageable one. In Firefox, saved passwords live encrypted in <em>logins.json</em>, with the encryption key in <em>key4.db</em>, the pair must be copied together or the logins are unreadable, and restoring them means placing both files in the same profile. The current session sits in <em>sessionstore.jsonlz4</em>, with recovery data kept under the sessionstore-backups folder after a crash, and the profile as a whole carries bookmarks, history, cookies, extensions, site permissions and form entries that no bookmarks export includes. Firefox profile folders carry names with a random string of eight characters, and that detail matters at restore time. In Chrome, profiles live inside the User Data folder, on Windows under the Chrome folder in the hidden AppData directory, on macOS under Library/Application Support/Google/Chrome, and on Linux under.config/google-chrome, with the first profile named Default and later ones named Profile 1, Profile 2 and so on. Which folder is which is the first thing to establish before copying anything, and the modification dates plus a quick look at each profile in the browser settle it.</p>
+  <h2>Back up the profile: the close-first procedure</h2>
+  <ol>
+  <li><strong>Turn on sync first, as the continuity layer.</strong> Sign in on the main computer, choose the data types deliberately, passwords and payment methods are a conscious decision, not a default, and confirm the second computer or phone shows the same bookmarks before relying on it.</li>
+  <li><strong>Take the portable exports.</strong> Export bookmarks to a file, and export logins to CSV only into an encrypted location, never a loose downloads folder. These two files are the fallback that needs no account and no matching browser version.</li>
+  <li><strong>Close the browser completely.</strong> Every window, then confirm the process has exited. Copying a Chrome profile while Chrome is running can produce a corrupted backup; the same discipline applies to Firefox.</li>
+  <li><strong>Locate the profile folder</strong> using the paths above, in Firefox, the profile's own folder is reachable from the about:profiles page, which also names it exactly.</li>
+  <li><strong>Copy the entire profile folder</strong> (Chrome: the Default or relevant Profile folder; Firefox: the whole named profile folder) to a different location, an external drive or a cloud folder, and name the copy with the date and the computer it came from.</li>
+  <li><strong>Store the copy like the sensitive file it is.</strong> A profile contains saved logins and session cookies; keep the backup in an encrypted folder or on an encrypted drive, and never in a shared folder.</li>
+  <li><strong>Refresh on a rhythm:</strong> before any operating-system or browser major update, before a computer replacement, and whenever a batch of hard-to-recreate setup has just been finished, new extensions configured, bookmarks reorganised.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> sync shows identical bookmarks on two devices, the exports open and read correctly, the dated profile copy exists on a separate drive, and, the only proof that counts, a test restore into a fresh profile on the other computer shows the expected bookmarks, at least one working saved login, and the extensions list intact.</p>
+  <h2>Recovery across computers: the ladder</h2>
+  <p>When a profile breaks or a computer is replaced, work down the ladder and stop at the first rung that works. <strong>Rung one, sign in to sync</strong> on the new or repaired machine and let the account rebuild the browser; this is the right answer for a planned move to a new computer and for most fresh installs. <strong>Rung two, a new profile plus selective files,</strong> for a corrupted profile where the browser itself still runs: create a fresh profile, close the browser, and copy in only the sound components, bookmarks data, and for Firefox the logins.json and key4.db pair together. <strong>Rung three, the full-folder restore:</strong> in Firefox, if the backup folder and the target profile folder have exactly the same name, the backup can replace the profile folder outright, with the browser closed; the names must match exactly, including the random eight characters. Names that do not match, or a different location, take the documented alternative: create a new profile with the Profile Manager, then copy the entire <em>contents</em> of the backup into the new profile folder, overwriting files of the same name, and start the browser. Chrome restores follow the same shape: browser closed, the copied profile folder placed back inside User Data under its original name. <strong>Rung four, the exports,</strong> when nothing else survives: import the bookmarks file, import or manually rebuild logins from the CSV, and reinstall extensions by name. One cross-platform caution: moving between operating systems may only allow copying selected files such as bookmarks and passwords rather than the whole profile, so a Windows-to-Linux move should plan on rung two or four from the start.</p>
+  <h2>FAQ</h2>
+  <p><strong>Does sync protect against accidentally deleting all bookmarks?</strong> No. The deletion is a change like any other and syncs to the other devices. Protection against that event is the dated profile copy or the bookmarks export, which is why they exist alongside sync, not instead of it.</p>
+  <p><strong>Edge or Safari instead?</strong> The same three-layer logic applies, an account mirror, portable exports, and whatever local profile data the browser keeps, but the folder paths and restore rules in this guide are documented for Chrome and Firefox only, and other browsers should be checked against their own support pages before a copy is trusted.</p>
+  <p><strong>How is a household with several people handled?</strong> One browser profile per person, each with its own sync account or none, and backups labelled by person, computer and date. Shared profiles make every recovery someone else's emergency as well.</p>
+  <p><em>Security note: a browser profile backup is effectively a copy of saved passwords and signed-in sessions. Encrypt it, store it offline or in an encrypted cloud folder, and delete any plaintext password export once it has served its purpose. General information only.</em></p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

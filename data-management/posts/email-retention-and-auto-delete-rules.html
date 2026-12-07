@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Retention and Auto-Delete Rules That Don't Delete What You Need | Data Management Basics</title>
+<meta name="description" content="Write the keep-list first, separate sender rules from age rules, and stage every delete rule through an archive-first trial inside the 30-day recovery window.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Email retention and auto-delete rules that don't delete what you need: keep-list first, staged deletion second</h1>
+  <p class="meta">Email &middot; 7 min read &middot; Published October 24, 2026</p>
+  <p>Every auto-delete guide starts in the same place: the settings page. Create a filter, choose a sender, tick Delete it, done. That order is the problem. A delete rule built before anyone has decided what must never be deleted will eventually delete exactly that, a receipt needed for a warranty claim, a tax notice, the one message with an account recovery link, and it will do so quietly, on a schedule, possibly months before the loss is noticed. Retention is a classification problem first and a settings problem second. This guide reverses the usual order: write the keep-list, assign each class of mail a horizon, understand what each platform's automation can and cannot actually do, and only then build rules, each one staged through an archive-first trial, so a mistake surfaces while recovery is still possible. One boundary before starting: on a work or school account, an administrator's retention policy can override personal rules entirely, so the first check on such an account is what the organisation already enforces.</p>
+  <h2>Write the keep-list before any rule</h2>
+  <p>A household mailbox holds a small number of mail classes with wildly different values, and a single delete horizon fits none of them. Sort senders into classes like these, and give each class its own decision before touching a filter. <strong>Never auto-delete:</strong> financial and tax correspondence, legal and insurance mail, receipts for anything under warranty or expensed, account security notices, and anything from a person rather than a system. <strong>Keep the latest only:</strong> status alerts, delivery notifications and newsletters whose value expires with the next issue, last month's copy answers no question this month's copy does not. <strong>Delete on a horizon:</strong> promotions, sale alerts and social notifications, which are worthless within weeks and arrive in volume. <strong>Archive, do not delete:</strong> project and family correspondence, out of the inbox, still searchable, still kept. Two facts shape the table. First, archiving does not free storage: archived mail continues to use account space, so archive-only rules calm an inbox but never rescue a full mailbox. Second, deletion has a point of no return: in Gmail a deleted message sits in Trash for up to 30 days and can be moved back, but after 30 days it is permanently deleted and cannot be recovered, and a deleted draft cannot be recovered at all. The keep-list is what stands between a routine cleanup and that deadline.</p>
+  <table><thead><tr><th>Mail class</th><th>Rule type</th><th>Horizon</th><th>Why</th></tr></thead><tbody>
+  <tr><td>Tax, legal, financial, insurance</td><td>None, label only</td><td>Keep</td><td>Needed years later, impossible to re-request in some cases</td></tr>
+  <tr><td>Receipts and order confirmations</td><td>Archive + label</td><td>Keep while the item is owned or under warranty</td><td>Warranty, returns and expense claims all ask for these</td></tr>
+  <tr><td>Account security and recovery mail</td><td>None, label only</td><td>Keep</td><td>Low volume, high consequence, sometimes the only proof of a change</td></tr>
+  <tr><td>Newsletters still read</td><td>Keep latest per sender</td><td>Latest issue only</td><td>The new issue supersedes the old one</td></tr>
+  <tr><td>Delivery and status alerts</td><td>Delete after delivery window</td><td>30 to 90 days</td><td>Useful until the event passes, noise afterwards</td></tr>
+  <tr><td>Promotions and social notifications</td><td>Delete on arrival or short horizon</td><td>0 to 30 days</td><td>Value expires in days; volume is the problem being solved</td></tr>
+  </tbody></table>
+  <h2>Sender rules are not age rules</h2>
+  <p>The second confusion in most guides is mechanical: the tools on offer mostly act on <em>who sent the mail</em>, not on <em>how old it is</em>, and the difference decides whether a retention policy exists at all. In Gmail, a filter matches incoming mail on criteria such as sender, subject or keywords and applies an action such as Delete it, useful for a promoter whose mail should never land, useless for a rule like "delete receipts after seven years." Personal Gmail offers no native auto-delete-after-a-set-number-of-days for ordinary mail; time-based deletion requires a script or a third-party tool, while organisation-wide retention periods are a Google Workspace administrator feature. Age-based cleanup in a personal account is therefore a periodic manual pass, a search such as <em>older_than:90d</em> in the inbox, reviewed, then archived or deleted, optionally saved as a filter built from that search. Outlook's closest built-in equivalent, Sweep, is also sender-shaped: it can delete all incoming mail from a sender, keep only the latest message, or delete mail older than 10 days, and 10 days is the only age it offers. Sweep rules run once per day, not on arrival, and Sweep is unavailable in the Junk Email, Drafts, Sent Items and Deleted Items folders. Classic Outlook's AutoArchive is the genuinely age-based route: per folder, on a schedule, old items deleted or archived. Knowing which shape each tool has prevents the classic failure: a reader builds a sender filter, believes a retention policy now exists, and discovers a year later that nothing was ever deleting by age.</p>
+  <table><thead><tr><th></th><th>Gmail (personal)</th><th>Outlook on the web</th><th>Classic Outlook</th></tr></thead><tbody>
+  <tr><td>Sender-based delete</td><td>Filter with Delete it</td><td>Sweep or an inbox rule</td><td>Rules</td></tr>
+  <tr><td>Age-based delete</td><td>No native option; periodic older_than search, script, or third-party tool</td><td>Sweep's older-than-10-days option only</td><td>AutoArchive, per folder</td></tr>
+  <tr><td>Keep-latest-only</td><td>No direct equivalent</td><td>Sweep: keep only the latest email</td><td>No direct equivalent</td></tr>
+  <tr><td>When it runs</td><td>Filters act on incoming mail</td><td>Sweep once per day; rules on arrival</td><td>AutoArchive on its schedule</td></tr>
+  <tr><td>Recovery after deletion</td><td>Trash holds mail up to 30 days, then permanent</td><td>Deleted Items, then the provider's recovery window</td><td>Deleted Items, then permanent</td></tr>
+  </tbody></table>
+  <h2>Stage every delete rule: archive first, delete second</h2>
+  <ol>
+  <li><strong>Finish the keep-list.</strong> Write the class table for this mailbox, naming the never-delete senders explicitly, bank, tax authority, insurer, school, employer systems, before any rule exists to endanger them.</li>
+  <li><strong>Preview with search, not with a rule.</strong> In Gmail, run the exact search the rule would use (sender plus <em>older_than:</em> for age passes). In Outlook, select one message from the sender and open the Sweep options to see what would be affected. Read the preview results for anything that belongs to a keep class.</li>
+  <li><strong>Build the rule as archive-first.</strong> Set the action to Skip the Inbox (Archive it) plus a label such as <em>Auto-archive trial</em> in Gmail, or move-to-Archive in Outlook. Run it on matching existing mail only if the preview was clean.</li>
+  <li><strong>Live with the trial for at least one full cycle</strong>, a month covers most billing and newsletter rhythms. Each week, open the trial label or Archive folder and scan for a single misfiled keeper. Archived mail is recoverable by moving it back to its original folder, so a trial mistake costs a minute.</li>
+  <li><strong>Promote to delete only the classes that passed.</strong> Change the action to Delete it (Gmail filter) or create the Sweep rule (Outlook) for those senders only. Promotions and expired alerts promote first; nothing in a keep class ever promotes.</li>
+  <li><strong>Keep a one-line rule log:</strong> rule, class, date promoted, horizon. When something goes missing months later, the log answers whether a rule could have taken it, and Gmail's 30-day Trash clock means that question is worth asking immediately, not eventually.</li>
+  <li><strong>Re-audit quarterly.</strong> New subscriptions create new senders; a sender that changes what it sends (a shop that starts emailing invoices) can move classes. Ten minutes with the log and the filter list keeps the system honest.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> promotions vanish on schedule, newsletters never pile past their latest issue, the trial label has run a full month without catching a single keeper, every never-delete sender is named on the keep-list and untouched by any rule, and any missing message can be checked against the rule log and recovered from Trash well inside its 30-day window.</p>
+  <h2>FAQ</h2>
+  <p><strong>Does Gmail delete old emails automatically?</strong> Only in specific places: mail in Spam and Trash is automatically deleted after 30 days, and mail in an account left inactive for two years is deleted. Ordinary inbox and archived mail is not aged out, archived mail stays until it is manually deleted or a rule removes it.</p>
+  <p><strong>Will an archive-first trial free up storage?</strong> No. Archiving moves mail out of the inbox view but it continues to use account storage. Only deletion frees space, which is precisely why the delete stage exists, after the trial has proved the rule safe.</p>
+  <p><strong>A message I need is gone. What is the order?</strong> Check Trash first (recoverable up to 30 days in Gmail), then All Mail in case a filter archived rather than deleted it, then the rule log to see which rule could match it. On a work or school account, ask the administrator promptly, admin recovery windows are also time-limited.</p>
+  <p><em>General information only, not legal or tax advice. Retention periods required by law or by an employer policy override any schedule suggested here; when in doubt, keep the mail and ask the organisation that requires it.</em></p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

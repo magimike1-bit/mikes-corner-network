@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Securely wiping devices before selling or donating: Clear, Purge, or Destroy? Data Management Basics</title>
+<meta name="description" content="One decision table for computers, phones and loose drives leaving your house: pick Clear, Purge or Destroy by media type and sensitivity, run the right procedure, and verify the result.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Securely wiping devices before selling or donating: Clear, Purge, or Destroy?</h1>
+  <p class="meta">Security &middot; Published October 26, 2026</p>
+
+  <p>Yes, a factory reset, a quick format, or dragging files to the trash can all leave data recoverable. The safe method depends on two things only: what kind of storage is inside the device, and how sensitive the data on it is. NIST 800-88, the standard the sources for this guide draw on, frames the choice as Clear, Purge, or Destroy, and its decision rule is blunt: if the data is confidential and the device is leaving your control, Purge is the minimum standard. Everything below is that rule applied device by device, with a verification step a home seller can run without buying a certificate.</p>
+
+  <h2>First, pick the level: Clear, Purge, or Destroy</h2>
+  <p>Clear is the overwrite family: software writes over the storage so the previous contents are replaced. Purge goes further, using the drive firmware itself. ATA Secure Erase or NVMe Sanitize, to reach spare areas and reallocated sectors that a software overwrite can miss. Destroy is physical: the media is made unusable because no software method can be trusted or checked on it.</p>
+  <p>Two common actions do not meet any of those levels. A quick format rebuilds the file system index only; nearly all of the data stays in place and is recoverable with free software. On Windows removable media, Diskpart <code>clean</code> without <code>all</code> has the same problem: it only marks the partition empty and leaves the sectors untouched, while <code>clean all</code> writes every sector. If a step did not write over the storage or invoke the firmware erase, treat the data as still present.</p>
+  <table>
+    <tr><th>Device leaving the house</th><th>Method to use</th><th>Why that level</th></tr>
+    <tr><td>Computer with a spinning hard drive (HDD)</td><td>Full overwrite (Clear)</td><td>The documented rule for selling or donating an HDD is a full overwrite</td></tr>
+    <tr><td>Computer with an SSD or NVMe drive</td><td>Firmware Secure Erase / Sanitize (Purge)</td><td>Firmware reaches spare areas and reallocated sectors that overwrites miss</td></tr>
+    <tr><td>Phone</td><td>Prepare, then reset (see the phone procedure)</td><td>Account sign-out and activation-lock removal decide whether the next owner can use it at all</td></tr>
+    <tr><td>USB stick, SD card, or external drive</td><td>Full write-over, for example Diskpart <code>clean all</code></td><td><code>clean</code> alone leaves sectors untouched; <code>clean all</code> writes every sector</td></tr>
+    <tr><td>Card or drive holding health or financial data</td><td>Repeat the overwrite, or shred / destroy the media</td><td>Higher sensitivity raises the level; cheap media is rarely worth the residual risk</td></tr>
+    <tr><td>Failed or non-spinning drive</td><td>Destroy</td><td>Software erasure cannot be verified on a drive that will not run</td></tr>
+  </table>
+  <p>Tool choice follows the table, not the other way round. DBAN, for example, works for basic HDD wiping but does not support SSDs and generates no compliance reports, a reasonable fit for the first row, the wrong tool for the second. General information only: regulated businesses and employers may require certified erasure and audit records that a home procedure does not replace.</p>
+
+  <h2>Computers: HDD versus SSD procedures</h2>
+  <p>Run the preparation steps before either procedure. They come from the safe-disposal checklist in the sources, and skipping them creates problems a perfect wipe cannot fix.</p>
+  <ol>
+    <li>Back up everything worth keeping, and open one or two backed-up files to confirm the backup is readable.</li>
+    <li>Sign out of accounts on the machine and deauthorize licences tied to it.</li>
+    <li>Disable Find My Device or the equivalent device-finding setting, so the next owner is not blocked.</li>
+    <li>Identify the storage type. If the machine has an HDD, run a full overwrite. If it has an SSD or NVMe drive, run the firmware Secure Erase or Sanitize offered for that drive instead of a software overwrite.</li>
+    <li>Let the chosen process finish without interruption, then move to the verification step below before the machine is listed, boxed, or handed over.</li>
+  </ol>
+  <p>If the computer is dead, do not donate the problem intact. Remove the drive and wipe or destroy it separately. A machine that will not start has not erased anything.</p>
+
+  <h2>Phones: the steps that make a reset actually safe</h2>
+  <p>Drive guides usually stop at the storage. Phones fail at the account layer instead. A reset phone that is still signed in, still authorised, or still tied to a device-finding lock can be unusable for the buyer and still linked to the seller.</p>
+  <ol>
+    <li>Back up the phone, including photos and chat history that live outside the main backup.</li>
+    <li>Sign out of accounts on the phone and deauthorize services that count devices against a limit.</li>
+    <li>Disable Find My Device, so activation is not tied to the seller after the reset.</li>
+    <li>Run the reset only after steps 1 to 3 are complete.</li>
+    <li>Power the phone back on to its first setup screen and confirm it asks for a new setup, not for the previous account.</li>
+  </ol>
+  <p>That last check is short.</p>
+  <p>It catches the most common handover failure: a device that was wiped on the surface and locked underneath.</p>
+
+  <h2>Loose drives, USB sticks, and memory cards</h2>
+  <p>Small media gets donated casually, which is exactly why it needs the explicit version of the rule. Connect the drive or card, confirm which device has been selected, overwriting the wrong drive is the one error in this whole process that cannot be undone, and then write over every sector. In Diskpart terms, that means <code>clean all</code>, not <code>clean</code>. For a card that held health or financial personal data, repeat the overwrite or shred the card instead. Cards are cheap. Recovered records are not.</p>
+
+  <h2>Verify it worked before it leaves</h2>
+  <p>NIST 800-88 requires verification, and certified software performs that check automatically for fleets. A home seller needs the proportionate version of the same idea.</p>
+  <ol>
+    <li>Run a post-wipe read verification where the chosen tool offers one, and confirm it reports no recoverable data remaining.</li>
+    <li>Boot or mount the wiped device once. A computer should reach an installer or setup screen with no user accounts or files offered. A drive or card should appear empty at full capacity, with no previous folders visible.</li>
+    <li>On a phone, confirm the first setup screen appears and no previous account is requested.</li>
+    <li>Write down what was done: device, method chosen, date, and the verification result. One line is enough for a private sale, and it forces the check to happen before handover rather than after a worried message from the buyer.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Success is specific: the storage was overwritten in full or erased by its firmware, accounts were signed out before the wipe, any device-finding lock was disabled, and a post-wipe check found nothing recoverable and no previous account waiting. If any part of that sentence is missing, the device is not ready to leave.</p>
+  <h2>When to destroy instead of wipe</h2>
+  <p>Destroy is the answer in two situations. The first is a failed drive: if software erasure cannot be run and verified, as with a drive that no longer spins or responds, wiping is a claim rather than a result. The second is cheap media holding highly sensitive data, where shredding a card costs less than the risk left by a single pass. Everything else on a working device can be handled by the table, provided the verification step is treated as part of the wipe, not as an optional extra.</p>
+  <p><strong>Sources checked 25 October 2026:</strong> NIST 800-88 explainer (dev.to); MDRepairs, how to completely erase a hard drive; Univik, wipe a hard drive before recycling checklist; Wondershare Recoverit, securely erase an SD card.</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

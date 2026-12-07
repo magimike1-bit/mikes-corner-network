@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exporting email to a local archive: Takeout MBOX, Outlook PST and the open test | Data Management Basics</title>
+<meta name="description" content="A downloaded email export is not a backup until it has been opened. Google Takeout MBOX vs Outlook PST vs EML, the one-week download window, and a six-step verification pass to run before deleting anything from the live mailbox.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Exporting email to a local archive you can actually open: Takeout, PST and the verification pass</h1>
+  <p class="meta">Email &middot; Published October 28, 2026</p>
+
+  <p>The most common email backup failure is a file that was never opened. The export ran, the download finished, the ZIP sits in a folder named something reassuring, and the first attempt to read it happens a year later, on a new computer, after the original account is gone. At that point every question about the archive (Is it complete? Is it the right format? Is this even the mailbox?) has exactly one way to be answered, and it is too late to re-run anything. An export is a snapshot: accurate at the moment it finishes, stale the day after, and unproven until a mail client has opened it and shown real messages. This guide treats the two provider-native paths. Google Takeout for Gmail, the PST export for Outlook, as a head-to-head, then ends with the verification pass that turns a download into an archive. No converter purchase is required at any step.</p>
+
+  <h2>Gmail first: the Takeout path</h2>
+  <p>Google Takeout is the official export tool, and for mail the sequence is short. Go to takeout.google.com and sign in, click Deselect All, then check Mail. The All Mail data included control narrows the export to selected labels; leaving it alone exports the whole mailbox. Click Next Step and choose the delivery method, a download link sent by email, or delivery to Google Drive, Dropbox, OneDrive or Box, then Export Once, the.zip file type, and a maximum file size, and click Create Export. Creating the archive can take from several minutes to several days depending on the amount of data, and the completion email arrives with the subject "Your Google data is ready to download."</p>
+  <p>Two properties of Takeout shape everything after the click. The mail arrives as MBOX: inside the unzipped Takeout folder, the Mail folder holds one or more.mbox files, each a single archive file holding many messages. And the download is on a clock, a link delivered by email gives one week to save the file, and Google's account help puts the limit at about 7 days and 5 downloads per export. An archive larger than the chosen maximum file size is split into multiple files, and every part has to be downloaded; a missing part is not a slightly smaller archive, it is a hole in the mailbox. Miss the window and nothing is recoverable except by running the export again, which is only an option while the account still exists.</p>
+
+  <h2>Outlook answers with a different file: the PST path</h2>
+  <p>Outlook's native export lives in the desktop program rather than on a website. The path is File &gt; Open &amp; Export &gt; Import/Export, then Export to a file, then Outlook Data File (.pst). The wizard then asks which folder to export, the archive folder, a specific folder, or a wider selection of the mailbox, and where to save the PST file locally. There is no expiry window and no split archive to assemble, because the file is written directly to the chosen location. What the PST path asks for instead is discipline afterwards: Microsoft's own guidance on the procedure pairs the export with storing the PST in a secure location and verifying that it contains all the necessary emails and data before any content is deleted from the mailbox. A PST is also a more tied format than MBOX, it is Outlook's own data file, so a household that archives Outlook mail for the long term should note which program will open that file in five years, and keep that answer written next to the archive.</p>
+  <p>For completeness, the small end of the scale needs neither tool. A single Gmail message can be saved through More &gt; Download message as an.eml file, and Gmail's Forward as attachment handles up to 50 selected emails at a time, producing one.eml file per message. Takeout cannot hand-pick individual messages, labels are its finest filter, so the handful-of-messages job belongs to EML, and everything larger belongs to Takeout.</p>
+
+  <h2>MBOX vs PST vs EML: which archive stays openable</h2>
+  <table>
+    <tr><th></th><th>MBOX (Takeout)</th><th>PST (Outlook)</th><th>EML (single messages)</th></tr>
+    <tr><td>What it holds</td><td>A whole mailbox or selected labels, in one or more files</td><td>The folder or mailbox selection chosen in the export wizard</td><td>One message per file</td></tr>
+    <tr><td>Opens in</td><td>Many email clients, but not readable on its own, it needs a client, such as Thunderbird, to browse and search</td><td>Outlook</td><td>Clients such as Outlook and Thunderbird, one message at a time</td></tr>
+    <tr><td>Selection control</td><td>By label only; no per-message picking</td><td>By folder, chosen in the wizard</td><td>Exact, message by message, up to 50 at a time via Forward as attachment</td></tr>
+    <tr><td>Expiry pressure</td><td>About 7 days and 5 downloads per export, then re-run it</td><td>None, the file is written locally during export</td><td>None</td></tr>
+    <tr><td>Best job</td><td>Leaving Gmail, or a periodic full-mailbox archive</td><td>Archiving an Outlook mailbox or folder</td><td>Keeping a specific thread or receipt outside the mailbox</td></tr>
+  </table>
+  <p>The decision is mostly made by the source mailbox. Gmail accounts produce MBOX, Outlook accounts produce PST, so the real choice is what happens next. Keep the provider's original export untouched as the archive of record. If a working copy in another format is ever needed, convert the copy, never the original, because every conversion is a chance to drop attachments or folder structure, and the untouched original is the only version that can be re-converted differently later. And whichever format is kept, it earns the name archive only after the pass below.</p>
+
+  <h2>The verification pass</h2>
+  <ol>
+    <li>Download promptly and completely. For a Takeout export, save every part of the archive within the one-week window and note how many parts there were; for a PST, confirm the file is at the location chosen in the wizard and note its size.</li>
+    <li>Store the untouched original. Copy the downloaded archive, the ZIP as downloaded, the PST as exported, to its long-term home, ideally as one copy on the computer and one on a backup drive, and mark it read-only in practice: nothing edits this file, ever.</li>
+    <li>Open a working copy. Unzip a second copy of a Takeout archive and import the .mbox file into a mail client such as Thunderbird; open a copy of the PST in Outlook. The original from step 2 is not the file being opened.</li>
+    <li>Spot-check against the live mailbox. Find three specific messages chosen before looking, the oldest message in the mailbox, a recent one, and one with a large attachment, and confirm each appears in the archive with its attachment intact and openable.</li>
+    <li>Compare the shape, not just the samples. Check that the folder or label structure in the archive matches the live mailbox: the same top-level folders, no obviously empty folder that is full in the live account. An export narrowed by label or by folder selection will differ on purpose, the check is that the differences are the ones that were chosen.</li>
+    <li>Write the archive's label down: account, date of export, format, and the program that opened it successfully in step 3. Then, and only then, is anything in the live mailbox a candidate for deletion, exporting itself deletes nothing, so there is no deadline pressure to skip steps 3 to 5.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the archive opens in a named client, the three spot-checked messages and their attachments are present, the folder structure matches expectations, and a written note records the account, the export date and the format. An archive that has passed those four checks can be trusted on the day the account is closed. One that has not is a download, not a backup, whatever its file name says.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Does exporting delete anything from the mailbox?</strong> No. Every method here creates copies and leaves the mailbox untouched, which is what makes the verification pass safe to run before any deletion is considered.</p>
+  <p><strong>The Takeout link expired. Is the mail lost?</strong> The export is lost, not the mail, while the account still exists, the export can simply be run again. The expiry only becomes serious when the export was the last step before closing the account, which is why the download and the open test belong in the same week.</p>
+  <p><strong>Can a Takeout MBOX be opened without installing anything?</strong> Not usefully. MBOX is a storage format, not a reading format; it needs an email client to display it as browsable, searchable mail. Thunderbird is the free option the export guides name for the job.</p>
+
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

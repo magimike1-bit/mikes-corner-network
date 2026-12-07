@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>External Drive Health Checks and When to Replace It | Data Management Basics</title>
+<meta name="description" content="How to read a drive's health without a degree: S.M.A.R.T. explained, what CrystalDiskInfo's Good, Caution and Bad actually mean, and the replacement rule before a failure decides for you.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>External drive health checks and when to replace it</h1>
+  <p class="meta">Maintenance &middot; 9 min read &middot; Published October 20, 2026</p>
+
+  <p>Every hard drive keeps a private journal of its own decline. S.M.A.R.T.. Self-Monitoring, Analysis and
+ Reporting Technology, is a set of measurements the drive maintains about itself: sectors it has retired,
+ sectors it cannot read, how hot it runs, how much of an SSD's write endurance is used up. The measurements sit
+ there whether or not anyone reads them, which is why most drive failures still arrive as surprises: nobody looked.
+ A health check is simply opening that journal. It takes two minutes, and the procedure below is written for the
+ non-specialist, the attribute IDs are context, not the exam.</p>
+
+  <h2>What the drive already knows</h2>
+  <p>The journal's entries that matter most are a short list. <strong>Reallocated sectors</strong>: the drive found bad
+ sectors and moved their data to spare sectors, physical damage, permanent. <strong>Pending sectors</strong>:
+  sectors the drive cannot read but has not reallocated yet. <strong>Uncorrectable sectors</strong>: failures that
+  could not be recovered at all. For SSDs, the key entries are <strong>remaining life</strong> (rated write endurance
+ used up) and the pool of spare flash blocks. You do not need to memorise these, the tools below reduce them
+ to one status line. The journal exists so the drive can warn you <em>before</em> it dies; ignoring the warning is a
+  choice, and an expensive one.</p>
+
+  <h2>The two-minute check, per platform</h2>
+  <ol>
+    <li><strong>Windows:</strong> get CrystalDiskInfo from its official site, install it, and open it. The health
+ status appears in large text at the top. Good, Caution or Bad. No scan, no clicks required; it reads the
+ S.M.A.R.T. data that is already there.</li>
+    <li><strong>Mac:</strong> open Disk Utility (already on the machine), select the drive, click Info, and look for
+    the S.M.A.R.T. Status line. &ldquo;Verified&rdquo; means healthy. For a detailed picture, third-party tools such
+    as DriveDx or Hard Disk Sentinel work the same way as CrystalDiskInfo: open the program and read the status.</li>
+    <li><strong>Linux:</strong> <code>smartctl -a /dev/sdX</code> (with the right device) shows the S.M.A.R.T.
+    details; GSmartControl offers the same data with a friendlier interface.</li>
+    <li><strong>External drives:</strong> run the same check, the drive's journal travels with it, whatever
+ cable it is behind. If a tool cannot read the enclosure's bridge chip, test the drive directly where practical.</li>
+    <li><strong>Put it on a schedule.</strong> A check once every few months catches problems early, before data loss
+    happens. Backups are the safety net; the health check is what tells you to use them.</li>
+  </ol>
+
+  <h2>Good, Caution, Bad: what each status really means</h2>
+  <p><strong>Good</strong> (blue or green, same meaning) means every monitored attribute is within safe range.
+ Carry on. <strong>Caution</strong> (yellow) means at least one attribute crossed a warning threshold, on
+ hard drives, usually reallocated, pending or uncorrectable sectors above zero; on SSDs, usually remaining life
+ below its threshold. The drive is no longer in completely normal condition, but it will not necessarily fail
+ tomorrow, it might run for months, or it might die next week, and nothing in the status says which.
+ <strong>Bad</strong> (red) means a value fell below the manufacturer's threshold and the drive may no longer be
+  operating normally. The action attached to each status is the point of the check: Good means schedule the next
+  check; Caution means back up and start planning; Bad means stop ordinary use and copy the data today.</p>
+
+  <h2>At Caution: the exact next actions</h2>
+  <ol>
+    <li><strong>Back up everything now.</strong> Not just the Documents folder, a full backup. Caution is the
+ early warning; its whole purpose is to give you a window to back up before the failure.</li>
+    <li><strong>Record the status.</strong> Take a screenshot of the tool window, or copy the drive information as
+ text. It is useful later, for warranty claims, for a technician, and for comparing against future checks.</li>
+    <li><strong>Monitor daily.</strong> Recheck the raw reallocated and pending sector counts. If they keep climbing,
+    the drive is actively degrading and failure is coming soon. If they are stable, you have bought time, not safety.</li>
+    <li><strong>Start shopping.</strong> Treat Caution as &ldquo;back up everything right now and start shopping for
+    a replacement drive.&rdquo; Check whether the computer or drive is still under warranty.</li>
+  </ol>
+  <p>One thing the status is not: a repair job. No software clears Caution back to zero, because the counts reflect
+ physical wear, reallocated sectors, pending sectors, used-up SSD endurance. The damage is real and permanent;
+ running disk-repair tools to try to clear it can make a failing drive worse, not better. A Caution drive is fine
+ for non-critical tasks in the short term, but the safe move is replacement, and only replacement removes the
+ warning.</p>
+
+  <h2>When replacement is the answer, and what not to do</h2>
+  <p>Replace when the status says Bad, when Caution's counts are climbing, or when the drive shows physical symptoms
+ regardless of status: clicking sounds, dropped connections, files that cannot be read. Remember the SSD caveat:
+ flash drives can fail suddenly from controller faults with no S.M.A.R.T. warning at all, which is why health checks
+ complement backups instead of replacing them. The order is always back up first, decide second, repeatedly
+ retrying a failing drive to &ldquo;test&rdquo; it places more stress on unstable media and can turn a recoverable
+ copy into a lost one. If files cannot be read, the drive makes unusual sounds, or the system no longer recognises
+ it, stop and consider a professional data-recovery service rather than heroic retries.</p>
+
+  <h2>What success looks like</h2>
+  <p>Success is a dated screenshot that says Good, a backup you could name the date of, and a Caution drive already
+  replaced instead of still limping along with your only copy of the family photos on it. The check is two minutes;
+  the replacement is the price of one drive; the alternative is a drive that decides for you.</p>
+
+
+  <h2>Keep a log, not an impression</h2>
+  <p>A single health reading is a snapshot; a log is a diagnosis. Record three things at each check: the date, the
+ overall status, and the raw counts for reallocated and pending sectors (or the SSD's remaining-life percentage).
+ Written down, even in a note on the drive's own label, those numbers turn the next check into a comparison:
+ a drive that gained four reallocated sectors in three months is telling a different story from a drive that has
+ held the same four for two years. The first is a replacement with a deadline; the second is a drive to keep
+ watching. This is also the honest limit of the whole exercise: S.M.A.R.T. catches the slow failures, surface
+ wear, growing defect lists, exhausted flash, and misses the sudden ones, which is why the log sits beside the
+ backup routine rather than replacing it. The drives that lose data are rarely the ones with a dramatic warning
+ ignored; they are the ones nobody ever looked at, in homes and small offices where a two-minute check and a dated
+ screenshot would have converted a disaster into a shopping trip.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Can a hard drive be fixed if it has bad sectors?</strong> No, bad sectors are physical damage, and
+ no software repairs them back to zero. The drive remaps them on its own until its spares run out; the only real
+ solution is a current backup and a replacement drive.</p>
+  <p><strong>How often should I check?</strong> Every few months, and immediately if anything changes: new noises,
+  slowdowns, files that open slowly. Scheduled checks catch decline; symptom-driven checks arrive after the damage.</p>
+  <p><strong>Does this apply to SSDs and USB sticks?</strong> The procedure is the same, read the status, but remember SSDs can fail without warning from controller faults. Backups remain the real protection for flash
+ media; the health check is a bonus, not the plan.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

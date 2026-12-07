@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Plus Addressing and Aliases: A Naming System, Filters That File Automatically, and the Honest Limits | Data Management Basics</title>
+<meta name="description" content="Use one tag taxonomy with matching filters from day one, migrate existing subscriptions in priority order, and know the three limits that decide when a true alias service is worth it.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Email plus addressing and aliases: a naming system, filters that file automatically, and the honest limits</h1>
+  <p class="meta">Organization &middot; 6 min read &middot; Published October 23, 2026</p>
+  <p>Plus addressing is the rare inbox trick that costs nothing and takes ten seconds: add a plus sign and a word to an email address, name+shopping, name+newsletters, and every variation delivers to the same inbox, ready to be sorted by filter. The explainers are right about that, and about the second trick: give each service its <em>own</em> tag, and the day spam starts arriving addressed to name+thatservice, the question of who leaked or sold the address answers itself. What the explainers underplay is everything that determines whether the system still works in year two: the forms that reject a plus sign outright, the replies that go out from the base address no matter which tag received the mail, and the fact that a leaked plus tag cannot be unplugged the way a true alias can. This guide builds the whole system, taxonomy first, filters second, migration third, and ends with the honest limits and the decision rule for when a dedicated alias belongs alongside it. It assumes an ordinary household inbox on a mainstream provider; plus addressing is a server-side feature of the provider, supported by Gmail and Outlook among others, and the mail app used to read it makes no difference.</p>
+  <h2>Design the taxonomy before the first tag</h2>
+  <p>A tag system fails the same way a bookmark system fails: improvised names, invented per signup, until +shop, +shopping, +stores and +retail are four filters doing one job. Fix the vocabulary first, on two levels. <strong>Purpose tags</strong> sort mail by the reader's intent, and half a dozen cover a household: +shop for orders and shipping, +news for newsletters and subscriptions, +bank for financial institutions (kept deliberately few and never used for signups elsewhere), +travel for bookings, +home for utilities and services, +reg for the long tail of one-off registrations. <strong>Service tags</strong> exist for tracing, not sorting: any service whose trust is unproven gets its own tag, name+servicename, so a leak has exactly one suspect. The two levels combine naturally, because filters match the full address: service-tagged mail can still be filed by a second rule on the sender. What matters is that the list is closed. A new purpose tag requires the same evidence as a new bookmark folder: several senders with no honest existing home.</p>
+  <table><thead><tr><th></th><th>Plus addressing</th><th>Dedicated alias</th></tr></thead><tbody>
+  <tr><td>Setup</td><td>None, use it at the next signup</td><td>Created in the alias service or mail settings first</td></tr>
+  <tr><td>Cost</td><td>Free with the mailbox</td><td>Free tier or bundled with some mail and identity plans; paid tiers exist</td></tr>
+  <tr><td>Sorting</td><td>Filters match the tag in the To field</td><td>Filters match the alias address</td></tr>
+  <tr><td>Leak response</td><td>Filter the leaked tag to delete, but the base address is already known and stays reachable</td><td>Disable the alias; the address itself stops existing</td></tr>
+  <tr><td>Replying</td><td>Replies go from the base address, revealing it</td><td>Proper alias services reply from the alias</td></tr>
+  <tr><td>Acceptance</td><td>Some forms reject or strip the plus sign</td><td>Looks like an ordinary address everywhere</td></tr>
+  </tbody></table>
+  <h2>Build the filters the same day</h2>
+  <p>Tags without filters are decoration. In Gmail the path is Settings → See all settings → Filters and Blocked Addresses → Create a new filter, with the full tagged address in the To field; other providers expose the same rule machinery under their own names. Three rules carry the system. <strong>File by purpose:</strong> each purpose tag gets a label and, for low-value classes like +news, Skip Inbox so the mail waits quietly instead of interrupting. <strong>Protect the important tags:</strong> +bank mail is never auto-archived and never marked read, the filter's job there is labelling only, because automation that hides financial mail is a liability wearing a productivity costume. <strong>The leak rule, written in advance:</strong> the day a service tag starts drawing spam, its filter changes to delete-on-arrival, the service gets closed or re-registered under its purpose tag if it is still wanted, and the incident is noted. Writing that rule now, calmly, is what turns a future leak from an inbox emergency into a two-minute chore. One caution on evidence: a tag receiving spam proves the address escaped from wherever it was given, sale, breach or careless sharing all look identical from the inbox, so the tracing accuses accurately only when each service truly had a unique tag.</p>
+  <h2>Migrate what already exists, in priority order</h2>
+  <ol>
+  <li><strong>List the subscriptions.</strong> Gmail users have a head start: the built-in subscription manager. Manage Subscriptions in the sidebar, or the #sub view, lists active subscriptions in one place for review and unsubscribing.</li>
+  <li><strong>Re-register the high-value senders first:</strong> bank, utilities, travel and shopping accounts, under their purpose tags, at each service's own email-change page. These are the senders whose mail must never be lost in the move.</li>
+  <li><strong>Give unproven services service tags</strong> as they are next used, rather than staging a mass re-registration day that will never happen.</li>
+  <li><strong>Leave the long tail alone.</strong> Old newsletters already filtered by sender rules gain nothing from a new address; churn there costs time and breaks nothing if skipped.</li>
+  <li><strong>Verify each change</strong> by triggering the service's next message, a statement notice, an order confirmation, and watching it land under its label before changing the next account.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a week of ordinary mail in which purpose-tagged messages arrive already labelled, low-value classes wait outside the inbox, financial mail is untouched by automation, and every new signup uses a tag from the fixed list without a moment's invention.</p>
+  <h2>The honest limits, and when an alias earns its place</h2>
+  <p>Three limits are structural, not fixable by better filters. <strong>Acceptance:</strong> some signup and checkout forms reject the plus character, and a few systems quietly strip it, in both cases the tag never existed, and the fallback is the base address or an alias. <strong>Exposure:</strong> the base address is visible inside every tag, so plus addressing organizes mail but does not hide identity from anyone holding the address; a determined sender mails the base directly. <strong>Revocability:</strong> a leaked tag can be filtered but not withdrawn, the comparison table's sharpest row. Those limits define the division of labour. Plus addressing is the default system: free, instant, sufficient for the overwhelming majority of household mail. A dedicated alias earns its place at the edges, signups where identity itself is the exposure, correspondents who must be able to be cut off completely, and forms that refuse the plus sign. Running both, with the taxonomy shared between them, is not belt-and-braces excess; it is each tool doing the half it is structurally good at.</p>
+  <h2>FAQ</h2>
+  <p><strong>Does the dot trick do the same thing?</strong> In Gmail, dots in the username are ignored, so dotted variants also arrive, but they carry no readable tag, which removes the sorting and tracing value. Use dots for nothing; use plus tags for the system.</p>
+  <p><strong>Will filters catch mail where the tag was stripped?</strong> No, stripped mail arrives at the base address and files by sender rules instead. That is a known leak in the system, priced into the design: sender-based filters remain as the second layer for important senders.</p>
+  <p><strong>Should children or shared household accounts use tags?</strong> The taxonomy transfers well to a shared household address, one per member or purpose, with the same rule that the list stays closed and small.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

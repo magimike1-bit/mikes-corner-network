@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checksum verification for backups and archives: the SHA-256 manifest habit | Data Management Basics</title>
+<meta name="description" content="A backup proves files were copied; a checksum proves they are still intact. Build a SHA-256 manifest at backup time and verify it on schedule, with certutil, Get-FileHash, shasum and sha256sum commands for every platform.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Checksum verification for backups and archives: prove the copy is intact, not just present</h1>
+  <p class="meta">Backups &middot; Published October 19, 2026</p>
+
+  <p>A completed backup job proves that files were copied. It says nothing about whether those files are still the files that were copied, and the threats to a stored copy are mostly silent: a failing drive sector, a copy interrupted and resumed wrongly, a sync that quietly overwrote good files with damaged ones. Months or years later, at restore time, is the worst moment to learn any of that. Checksum verification moves the discovery to a calm afternoon. A checksum (a hash) is a fixed-length fingerprint computed from a file's contents; recompute it later and compare, and any change, even a single altered bit, produces a radically different fingerprint. This guide builds the habit properly: a SHA-256 manifest created when the backup is written, stored with the copy, and re-checked on a schedule, with the working commands for Windows, macOS, and Linux, because archives routinely outlive the machine that wrote them.</p>
+
+  <h2>Why SHA-256, and why a manifest</h2>
+  <p>The algorithm choice is settled practice: prefer SHA-256 (or SHA-512) and avoid MD5 and SHA-1 for integrity work, because the older algorithms' collision weaknesses make them untrustworthy as proof. The manifest choice matters just as much. Hashing one file answers one question; a manifest, a single text file listing the SHA-256 hash and relative path of every file in the backup, answers the question for the whole set at once, and turns later verification into one command that reports each file as OK or FAILED rather than an afternoon of manual comparisons, which are error-prone exactly because the strings are long. Two properties make a manifest trustworthy. It is created at backup time, from the known-good source, not reconstructed later from the copy it is meant to check. And it is stored <em>with</em> the backup it describes, ideally in more than one of the backup's locations, because a manifest separated from its copy tends to stay separated.</p>
+
+  <h2>The commands, by platform</h2>
+  <table>
+    <tr><th>Platform</th><th>Hash one file</th><th>Verify against a manifest</th></tr>
+    <tr><td>Windows (Command Prompt)</td><td><code>certutil -hashfile file.txt SHA256</code></td><td>, (use PowerShell)</td></tr>
+    <tr><td>Windows (PowerShell)</td><td><code>Get-FileHash .ile.txt</code> (SHA-256 by default)</td><td>Scripted comparison per file (see the recursive pattern below)</td></tr>
+    <tr><td>macOS</td><td><code>shasum -a 256 file.txt</code></td><td><code>shasum -a 256 -c SHA256SUMS</code></td></tr>
+    <tr><td>Linux</td><td><code>sha256sum file.txt</code></td><td><code>sha256sum -c checksums.sha256</code></td></tr>
+  </table>
+  <p>On the Unix-style tools the check mode is the manifest workflow in one flag: <code>sha256sum -c</code> reads the stored hashes, recomputes each file at its recorded relative path, and prints OK or FAILED per file. That relative-path detail is the one operational gotcha, verification expects the files at the same relative paths as when the manifest was created, so run the check from the root of the backup copy, and treat a wall of "missing" results as a sign the command was run from the wrong directory before treating it as corruption. On Windows, the recursive pattern from the PowerShell community script is the equivalent: generate sums with <code>Get-ChildItem -Recurse -File | Get-FileHash -Algorithm SHA256</code>, and later run a comparison pass that reports every file as matched, failed, or missing, ending with a summary count and a match percentage. A 100% match is the only clean result; anything else is a list of specific files to investigate, which is exactly the granularity a restore test cannot give.</p>
+
+  <h2>The procedure: manifest at backup time, checks on a schedule</h2>
+  <ol>
+    <li>Finish the backup copy and let it settle, no sync or copy jobs still running against it.</li>
+    <li>From the root of the copy, generate the manifest over every file in it (Linux/macOS: <code>find . -type f -exec sha256sum {} + &gt; SHA256SUMS</code>; Windows: the recursive Get-FileHash pattern above, saved as a sums file at the copy's root).</li>
+    <li>Immediately run the verification pass against the just-written manifest. It must report every file OK. This proves the manifest matches the copy as written, a manifest that has never passed once proves nothing later.</li>
+    <li>Copy the manifest to at least one other location (the other backup set, the cloud folder, a printed note of its own hash for the truly important archives).</li>
+    <li>Re-run the verification on a schedule matched to the media: yearly for an archive drive in a drawer, at every rotation swap for the offline backup set, and always after any event the copy was exposed to, a dropped drive, a suspect computer, a restore from it.</li>
+    <li>Act on failures precisely: a FAILED file is re-copied from a copy that verifies, never merely noted. A file that fails on <em>every</em> copy is a genuine loss, and learning that from a checksum report, with time to react, is the entire point of the exercise.</li>
+  </ol>
+
+  <h2>What checksums prove, and what they do not</h2>
+  <p>Spec verification means knowing the limits of the instrument. A matching hash proves the file's contents are bit-identical to the contents at manifest time, which, combined with a manifest created from a known-good source, proves the copy is intact. A checksum does not prove the file was <em>correct</em> at backup time: a file that was already corrupt when copied will verify perfectly forever, which is why the manifest complements, and never replaces, an occasional real restore test. Checksums also say nothing about authenticity if both the file and its manifest could have been replaced together by an attacker; for downloaded software, the published-checksum model works because the hash comes from the publisher through a separate channel. Finally, note what already verifies itself: package managers check downloads against lockfiles automatically, and Git's content addressing hashes every object, the manual-manifest gap is precisely the plain file copy, the archive folder, and the backup drive, which is why those are where this procedure belongs.</p>
+  <p>Metadata is the cheap companion check. File sizes and modification dates that change unexpectedly between verifications are worth a look even before hashing finishes, and a manifest file whose own size has changed since it was written invalidates every conclusion drawn from it, one more reason its own hash is worth recording elsewhere for important archives.</p>
+
+  <h2>What success looks like</h2>
+  <p>Every backup set and archive carries a manifest at its root, created the day the copy was made. The verification command, run from the copy's root, reports every file OK and a 100% match. Failures, when they occur, name specific files and trigger a re-copy from a verifying source the same day. And the check is in a calendar, not in memory, because silent corruption is patient, and a verification habit that depends on remembering is a habit that lapses exactly as long as corruption needs.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Is MD5 good enough for spotting accidental corruption?</strong> It will spot most accidents, but the standing guidance is to prefer SHA-256 and avoid MD5 and SHA-1, there is no cost saving that justifies the weaker proof, since SHA-256 tools are built into every current platform.</p>
+  <p><strong>Verification reports hundreds of missing files. Is the backup destroyed?</strong> Probably not, the check was likely run from the wrong directory. Manifests store relative paths; run the verification from the root of the backup copy.</p>
+  <p><strong>Does a passing checksum replace restore testing?</strong> No. It proves the bits are intact; a restore test additionally proves the backup can actually be opened and used. The checksum's advantage is that it is cheap enough to run far more often.</p>
+  <p><strong>Sources checked 19 October 2026:</strong> TechTarget, How to check and verify file integrity; KestrelTools, How to Verify File Integrity With Hash Checksums (2026 guide); CyberPanel checksum command guide; ShaptakNaskar, PowerShell scripts to generate and verify SHA-256 checksums recursively (GitHub Gist).</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

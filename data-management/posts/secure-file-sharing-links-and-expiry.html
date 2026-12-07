@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure file sharing links: expiry, view-only, and taking access back | Data Management Basics</title>
+<meta name="description" content="Share files as a loan, not a launch: named people over anyone-links, viewer over editor, expiry where your plan actually offers it, and a step-by-step audit for seeing who has access and taking it back across Drive, OneDrive, and Dropbox.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Secure file sharing links: expiry, view-only, and taking access back</h1>
+  <p class="meta">Permissions &middot; 7 min read</p>
+
+  <p><em>Published 2026-10-17.</em></p>
+
+  <p>Every file-sharing link is a small loan of access, but most are handed out like launches: created in seconds, set to whatever the default offers, and never revisited. The defaults are generous. In OneDrive, Microsoft notes that files are private until shared, and that link sharing with editing allowed is the default once sharing starts. In Google Drive, an editor can, by default, change permissions and share the item onward. None of that is a reason to stop sharing; it is a reason to share deliberately, with three decisions made at the moment of sharing rather than after an incident: who exactly gets in, what exactly they can do, and when exactly it ends, by expiry where the service offers it, or by a revocation the owner actually performs. This guide works through those decisions using the documented behaviour of Google Drive, Microsoft OneDrive, and Dropbox, and ends with the audit that finds the shares already forgotten. General information only; workplace accounts may be governed by an organisation's own policies, which override personal settings.</p>
+  <h2>Named people first, anyone-links last</h2>
+  <p>The single most consequential choice is the audience setting, because it decides what a forwarded link is worth. In OneDrive, an <em>Anyone</em> link gives access to anyone who receives it, whether directly or forwarded onward. A <em>Specific people</em> link behaves differently in the way that matters: if the invitation is forwarded, only people who already have access to the item can use it. Google Drive draws the same line between <em>Restricted</em>, where only people given access can open the file, and <em>Anyone with the link</em>, where anyone on the internet who has the link can open it without signing in to a Google Account. Dropbox similarly separates people added directly to a file or folder from people who arrive through a link, and its help notes that link settings, including passwords and restrictions, apply only to the people who come through the link, never to people added directly. The practical rule follows directly: default to naming people; treat an anyone-link as a deliberate exception for material that is genuinely meant to travel, and never as the setting for contracts, identity documents, financial records, or anything whose audience cannot be listed.</p>
+  <h2>View, comment, edit: what each role can really do</h2>
+  <p>Google Drive's role definitions are the clearest statement of the ladder. A <strong>Viewer</strong> can view the file or folder, and open files inside a shared folder, but cannot change, comment on, or share the item. A <strong>Commenter</strong> adds comments and suggestions without modifying the content or, for folders, the structure. An <strong>Editor</strong> can open, edit, delete, or move any file in a folder, add new files, and, by default, change permissions and share the item with others. OneDrive's version of the same warning is about its editing default: with editing allowed on a shared folder, people can copy, move, edit, rename, share, and delete anything in it; with editing off, they can view, copy, or download, and they can forward the link, but they cannot change the version held in OneDrive. Two habits follow. Give the least role that completes the task, viewing for reference material, commenting for review, editing only for genuine co-authoring. And when editing is granted in Drive, check the setting that lets editors change permissions and share; switching it off keeps the audience the owner's decision. Remember also that folder sharing is inherited: Drive applies a folder's permissions to everything inside it, and a person cannot be given less access to a file than they already have to its parent folder, so a sensitive file does not belong inside a broadly shared folder no matter how carefully the file itself is set.</p>
+  <h2>Expiry: the setting that is not where readers expect it</h2>
+  <table>
+    <tr><th>Service</th><th>How expiry works</th><th>The catch</th></tr>
+    <tr><td>Google Drive</td><td>An expiration date is added to a named person's access from the Share menu; the date must be within one year</td><td>Available for work and school accounts; for folders it applies only to Viewer roles; it attaches to a person, not to an anyone-link</td></tr>
+    <tr><td>Microsoft OneDrive</td><td>A link can be given an expiration date after which it stops working and a new link must be created; a password can be set on the link as well</td><td>Both expiry and password are available only to Microsoft 365 subscribers, and for folders they apply only to Anyone sharing</td></tr>
+    <tr><td>Dropbox</td><td>A shared link can be given an expiration date; the link is disabled at 11:59 pm on the chosen day in the sharer's time zone and can be re-enabled by editing the date</td><td>Expiry, link passwords, and disabling downloads sit on the paid tiers (Professional, Essentials, Standard, Advanced, Business, Business Plus, Enterprise); recipients never see the expiration date</td></tr>
+  </table>
+  <p>The pattern across the table is the lesson: expiry is rarely a property of "a link" in general. It is a property of a specific account type, plan, or sharing mode. Where expiry is unavailable, a personal Google account is the common case, the honest substitute is a revocation date in the owner's own calendar, set when the link is created, plus the audit below. A share with a planned end that the owner enforces beats a share with an expiry the platform never actually offered.</p>
+  <h2>The decision, by what is being shared</h2>
+  <p>Match the settings to the material. <strong>Public or meant-to-travel material</strong> (a portfolio, a published handout): an anyone-link at Viewer level is fine, with no expiry needed. <strong>Ordinary collaboration</strong> (a draft for review, photos for family): named people, Commenter or Viewer, editors unable to re-share, and an expiry or a calendar revocation date a few weeks out. <strong>Sensitive material</strong> (contracts, tax or identity documents, anything with account numbers): named people only, Viewer, download and copy switched off where the service offers it. Drive allows download, print, and copy to be disabled for Viewers and Commenters, and Dropbox can disable downloads on its paid tiers, the shortest window that works, and a password on the link sent by a different channel where the platform supports one. If a service cannot meet the sensitive row, that is the answer: do not share it there.</p>
+  <h2>The audit: see who has access, and take it back</h2>
+  <p>Run this on any folder that holds records, at whatever interval matches how much sharing happens, quarterly suits most households.</p>
+  <ol>
+    <li>Pick the folder or file, and open its access list. In Drive: right-click the item, then More, File information, Details, and Manage access in the panel. In OneDrive: select the item, open Information, and choose Manage access under Has Access, which shows the people, links, and email routes by which the item is shared.</li>
+    <li>Read the general access first. Anything set to Anyone with the link gets a decision on the spot: restrict it to named people, or record why it stays public.</li>
+    <li>Read the named people next. Anyone whose task has ended gets removed, in Drive, from the Share menu, the arrow next to their name, then Remove access; in OneDrive, the link or person is removed from Manage access, or the link is deleted outright, which stops sharing through that link entirely.</li>
+    <li>Downgrade before deleting where the relationship continues: an Editor whose project finished but who still needs reference access becomes a Viewer, not a stranger.</li>
+    <li>Check the parent folders. Because folder permissions are inherited and override file-level choices, an item can look restricted while sitting inside a widely shared folder. Audit the folder, not just the file.</li>
+    <li>Note the date and what was changed. The audit's value compounds: the second run is a comparison, not an excavation.</li>
+  </ol>
+  <h2>What view-only cannot do</h2>
+  <p>View-only controls the file in the service; it does not control the screen in front of the viewer. Dropbox's own help states the limit plainly for disabled downloads: the setting prevents downloading the contents through Dropbox, and does not prevent people from saving the content using other methods. The same logic covers screenshots, photographs of a screen, and manual transcription everywhere. Two consequences deserve plain statement. Revoking access ends future access; it cannot retrieve copies a viewer already downloaded or captured while access was live, so the time to limit a share is before it is opened, not after. And moving a file can silently change the sharing picture. Microsoft notes that OneDrive sharing links stop working if the files or folders are moved, which breaks access in the safe direction but can also strand collaborators mid-task. Share the final location, and re-check access after any tidy-up.</p>
+  <h2>What success looks like</h2>
+  <p>Success is a records folder whose access list holds no surprises: every name expected, every role the minimum for a current task, no anyone-link the owner cannot explain, and each temporary share carrying either a platform expiry or a date in the owner's calendar to revoke it. The audit note from the last run, with its date, is the proof.</p>
+  <h2>FAQ</h2>
+  <p>If a link was forwarded, can the owner see where it went? Generally no. Anyone-links are bearer instruments: whoever holds one can open it. That is precisely why named-people sharing, where a forwarded invitation is useless to anyone not already authorised, is the default recommendation for anything private.</p>
+  <p>Does setting an expiry delete the file when time runs out? No. Expiry ends access through that grant or link; the file stays where it was. In Dropbox the same link can even be revived by editing its expiration date, while in OneDrive a fresh link must be created, one more reason to record which shares exist.</p>
+  <p>A collaborator needs to keep working after an expiry date. What then? Extend deliberately rather than removing the end date: re-grant or edit the expiry with a new date, so the share keeps a planned end instead of quietly becoming permanent.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

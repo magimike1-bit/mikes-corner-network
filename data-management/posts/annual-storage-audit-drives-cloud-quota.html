@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The annual storage audit: find what is eating your drives and cloud quota | Data Management Basics</title>
+<meta name="description" content="Map every quota pool first, measure local drives and cloud accounts in one sitting, keep a one-page record sheet, then delete, archive, or change the plan.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>The annual storage audit: find what is eating your drives and cloud quota</h1>
+  <p class="meta">Storage &middot; Published October 27, 2026</p>
+
+  <p>15 GB. That is the free storage on a standard personal Google account, and it is shared across Gmail, Drive, and Photos, one pool, three taps. Most storage cleanups fail before they start because they treat each service as a separate problem: an hour deleting mail while the pool is actually being drained by photo backups, or a morning pruning Drive while the real weight sits somewhere else entirely. An audit runs the other way. Nothing gets deleted until every pool, local drives and each cloud account, has been measured and written down. Then the deletions, archives, and plan changes are decided from the record, in one pass. Run once a year, the same record sheet makes the next audit a comparison instead of a fresh investigation.</p>
+
+  <h2>First, map the pools</h2>
+  <p>A quota pool is a group of services drawing from one allowance. Cleaning a service that is not the heavy user of its pool wastes the effort, so the map comes before any measurement of individual files.</p>
+  <table>
+    <tr><th>Pool</th><th>What draws from it</th><th>What the audit records</th></tr>
+    <tr><td>Google account</td><td>Gmail, Drive, and Photos share the one allowance, up to 15 GB free on a standard personal account</td><td>Total used, the service-by-service split, and which service grew since last year</td></tr>
+    <tr><td>Other cloud accounts (iCloud, OneDrive, Dropbox)</td><td>In some ecosystems, email and its attachments count toward the same pool as files; device backups can draw from it too</td><td>Total used against the plan size, plus the largest category the account reports</td></tr>
+    <tr><td>Local drives</td><td>Everything on the disk: apps, temporary files, downloads, media, and files a sync service keeps stored locally</td><td>Free space, the category breakdown, and the largest folders</td></tr>
+  </table>
+  <p>The Google row carries the sharpest consequence. Once a Google account reaches its limit, Gmail may be unable to send or receive, and people writing to that address can get a delivery failure. A full pool is not a tidiness issue; it is a broken mailbox waiting for its date.</p>
+
+  <h2>Local drives: the measurement pass</h2>
+  <p>Local first, because the tools are built in and the numbers arrive in minutes.</p>
+  <ol>
+    <li>On Windows, open Settings &gt; System &gt; Storage. The screen breaks usage down by category, including Apps, Temporary files, and Other.</li>
+    <li>Write the category figures onto the record sheet before changing anything. The audit needs a before picture.</li>
+    <li>Sort the largest folders and files by size. Size order, not folder order, is what finds the real weight.</li>
+    <li>Check the usual suspects: a Downloads folder full of old installers and duplicates, and large media files sitting on the desktop.</li>
+    <li>Check files a sync service stores locally. OneDrive files kept on the disk can be made online-only, which returns the local space without deleting the file from the account.</li>
+    <li>Empty the trash or recycle bin last, and note the recovered figure. Trash still occupies space until it is emptied, so an audit that skips this step understates what cleanup actually freed.</li>
+  </ol>
+
+  <h2>Cloud accounts: the same pass, a different dashboard</h2>
+  <p>The cloud pass mirrors the local one: usage by category, largest files found by sorting by size, oldest files, and any app or integration data the account reports. Storage consumers are easy to miss because several of them never appear as files at all, device backups, email attachments counting toward the same pool, hidden app data, and trash that has been deleted but not yet emptied.</p>
+  <p>One distinction matters here. The storage a phone app uses on the device and the storage in the Google Account are different things. Clearing an app cache frees space on the phone; it does nothing to a cloud quota. An audit that confuses the two will record progress that never happened.</p>
+  <p>Work through each cloud account against the pool map. For every account, record the total used, the plan size, and the largest category. Where an account reports less category detail, the total and the largest-files list still give the audit what it needs: where the growth is.</p>
+
+  <h2>Decide: delete, archive locally, or change the plan</h2>
+  <p>Measurement done, three decisions cover nearly everything the audit found.</p>
+  <p><strong>Delete</strong> what has no second life: emptied trash, duplicate installers, temporary files, and anything already kept somewhere else on purpose. Deletion is for copies and packaging, not for records.</p>
+  <p><strong>Archive locally</strong> what must be kept but is rarely opened. Large, cold files are the candidates, they cost quota every month and are consulted almost never.</p>
+  <p><strong>Change the plan</strong> when the numbers point that way, in either direction. One published cost review (checked 25 October 2026) works the example: an account using 150 GB of a 2 TB plan is paying for space it does not touch, and the fix offered is a downgrade to the 200 GB tier at the end of the billing cycle. The same review prices the archive option as a one-time 1 TB external drive at about fifty dollars against ten dollars a month for cloud storage. Run that arithmetic generally: ten dollars a month is $120 a year, so a fifty-dollar drive passes the monthly option at about five months, after that, the drive is the cheaper home for cold files, and the cloud plan only needs to fit what stays active. Treat those figures as a worked example, not a price list: plan tiers and drive prices move, and the audit's job is to supply your own current numbers to the same calculation.</p>
+
+  <h2>The record sheet: one page, kept</h2>
+  <p>The sheet is the difference between an audit and a cleanup spree. One page per year, with a row per pool: date, pool name, plan size, total used, largest category, largest single file found, the action taken (deleted, archived, plan changed, left alone), and the figure after the action. Next year's audit fills in a second column instead of starting from memory, and growth, the thing a single cleanup can never show, becomes visible at a glance.</p>
+
+  <h2>What success looks like</h2>
+  <ol>
+    <li>Every pool on the map has a current figure on the record sheet, local and cloud alike.</li>
+    <li>The largest category in each pool is named, not guessed.</li>
+    <li>Trash is emptied everywhere, and the after figures are recorded.</li>
+    <li>Each pool ends with a stated decision: deleted, archived, plan changed, or deliberately left alone until next year.</li>
+    <li>No mailbox is sitting at its limit, and the plan sizes roughly match the totals actually used.</li>
+  </ol>
+  <p>Close the audit by putting next year's date in the calendar before closing the tabs. The record sheet only pays off if there is a second column to fill in, and a scheduled hour, a year out, is what turns a one-off rescue into a system that keeps drives and quotas visible while they are still cheap to fix.</p>
+  <p><strong>Sources checked 25 October 2026:</strong> Finance1st, cloud storage cleanup guide (storage consumers and audit steps); DigitalPulseBrief, Gmail storage full (Google shared pool, 15 GB free tier, at-limit mail failure, app versus account storage); CareClone, reviewing cloud storage costs (downgrade and external-drive worked examples); dev.to, check the disk before reimaging (Windows storage categories and local suspects).</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

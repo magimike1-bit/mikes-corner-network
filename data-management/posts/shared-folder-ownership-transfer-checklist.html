@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared folder ownership transfer checklist: hand over the files before the account closes | Data Management Basics</title>
+<meta name="description" content="Transferring a shared folder is not the same as transferring the files inside it. A provider by provider checklist for Google Drive, OneDrive, and Dropbox, the retention countdowns that start at account deletion, and the post transfer checks most handovers skip.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Shared folder ownership transfer checklist: hand over the files before the account closes</h1>
+  <p class="meta">Access &middot; Published December 3, 2026</p>
+  <p>When someone leaves a team, what actually happens to the files inside the folders they own? The short answer is that it depends on the provider, and the differences are exactly where handovers break. In Google Drive, transferring a folder does not necessarily transfer ownership of the files inside it, so individual files can need separate action. In Dropbox, ownership of a shared parent folder extends to its subfolders, and transfers must be made at the parent folder level. In Microsoft 365, deleting the person starts a countdown instead: their OneDrive enters a retention period of 30 days by default, then moves to a recycle bin for 93 days, and anything shared from it stops being reachable along the way. This guide works through the transfer in the order that survives those differences.</p>
+  <h2>Ownership is not access, and a folder is not its files</h2>
+  <p>Three different things get bundled into the word sharing. Access is who can open a file. Ownership is whose account the file belongs to, and whose storage and deletion rules govern it. Folder ownership is a third thing again, and providers treat it inconsistently. A person with edit access to a OneDrive folder can add it to their own OneDrive and work in it, but that does not make them its owner. In a Google shared drive, by contrast, the organization owns the files, and they stay in place after an admin deletes a departing member account. That single distinction decides the whole shape of the handover: files in organization owned spaces mostly need an access change, while files in personal drives need an ownership transfer before the account goes.</p>
+  <table>
+    <tr><th>Provider</th><th>What transfers with a folder</th><th>The trap</th></tr>
+    <tr><td>Google Drive (My Drive folders)</td><td>The folder itself; files inside may keep their original owner</td><td>Folder handed over, files still owned by the leaver</td></tr>
+    <tr><td>Google shared drives</td><td>Files belong to the organization</td><td>Assuming personal drive rules apply here too</td></tr>
+    <tr><td>Dropbox</td><td>Parent folder ownership extends to subfolders; transfer at parent level</td><td>Trying to transfer subfolders one by one</td></tr>
+    <tr><td>Microsoft OneDrive</td><td>No folder transfer ritual; account deletion starts retention</td><td>30 days of default retention, then 93 days in the recycle bin, then gone</td></tr>
+  </table>
+  <p>Work and school accounts add one more constraint: transfers outside the organization may be restricted, and consumer account transfers can require the new owner to accept explicitly. Check eligibility before the last day, not during it.</p>
+  <h2>The transfer procedure, in order</h2>
+  <ol>
+    <li>List what the leaver owns. Cover four categories: files they own, folders they own, shares and links they created, and access they hold to spaces owned by others. The list, not memory, drives the rest of the procedure.</li>
+    <li>Name one successor per item. Files land with a named person, never with the team in general, because an unnamed owner is how folders become orphaned a second time.</li>
+    <li>Empty the trash deliberately. Items in Trash are not transferred and are deleted when the user is deleted, so anything needed must be restored before the transfer runs.</li>
+    <li>Suspend before deleting. Admin guidance for Google Workspace suggests suspending the account first, so the person cannot create or move content during the transfer, and deleting only after the transfer is confirmed.</li>
+    <li>Run the transfer at the right level. Dropbox transfers happen at the parent folder. Google My Drive folders get a file level ownership check afterwards. Microsoft content gets moved or given a named successor before the account is deleted, because deletion starts the retention countdown.</li>
+    <li>Remove the leaver from spaces they did not own. Ownership transfer does nothing about access they hold elsewhere; that is a separate removal pass.</li>
+    <li>Review every external link they created. Decide link by link whether it stays, expires, or is reissued from the new owner, and note which clients or suppliers hold each one.</li>
+    <li>Record the handover. Write down what moved, to whom, and when. The record is what turns a scramble into an auditable routine the next time someone leaves.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Success is checkable in about ten minutes. Open three files from the transferred folders while signed in as the successor and confirm the owner field names the successor or the organization, not the leaver. Open one externally shared file from its link and confirm it still resolves. Search the leaver name in the sharing settings of the main team spaces and get no results. Only then is the account ready for deletion, and the deletion date goes on the handover record next to the transfer date.</p>
+  <h2>The decision rule for next time</h2>
+  <p>Every handover like this is an argument for moving team files out of personal drives permanently. Organization owned spaces, Google shared drives or their equivalents elsewhere, remove the ownership half of this checklist entirely: people join and leave, and the files never move. Personal drives remain fine for personal working files. The moment a file becomes something the team depends on, it belongs in a space the organization owns. General information only; regulated organizations may have retention duties this checklist does not replace.</p>
+  <h2>The shares nobody lists: automations and shortcuts</h2>
+  <p>The ownership list in step 1 has a blind spot worth naming. Files carry more than content: shared folders accumulate shortcuts placed in other people folders, automated workflows that read from them, and integrations that authenticate as the owner. A transfer that moves the files while an automation still runs under the leaver account recreates the problem on a delay, failing quietly weeks later when the account is finally deleted. The handover record should therefore carry a fourth column beside what moved, to whom, and when: what runs on it. Any script, sync tool, or third party integration pointed at the folder gets repointed to the successor or the organization owned space during the same window, and the success check in the previous section gains one more test: run the automation once, as the successor, and confirm it completes.</p>
+  <p>By Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

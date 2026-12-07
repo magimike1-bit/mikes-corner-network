@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resolving sync-conflict copies: which file wins and how to merge safely | Data Management Basics</title>
+<meta name="description" content="Nothing wins automatically: what Dropbox, OneDrive and Google Drive each preserve, how to decide by content not timestamp, and a quarantine-first merge.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Resolving sync-conflict copies: which file wins and how to merge safely</h1>
+  <p class="meta">Sync &middot; 9 min read &middot; Published October 25, 2026</p>
+
+  <p>The names are the first clue that nothing terrible has happened yet. A file called Budget, a second called Budget with a person's name and the words conflicted copy, a third with a computer name appended, these are not corruption. They are a sync service doing exactly what it was designed to do: refusing to choose between two versions of the same file, and keeping both until a human decides. Conflict copies appear when the same file changes in two places before the changes meet, two people editing at once, one person editing offline while another edits online, or a file simply left open on a second computer while work continues elsewhere. The confusion starts after the copies appear, when someone deletes the wrong one in a hurry, or assumes the newest file must be the right one. This guide covers which file actually wins (the short answer: none, deliberately), how to decide by content rather than by timestamp, and a merge procedure whose first rule is that nothing gets deleted until the merged file has synced cleanly.</p>
+  <h2>Why conflict copies appear</h2>
+  <p>Sync works by comparing versions. When a service can see a straight line, this copy changed, the other did not, it propagates the change. A conflict is what happens when the line forks: both copies changed since their last common version, so there is no automatic way to know whether the second edit complements the first or contradicts it. Dropbox documents three routes into that fork: two users changing the same file at the same time, someone editing offline while someone else edits the same file, and a file left open on another user's computer, which the service saves as a new edit, especially common with applications that auto-save. Its badge system even warns mid-collision, showing a red badge with an exclamation mark when two people hold unsaved changes to the same file. OneDrive's version of the same event often looks quieter: the duplicate simply appears with the computer name added, which reads like a filing error rather than what it is, a preserved version waiting for a decision. Naming differs; the underlying event, and the safe response, are the same.</p>
+  <h2>Which file wins? The honest answer, by service</h2>
+  <table>
+    <tr><th>Service</th><th>On a conflict it…</th><th>How the copies are told apart</th><th>The setting or habit that changes it</th></tr>
+    <tr><td>Dropbox</td><td>Creates a conflicted copy and keeps both versions</td><td>The editor's username, the words conflicted copy, and the save date are added to the filename</td><td>Real-time collaboration avoids the fork; Dropbox's own advice for resolving one is to compare both versions and merge them manually</td></tr>
+    <tr><td>OneDrive</td><td>Keeps both copies, or offers a merge, depending on the sync-conflict setting for Office files</td><td>The copy from one computer is renamed with that computer's name added</td><td>Settings, Office tab: Let me choose to merge changes or keep both copies, versus Always keep both copies</td></tr>
+    <tr><td>Google Drive</td><td>Preserves both versions rather than silently overwriting, per cross-service conflict explainers</td><td>Duplicate naming in the folder, with version history behind the kept file</td><td>Working in the native editors, where simultaneous edits merge live instead of forking the file</td></tr>
+  </table>
+  <p>The pattern across the table is the point, and it is worth stating as a spec check against a common assumption: mainstream sync services do not run last-writer-wins on a detected conflict. They preserve both versions and hand the decision back, because silently overwriting one side would destroy work the service cannot judge. Cross-service explainers make the same point and add the safety net behind it: version history. If a conflict is resolved badly, the wrong copy kept, a merge botched, version history on the surviving file is the recovery path, which is why a resolution made inside the service, keeping the survivor in place under its proper name, recovers better than one made by dragging files between folders. The real risk in a sync conflict was never the conflict itself. Both versions exist. The risk is a rushed resolution: deleting before comparing, or merging into a copy that is then itself deleted by a tidy-up. The procedure below is built around that single insight.</p>
+  <h2>Decide by content, not by timestamp</h2>
+  <p>When two copies sit side by side, apply this decision framework in order. <strong>Content first:</strong> open both files and look at what each actually contains, the paragraph, rows, figures or edits unique to each side. A version is right because of what is in it, never because of when it was saved. <strong>Authorship second:</strong> establish who changed each copy and why; the conflicted-copy filename may name the editor, and a thirty-second question to that person settles cases that an hour of staring cannot. <strong>Timestamp last, and distrusted:</strong> a professional troubleshooting checklist for exactly this problem warns never to assume the newest timestamp is always the right file, someone may have opened an old copy by accident and saved it, making stale content look fresh. <strong>Size and structure as a cross-check:</strong> a copy that is dramatically smaller, or missing sections the other has, is usually the partial one, a clue, not a verdict. If both copies contain work the other lacks, the answer is neither: the answer is a merge, and the framework's job is simply to say so clearly before anything is deleted.</p>
+  <h2>Merge safely, step by step</h2>
+  <ol>
+    <li>Stop editing both copies, and tell anyone sharing the file to pause. A merge performed while a third version is being written resolves yesterday's conflict and creates today's.</li>
+    <li>Move, do not delete, both copies' details into a note: filenames, who edited each, when, and what each uniquely contains after the comparison below. For shared work files, this note is the record a colleague will ask for later.</li>
+    <li>Open both versions side by side and compare the content. For documents, use the editor's compare or review tools where they exist; for spreadsheets and other files, work section by section or sheet by sheet, listing what is unique to each copy.</li>
+    <li>Choose the survivor: the copy with the more complete or more current content becomes the base. Keep its proper filename and its place in the synced folder, so its version history stays attached to it.</li>
+    <li>Apply the other copy's unique changes into the survivor, checking each one in rather than pasting blindly. Save the survivor and let it sync fully, confirm the service shows it as up to date before continuing.</li>
+    <li>Quarantine, do not delete, the losing copy: move it to a temporary review folder outside the shared location, clearly named, and keep it there for an agreed period, a week is a sensible household default, longer for work records. Deletion happens at the end of the quarantine, calmly, not during the incident.</li>
+    <li>Record the outcome wherever the file's collaborators will look: which copy was preserved, what was merged in, and where the quarantined copy sits until its deletion date.</li>
+  </ol>
+  <h2>Stop the next conflict before it starts</h2>
+  <p>Four habits prevent most conflicts. First, set the behaviour deliberately where a choice exists: in OneDrive's settings, on the Office tab under Sync conflicts, choosing Let me choose to merge changes or keep both copies means a conflict prompts a decision, while Always keep both copies silently renames and files the duplicate, either is defensible, but it should be a choice, not a surprise. Second, prefer real-time collaboration for files that genuinely need two editors; Dropbox itself points collaborators at real-time tools as the best prevention, because simultaneous edits that merge live never fork. Third, signal offline work: Dropbox's own fallback advice includes moving a file out of the shared folder while editing it, or keeping an In Use folder collaborators know not to touch, crude, and effective. Fourth, close files when finished, especially on a second computer: the left-open file with auto-save running is a conflict generator that produces copies nobody remembers making.</p>
+  <h2>What success looks like</h2>
+  <p>Success is one file, under its proper name, in its proper folder, shown as fully synced, containing every unique change from both former copies, with the losing copy sitting in a dated quarantine folder, a short note recording which version was preserved and why, and nothing deleted on the day of the conflict. A week later, producing the merged file and finding the quarantined copy still recoverable is the whole audit.</p>
+  <h2>FAQ</h2>
+  <p>Can a sync conflict delete work by itself? On the evidence of how the major services behave, no: the conflict preserves both versions, and work is lost during careless resolution, not during the conflict. That is precisely why the quarantine step exists, it moves the dangerous moment away from the stressful one.</p>
+  <p>Why does the duplicate have a computer name on it? That is OneDrive's keep-both-copies behaviour labelling which machine's version was set aside. It can also, per Microsoft community answers, be a prompt to refresh cached credentials if duplicates keep appearing without genuine simultaneous edits, repeated unexplained duplicates are a sync-health problem to fix, not a filing problem to tidy forever.</p>
+  <p>What if the two copies are identical? It happens, particularly with left-open files. Compare anyway, a quick check of size and a spot-check of content, then keep one, quarantine the other briefly, and note it. Identical today is not a reason to skip the comparison habit that catches the day they are not.</p>
+  <p><strong>Sources checked 25 October 2026:</strong> Dropbox Help, What's a conflicted copy, and Why am I getting conflicted copies while using the Dropbox badge; Microsoft Q&amp;A, merging and sync-conflict settings for OneDrive (Office tab, Sync conflicts); Digital Citizen, Cloud sync conflicts explained; IT Support Group, OneDrive sync troubleshooting checklist (safe conflict workflow).</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

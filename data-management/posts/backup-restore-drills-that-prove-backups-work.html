@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup restore drills that prove backups work: schedule, targets, and pass/fail criteria | Data Management Basics</title>
+<meta name="description" content="A backup job reporting success proves a file was written, not that anything can be recovered. Restore drills close that gap: a tiered schedule, a safe drill procedure, and pass/fail criteria written down before the drill starts.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Backup restore drills that prove backups work: schedule, targets, and pass/fail criteria</h1>
+  <p class="meta">Backups &middot; 6 min read</p>
+  <p><em>Published 2026-10-15.</em></p>
+  <h2>A green checkmark is not a restore</h2>
+  <p>Getting backups to happen is one problem, and a companion guide on this site covers it. Proving they work is a different problem, and it is the one that stays invisible until the worst possible day. A backup job reporting success establishes exactly one fact: a file or snapshot was written somewhere. It says nothing about whether the archive is complete, whether it opens, whether the data inside is usable, or how long getting it back would take. Restore drills exist to replace that assumption with evidence. Standards guidance makes the same point formally: the NIST Cybersecurity Framework&#x27;s backup control (PR.DS-11) covers backups being created, protected, maintained, and tested, with testing restores of every type of data source, at least annually as a baseline example, as part of the control, not an optional extra. General information only; regulated environments have their own testing obligations, which this guide does not replace.</p>
+  <h2>The drill schedule: three tiers, not one annual event</h2>
+  <p>One big annual drill is better than none, but a tiered schedule catches failures while they are still cheap. A workable shape, adapted from published backup runbooks that layer checks by weight:</p>
+  <ul>
+    <li><strong>Frequent and automatic:</strong> integrity and presence checks, the newest backup exists, is the expected size, and passes the tool&#x27;s checksum or verification step. These run daily or weekly and prove the pipeline is alive, nothing more.</li>
+    <li><strong>Monthly:</strong> a scratch restore of one real target, a folder tree, a mailbox export, a database, restored to a test location and inspected. Rotate which target is drilled so every kind of data gets restored across a quarter.</li>
+    <li><strong>Quarterly to annually:</strong> a full drill, restore the most important system or dataset end to end, timed, following only the written recovery notes, as if the person who set the backups up were unavailable.</li>
+  </ul>
+  <p>The tiers answer different questions. Tier one asks whether backups are happening. Tier two asks whether data survives the round trip. Tier three asks whether the team, not just the tooling, can recover, including the unglamorous parts like finding credentials, knowing restore order, and discovering that the recovery notes assume knowledge nobody wrote down.</p>
+  <p>Who runs the drill matters as much as how often. If the same person always restores, the drill quietly tests that person&#x27;s memory rather than the system, and the recovery knowledge stays in one head, the exact fragility a real incident is most likely to expose, since incidents rarely schedule themselves around holidays and sick days. Rotate operators: the person who did not set the backup up runs the next drill, working from the written recovery notes alone, and every place they get stuck is a defect in the notes, recorded as such rather than explained away in the moment. For a solo operator there is no colleague to rotate with, and the honest substitute is a delay: write the recovery notes, wait a month, then run the drill from the notes without peeking at the live configuration. Forgotten context is the test condition, whichever way it is produced.</p>
+  <h2>The drill procedure</h2>
+  <ol>
+    <li>Pick the target and the backup: use the most recent backup of a rotating target, and occasionally a deliberately older one, since real recoveries often reach back past last night.</li>
+    <li>Record the start conditions before touching anything: which backup (date and identifier), how old it is, and the start time. Two numbers come out of every drill, how long the restore took and how old the backup was, because together they are the real recovery time and recovery point, as vendor restore guidance puts it.</li>
+    <li>Restore to a scratch location, a test folder, a scratch database, a spare machine or virtual machine, never over the live data. Several runbooks are blunt about why: restoring over the original turns a failed test into a genuine outage.</li>
+    <li>Verify the contents, not the completion message. Compare counts where counts exist (files, rows, messages) against the source or the backup&#x27;s own manifest; then open a sample of real items, including a few chosen at random, and confirm the contents are intact and readable, a runbook-grade check even diffs sampled items against the originals to prove they match.</li>
+    <li>Check usability, not just presence: a restored document opens, a restored database answers a real query, a restored folder&#x27;s permissions and names make sense. A system that boots with an empty or broken dataset has not been restored in any sense that matters.</li>
+    <li>Write the drill log entry (below), including failures, while the details are fresh.</li>
+    <li>Clean up the scratch copy, and confirm the live data was never touched.</li>
+  </ol>
+  <h2>Pass and fail, decided in advance</h2>
+  <p>Criteria written after a drill are just a description of what happened. Written before, they are a test. A small team&#x27;s criteria fit on an index card: the drill passes if the restore completes from the selected backup without undocumented workarounds; the sampled items open with contents matching the source; counts agree within a tolerance set beforehand (exact for small sets); and the total time fits inside the recovery time the team has promised itself for that data. It fails if any of those miss, and a failure is a successful drill, because the drill&#x27;s product is information. The failure gets a fix, a named owner, and a re-drill date, and the backup is treated as unproven for that target until the re-drill passes. That last clause is the cultural heart of the system: unproven is the default state, and only drills move a backup out of it.</p>
+  <h2>The drill log</h2>
+  <p>One line per drill in a running log: date, target, backup used and its age, restore time, what was sampled, verdict, and any fix owed. The log does three jobs. It proves to future team members, and, in a regulated setting, to auditors, that testing actually happens on the stated schedule. It exposes drift, because restore times that creep upward across quarters are an early warning that data growth is outrunning the recovery plan. And it preserves the fixes: the permission quirk, the missing licence key, the note that one archive needs a specific tool version, the small, compounding issues that drills reliably surface and that are trivial to fix now and miserable to discover mid-incident.</p>
+  <h2>What success looks like</h2>
+  <p>A drill programme is working when every important kind of data has a passing drill inside its tier window, the log shows restore times the team can plan around, and nobody describes the backups as &quot;fine&quot; without a date attached. The honest sentence the system produces is narrow and strong: this dataset, restored from that backup, on that date, in that many minutes, opened correctly. Anything broader is hope wearing a checkmark.</p>
+  <h2>FAQ</h2>
+  <p>Is a backup tool&#x27;s built-in verification enough? It proves the archive file is intact, which is tier one. It does not prove the data restores into a usable state, which is why the tiers exist above it.</p>
+  <p>How big should a monthly drill be? Small enough to finish in under an hour: one folder tree, one mailbox, one database. Breadth comes from rotation across months, not from heroic quarterly efforts.</p>
+  <p>What if a drill fails and there is no time to fix it this week? Log it, mark that backup unproven, and schedule the fix and re-drill with a named owner. A known-bad backup is still more useful than an assumed-good one, because it changes decisions today.</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

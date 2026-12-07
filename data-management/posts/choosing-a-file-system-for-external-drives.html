@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choosing a file system for an external drive: APFS, NTFS, exFAT or FAT32? Data Management Basics</title>
+<meta name="description" content="The right format depends on the drive's job, not the drive. APFS, NTFS, exFAT and FAT32 checked against the spec sheet, file limits, journaling, permissions, encryption, plus Time Machine and File History requirements and a format-and-verify procedure.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>APFS, NTFS, exFAT or FAT32: which file system does this external drive actually need?</h1>
+  <p class="meta">Storage &middot; Published October 28, 2026</p>
+
+  <p>Which format should an external drive be? The honest answer fits in one sentence: the format follows the job. A drive that shuttles files between a Mac and a Windows PC, a drive that holds a Mac's only backup, and a drive that holds a Windows PC's only backup are three different jobs, and they point at three different formats, exFAT, APFS and NTFS respectively. FAT32 survives in exactly one situation: a device too old or too simple to read anything else. The rest of this guide is the evidence for that sentence, checked against what each file system actually specifies, because the wrong choice rarely fails loudly at format time. It fails months later, as a backup that was never accepted, a 6 GB video that will not copy, or a drive that comes back inconsistent after one careless unplug.</p>
+
+  <h2>First, name the job</h2>
+  <p>Four jobs account for nearly every external drive in a household. <strong>Shuttle:</strong> the drive moves files between different computers, often different operating systems, and compatibility outranks everything. <strong>Dedicated backup:</strong> the drive belongs to one computer's backup tool and may never be read by anything else. <strong>Working storage:</strong> the drive holds a library, photos, video projects, a media collection, that one ecosystem opens daily. <strong>Legacy hand-off:</strong> the drive must be readable by a car stereo, a TV, a camera or a console with a short, fixed list of supported formats. Naming the job first matters because the comparison table below has no universal winner: every row trades compatibility against protection, and the job decides which side of the trade is worth taking.</p>
+
+  <h2>The spec sheet, checked</h2>
+  <table>
+    <tr><th>File system</th><th>Mac</th><th>Windows</th><th>Max single file</th><th>Journal</th><th>Permissions / built-in encryption</th></tr>
+    <tr><td>APFS</td><td>Read and write (default for macOS 10.13 or later)</td><td>Not natively supported</td><td>Not covered by the sources checked</td><td>Yes. Mac-native formats recover gracefully from interruptions</td><td>Encrypted variant (APFS Encrypted) exists</td></tr>
+    <tr><td>NTFS</td><td>Typically read-only without extra software</td><td>Read and write</td><td>2^64 − 1 bytes in the format; practically 16 TB at the default 4 KB cluster size</td><td>Yes</td><td>Yes / Yes</td></tr>
+    <tr><td>exFAT</td><td>Read and write</td><td>Read and write</td><td>2^64 − 1 bytes</td><td>No</td><td>No / No</td></tr>
+    <tr><td>FAT32 (MS-DOS FAT)</td><td>Read and write</td><td>Read and write</td><td>4 GiB</td><td>No</td><td>No / No</td></tr>
+  </table>
+  <p>Three cells in that table do most of the damage in real life. The first is FAT32's 4 GiB file limit: a drive can show tens of gigabytes free and still refuse a single large video file or disk image, because the limit is per file, not per drive. The second is a limit on the Windows side rather than in the format itself. Windows limits new FAT32 volumes to a maximum of 32 GB, while still working with larger FAT32 volumes created elsewhere, and Apple's guidance likewise limits the MS-DOS (FAT) format to volumes of 32 GB or less. A big drive that arrives formatted as FAT32 was therefore formatted somewhere else, and reformatting it on a current Mac or PC will quietly steer the choice elsewhere. The third cell is the journal column. A journal is a running log of changes to the file system's own structures; NTFS keeps one so that after a crash or power cut it can repair itself to a consistent state. exFAT and FAT32 keep none.</p>
+  <p>Permissions deserve one plain sentence, because the consequence is easy to miss: copying a confidential file from an NTFS drive to an exFAT stick strips its access controls, and anyone who plugs that stick in can open the file. Neither FAT format has permissions to preserve. On flash storage, note also what APFS was built for. Apple describes it as optimised for SSD and flash storage, and it is the default Mac format for a reason on Mac-only drives.</p>
+
+  <h2>The backup-drive exception</h2>
+  <p>Dedicated backup drives break the sharing logic completely, because the reader is not a person, it is one backup program, on one operating system, and its requirements override compatibility with everything else.</p>
+  <p>On a Mac, APFS or APFS Encrypted disks are the preferred format for a Time Machine backup disk. Time Machine cannot back up to a disk formatted for Windows at all; connect one and the options are to reformat it to a Mac format, permanently removing all data, or not use it. Two further details shape how the drive should be set up. The entire APFS volume is reserved for Time Machine backups, so files that need to live on the same physical device belong on an additional APFS volume created in Disk Utility, with the two volumes sharing the available space. And an older Mac OS Extended disk that already contains a Time Machine backup is still supported and is not asked to erase and reformat, an existing backup in a legacy format is a working backup, not a problem to fix.</p>
+  <p>On Windows, File History stores copies of personal files on another drive, such as a USB external drive, selected through Settings &gt; Update &amp; Security &gt; Backup &gt; Add a drive. The tool does not demand a particular format by name, which is exactly why the spec sheet matters: a Windows-only backup drive formatted as NTFS keeps journaling, permissions and built-in encryption over the copies, while the same drive formatted as exFAT keeps none of them and gains nothing, because no Mac will ever need to read it. Compatibility that will never be used is not a feature; on a single-system backup drive it is protection given away for free.</p>
+
+  <h2>The failure mode nobody puts in the table</h2>
+  <p>Comparison tables list journaling as a yes/no row. The practical version is a sequence. A copy to an exFAT drive is interrupted, the cable is knocked, the laptop sleeps, the drive is pulled because the copy looked finished. With no journal, the file system can be left inconsistent: the file being written may be damaged, and the drive's own bookkeeping may disagree with what is actually stored. Mac-native formats and NTFS, which keep a log of changes, recover more gracefully from the same interruption. Nothing about this makes exFAT a bad format; it makes ejecting a step rather than a courtesy. Use Safely Remove Hardware on Windows or Eject on a Mac, every time, and treat an exFAT drive that starts acting strangely after an interrupted write as a check-first drive: on a Mac, Disk Utility's First Aid is the built-in check for the volume. For a backup or archive drive, the drive whose whole purpose is to be trustworthy on a bad day, this fragility is the strongest single argument for the native, journaled format of whichever system owns it.</p>
+
+  <h2>Format and verify: the procedure</h2>
+  <ol>
+    <li>Check what the drive already is before changing anything. On Windows: right-click the drive in File Explorer, choose Properties, and read File system on the General tab, or run <code>Get-Volume</code> in PowerShell to list every volume with its file system type. On a Mac, the drive's format is shown in Disk Utility when the volume is selected.</li>
+    <li>Name the job (shuttle, dedicated backup, working storage, legacy hand-off) and pick the format from the table: exFAT for a shuttle, APFS for a Mac backup or Mac-only drive, NTFS for a Windows-only drive, FAT32 only where a device demands it.</li>
+    <li>Copy everything worth keeping off the drive. Formatting erases everything on it, on every platform, with no undo step.</li>
+    <li>Format on the system that will own the drive. On a Mac: open Disk Utility, choose View &gt; Show All Devices, select the physical device rather than a volume beneath it, click Erase, set the Scheme to GUID Partition Map and the Format to the chosen file system. On Windows: right-click the drive in File Explorer and choose Format. One conversion is exempt from the erase step: Windows can convert a FAT or FAT32 volume to NTFS in place with <code>convert E: /fs:ntfs</code>, leaving existing files and directories intact, but the conversion is one-way, and there is no built-in in-place conversion to or from exFAT.</li>
+    <li>Verify with the failure that would actually bite. Copy one file larger than 4 GB onto the drive (this is the test a FAT32 drive fails), eject it properly, reconnect it, and open the file. If the drive is a backup drive, also point the backup tool at it and confirm the first backup completes, a Time Machine disk that was left in a Windows format will be caught here, at setup, instead of at restore time.</li>
+  </ol>
+
+  <h2>What success looks like</h2>
+  <p>Success is a drive whose format a sentence can justify: this drive is exFAT because it moves files between a Mac and a PC; this one is APFS because it holds a Mac's Time Machine backups and nothing else needs to read it; this one is NTFS because it is a Windows backup drive and its journal and permissions are doing work. The large test file from step 5 sits on the shuttle drive and opens from both systems, the backup drive shows a completed first backup, and no drive in the house is FAT32 by accident, only by the demand of a specific older device, with the 4 GiB limit accepted on purpose.</p>
+
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Removing photo metadata before sharing: strip the location, keep the original | Data Management Basics</title>
+<meta name="description" content="Clean the outgoing copy, not the library: which photo copy to strip, what each removal route actually removes, and how to verify the file that leaves.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Removing photo metadata before sharing: strip the location, keep the original</h1>
+  <p class="meta">Photos &middot; 9 min read &middot; Published October 25, 2026</p>
+
+  <p>A photo file carries more than the picture. Alongside the image sit metadata fields recording when the photo was taken, the camera or phone model and settings, and, when location was allowed. GPS coordinates precise enough to identify a home, a school or a workplace. That hidden layer is useful inside a private library: it powers maps, memories and search by place. It becomes a problem at the moment of sharing, because a photo sent as a file can carry its location with it to a marketplace buyer, a forum, a client or a group chat that forwards it further. The fix is not to vandalise the library. The fix is to understand which copy is leaving, clean that copy, and verify the cleaned file before it goes. General information only, and one caution that shapes everything below: never upload a sensitive original to an unknown online stripping service in order to protect its privacy. Removing private data by handing the file to a stranger defeats the purpose.</p>
+  <h2>What travels with a photo</h2>
+  <p>Three different things get called sharing, and they do not carry the same data. A <strong>share by link</strong> from a photo service is a view into the library, and the service controls what the viewer receives: Google Photos, for example, states that locations are private by default and are only shared when the owner chooses to include them in a conversation, a shared album or partner sharing, and Google separately documents a setting to remove geo location in items shared by link. A <strong>downloaded and emailed file</strong> is the opposite case: Google notes plainly that a photo shared that way, downloaded, then emailed, can still include its location information, whatever the library display suggested. And a <strong>direct share from a phone</strong>, through the share sheet to messages or mail, follows the phone maker's rules: Apple documents that sharing can be done without location by turning Location off in the share options, which implies the default share and the cleaned share are different files. The practical lesson is that the library screen is not evidence. What matters is the metadata inside the specific copy that leaves the device, by the specific route it leaves.</p>
+  <h2>Original, share copy, or export: the decision that comes first</h2>
+  <p>Before touching any setting, decide which file gets cleaned. Use this decision framework. <strong>Keep the library original untouched</strong> when the location is part of the record worth keeping, family history, travel archives, evidence, work documentation. Cleaning the original destroys information that cannot be put back, and every removal method below works on a copy or a single share instead. <strong>Clean a share copy</strong> for one-off sends to people outside the household: a marketplace listing photo, a photo for a public post, an image for a client or a forum. The original keeps its data; the outgoing copy carries none. <strong>Clean an export, in bulk,</strong> when a set of photos is being published or handed over as a folder, a website gallery, a shared project archive, a delivery to a printer or a collaborator. Bulk cleaning is a different job from tapping a share toggle, and it deserves a batch tool and a verification pass over the whole set, not photo-by-photo optimism. One more case sits outside the framework: a photo whose location is itself the sensitive content, such as an image taken at a shelter, a clinic or a child's school. There, clean the copy, verify it twice, and consider whether the visible scene, signs, house numbers, landmarks, reveals the place even with the metadata gone. Metadata removal hides data, not pixels.</p>
+  <h2>What each route actually removes</h2>
+  <table>
+    <tr><th>Route</th><th>What it removes</th><th>Original affected?</th><th>Best for</th></tr>
+    <tr><td>iPhone or iPad share sheet: Share, Options, Location off</td><td>Location for that share; Apple shows Location Not Included above the Options button</td><td>No, the library item keeps its location</td><td>One-off sends to people</td></tr>
+    <tr><td>Apple Photos: Adjust Info, Adjust Location, No Location</td><td>The location associated with that photo in the library</td><td>Yes, this edits the library item itself</td><td>A photo whose stored location is simply wrong or unwanted</td></tr>
+    <tr><td>Google Photos: Remove geo location in items shared by link</td><td>Location from items shared by link</td><td>No</td><td>Link sharing; it does not govern a downloaded and emailed file</td></tr>
+    <tr><td>Windows: Properties, Details, Remove Properties and Personal Information</td><td>Most properties, in a copy the dialog creates</td><td>No, when the copy option is chosen</td><td>Desktop photos before attaching or uploading</td></tr>
+    <tr><td>ExifTool: -all= on a copy</td><td>All meta information the tool can delete, the documented full strip</td><td>Only if run on the original; run it on copies</td><td>Bulk exports and anyone who wants a verifiable, complete strip</td></tr>
+  </table>
+  <p>Read the table as a spec check, not a menu of equivalents. The routes differ in scope in ways the button labels hide. A share-sheet toggle addresses location for one share and leaves camera data, timestamps and the library item itself alone, which is correct for a family send and insufficient for a public post where the device and time are also worth withholding. The Windows removal dialog is described in Microsoft community guidance as creating a copy with most metadata removed: most is the operative word, and it is why the verification step below exists. ExifTool sits at the thorough end: its own documentation defines the -all= form as deleting all meta information, and the -GROUP:all= form as deleting everything in one group such as GPS, which allows a surgical strip, location gone, copyright and captions kept, when a full wipe would throw away data a photographer deliberately adds. That same documentation carries the safety detail that matters most in bulk work: when writing, ExifTool preserves the original by adding _original to its filename. A folder full of _original files after a batch run is not clutter; it is the undo, and it should be kept until the cleaned set has been verified and delivered.</p>
+  <h2>Remove the metadata, step by step</h2>
+  <ol>
+    <li>Pick the photos to share and work out, from the decision framework above, whether this is a share copy, a library edit, or a bulk export. Write nothing over an original at this stage.</li>
+    <li>For a phone share: open the photo, tap Share, tap Options at the top of the share sheet, turn Location off, confirm that Location Not Included is shown, then send. On a photo whose library location should go permanently, use Adjust Info, Adjust Location, No Location instead, and recognise that this changes the library item, not just the send.</li>
+    <li>For a link share from Google Photos: turn on Remove geo location in items shared by link in the sharing settings before creating the link, and remember the boundary, anything downloaded from the library and attached to an email travels as a file, outside that setting's protection.</li>
+    <li>For desktop files on Windows: right-click the photo, open Properties, open the Details tab, choose Remove Properties and Personal Information, and choose the option that creates a copy with properties removed. Share the copy; file the original back in the library.</li>
+    <li>For a bulk export: copy the set to a working folder, then run the full strip on the copies, in ExifTool terms, -all= deletes all meta information, and adding the GPS group form instead preserves everything except location where that is the deliberate choice. Keep the _original files the tool preserves until verification is done.</li>
+    <li>Stop future accumulation where it is unwanted: on iPhone or iPad, Settings, Privacy &amp; Security, Location Services, Camera, Never prevents new photos collecting location at all. Treat this as a separate decision, it also removes genuinely useful location from the private library, which many households prefer to keep and clean per-share instead.</li>
+  </ol>
+  <h2>Verify the copy that leaves the device</h2>
+  <p>Success is specific: the exact file about to be sent, opened in a metadata viewer or its Properties Details view, shows no GPS coordinates, no location fields, and, for a public share, no camera serial or device fields the sender intended to remove, while the library original still shows its full data untouched. Check one file from every batch, not just the first: batch tools skip unreadable files, exports get interrupted, and a single unprocessed original inside a cleaned folder is the classic failure. If a field survives the chosen route, do not argue with it, route that file through the fuller strip and check again. And keep the timing honest: clean and verify before the photo is posted, listed or sent, because a copy already shared cannot be un-shared, only replaced for the next viewer.</p>
+  <h2>FAQ</h2>
+  <p>Do platforms strip metadata automatically? Some do, to varying degrees, and none of it is a promise a sender controls. A platform's upload processing can change without notice, applies only to that platform's copy, and does nothing for the same file emailed, messaged as a document, or uploaded elsewhere. Cleaning the outgoing copy works on every route, which is why it is the default this guide recommends.</p>
+  <p>Should location be removed from family photos too? For shares inside the household, location is often the point, it is how shared albums map a trip. The decision framework scales by audience, not by photo: the wider and less trusted the audience, and the more sensitive the place, the stronger the case for a cleaned copy. The original keeps everything either way.</p>
+  <p>What about screenshots and downloaded images? They can carry their own metadata, creation time, software, sometimes a device name, and messaging apps often attach them as full files. The same rule applies: if the file itself is being sent and its origin details matter, inspect and clean the copy the same way.</p>
+  <p><strong>Sources checked 25 October 2026:</strong> Apple, Manage location metadata in Photos (Personal Safety guide); Google Photos Help, How Google Photos protects your location data; Google Maps Help, Location info added to your photos; ExifTool documentation (writing meta information, -all= syntax, _original preservation); Microsoft Community Hub, How can I remove metadata from images (Windows Properties route).</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

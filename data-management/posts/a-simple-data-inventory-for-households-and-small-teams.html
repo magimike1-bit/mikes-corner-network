@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A simple data inventory for a household or small team: know what you have, where it lives, and who can reach it | Data Management Basics</title>
+<meta name="description" content="One spreadsheet row per kind of data: location, owner, sensitivity, backup status, and a keep-or-delete decision. Built location by location, reviewed on a fixed cadence, no enterprise software required.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>A simple data inventory for a household or small team: know what you have, where it lives, and who can reach it</h1>
+  <p class="meta">Organization &middot; Published October 30, 2026</p>
+
+  <p>Where does your household's tax paperwork actually live right now, the laptop, the cloud drive, the email account it arrived in, a USB stick in a drawer, or all four? Most people can answer for one copy. The others are guesses.</p>
+  <p>A data inventory replaces the guesses with a written record: one row per kind of data, stating what it is, where every copy lives, who is responsible for it, and whether it is backed up. The formal definition is no grander than that, an inventory is a catalog of data assets and where they reside, with details such as owner, source, format, and access permissions attached. Enterprise versions add compliance machinery a household does not need. The spreadsheet version below keeps the useful core and drops the rest.</p>
+
+  <h2>What one row records, and what never goes in the sheet</h2>
+  <p>Eight columns are enough. More than that and the sheet becomes a project nobody finishes; fewer and it stops answering questions.</p>
+  <table>
+    <tr><th>Column</th><th>What goes in it</th><th>Example entry</th></tr>
+    <tr><td>Data</td><td>The kind of data, in plain words</td><td>Tax returns and receipts</td></tr>
+    <tr><td>Location</td><td>Every place a copy lives, primary first</td><td>Cloud drive (primary); laptop; email inbox</td></tr>
+    <tr><td>Format / size</td><td>What form it takes, roughly how much</td><td>PDF, about 400 MB</td></tr>
+    <tr><td>Owner</td><td>The one person who answers for it</td><td>Named household member or team lead</td></tr>
+    <tr><td>Who can reach it</td><td>Accounts and people with access</td><td>Two household accounts</td></tr>
+    <tr><td>Sensitivity</td><td>Plain, personal, or sensitive</td><td>Sensitive</td></tr>
+    <tr><td>Backup status</td><td>Backed up, partly, or not, dated</td><td>Backed up, checked Oct 2026</td></tr>
+    <tr><td>Decision</td><td>Keep, archive, or delete, with a review date</td><td>Keep; review Oct 2027</td></tr>
+  </table>
+  <p>One rule protects the whole exercise: the sheet describes data, it never contains it. No passwords, no account numbers, no copies of documents, no live access links. A row that says &ldquo;banking records, sensitive&rdquo; is useful. A row holding an actual statement is a new risk you created while trying to map the old ones. Format and volume still belong in the record, inventory technique guides list schemas, formats, volumes, and locations as the core of what gets recorded, but the contents stay where they are.</p>
+
+  <h2>Build it location by location</h2>
+  <p>Do not start by brainstorming categories of data. Start with places, because places are finite and checkable. The U.S. Federal Trade Commission's business guidance makes the same move: inventory every computer, laptop, mobile device, flash drive, disk, home computer, and digital copier, and the information by type and location, and treat the inventory as incomplete until you have checked everywhere sensitive data might be stored.</p>
+  <ol>
+    <li><strong>List the locations first.</strong> Every computer, phone, tablet, external drive, USB stick, cloud account, email account, and paper cabinet. Write them down the side of the sheet before adding a single row of data.</li>
+    <li><strong>Walk one location at a time.</strong> Open it, look at what is actually there, and add one row per distinct kind of data: documents, photos, financial records, passwords and account records, email archives, project files, media. Note copies as you spot them, if the tax folder also sits in email, the row's location column says so.</li>
+    <li><strong>Fill the risk columns as you go.</strong> Owner, who can reach it, sensitivity. Rows with no owner get one assigned on the spot, even if the owner is simply &ldquo;me.&rdquo; A row nobody owns is a row nobody will ever review or delete.</li>
+    <li><strong>Record backup status honestly.</strong> &ldquo;Backed up&rdquo; means a copy exists somewhere other than that location. A folder synced to one cloud account is one copy in one place, however many devices show it. Anything marked &ldquo;not backed up&rdquo; is not a failure yet, it is the inventory doing its job.</li>
+    <li><strong>Leave gaps visible.</strong> A location you could not check, a partner's laptop, an old drive you could not find a cable for, gets a row that says exactly that, with a date to come back. A blank in this sheet should mean &ldquo;checked, nothing there,&rdquo; never &ldquo;not looked at.&rdquo;</li>
+  </ol>
+  <p>Expect the first pass to surface shadow copies. Small-business inventory guides list this as the normal finding: the same data turning up in far more places than anyone expected. That is not a mess you made during the inventory. It was already there; now it has row numbers.</p>
+
+  <h2>The three decisions every row has to drive</h2>
+  <p>An inventory that drives no decisions is trivia. Each row exists to force one of three calls:</p>
+  <ul>
+    <li><strong>Protect it.</strong> Sensitive data with backup status &ldquo;not backed up&rdquo; or access listed as &ldquo;unknown&rdquo; goes to the top of the fix list. This is the same order the FTC guidance uses, take stock first, then lock what you keep, because protection applied before the inventory is guesswork about where the sensitive material is.</li>
+    <li><strong>Keep it, on a clock.</strong> Data with a reason to exist gets a review date instead of permanent residence. Inventory practice treats obsolete, redundant, and trivial data as a findable category, not an embarrassment: duplicates, dead exports, and installers from three computers ago are rows too, and their decision column is where they end.</li>
+    <li><strong>Delete it.</strong> Keeping only what you need is a stated principle in the FTC's five-step guidance, not an aggressive extra. A row whose purpose nobody can state, in a location nobody uses, is the safest deletion candidate you will ever find, the inventory has already confirmed where the other copies are.</li>
+  </ul>
+  <p>Note what the framework refuses to do: it does not rank rows by size or age alone. A 40 GB video archive with an owner, a backup, and a purpose is healthier than a 4 MB spreadsheet of customer details sitting unowned in a downloads folder. Sensitivity and access decide the order of work; size decides almost nothing.</p>
+
+  <h2>Keeping it true: the review cadence and the stale-row rule</h2>
+  <p>Inventories decay. Sources change, new accounts appear, and a sheet that was accurate in January quietly becomes fiction by autumn, keeping the inventory current is a named challenge in the professional literature for exactly this reason. Two small rules hold the line at household scale.</p>
+  <p>First, a fixed review: twice a year, on dates written into the sheet itself. A small-business inventory template sets its next review six months out, and that interval fits a household too. The review is short, walk the location list, add rows for anything new, delete rows for anything gone, update backup statuses.</p>
+  <p>Second, the stale-row rule: any row whose &ldquo;last reviewed&rdquo; is older than the review interval is treated as unverified, and unverified rows are checked before they are trusted. That single convention keeps the sheet honest about its own limits, which is what makes the rest of it safe to rely on.</p>
+  <p>One trigger overrides the calendar: a new computer, a new cloud account, or a new person joining the household or team means new rows that week, not at the next review. Locations are where inventories go stale fastest, and locations change exactly at those moments.</p>
+
+  <h2>What success looks like</h2>
+  <p>Pick any row at random and ask three questions: where does every copy live, who answers for it, and what happens if its primary location dies tonight? If the sheet answers all three without anyone opening a device to check, the inventory works. If a fourth question, &ldquo;and when was that last verified?&rdquo;, also has a date attached, it will still be working next year.</p>
+
+  <p>, Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

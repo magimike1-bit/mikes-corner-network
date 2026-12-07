@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spreadsheet version control for small teams: ending the final_v2 era | Data Management Basics</title>
+<meta name="description" content="When three files all claim to be final, the team does not have a version problem, it has a truth problem. One master file, a change-log tab, dated snapshots, and a ban on the word final: a no-new-software system for shared spreadsheets.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Spreadsheet version control for small teams: ending the final_v2 era</h1>
+  <p class="meta">Workflows &middot; 5 min read</p>
+  <p><em>Published 2026-10-14.</em></p>
+  <h2>How a folder becomes untrustworthy</h2>
+  <p>It starts innocently. Someone saves a copy before a big edit, adding v2 so the original survives. A colleague emails their version back, as final. A third person, unsure which of the two is newer, merges by eye and saves the result as final_v2_USE_THIS. Within a quarter, the folder holds five spreadsheets that each claim authority, and every number the team reports requires an archaeology expedition first. One essay on outgrown spreadsheets names the pattern exactly: version suffixes piling up in filenames are what version control looks like when there is no version control, and the cost is that nobody can answer the simplest questions about the team&#x27;s most important file: what changed, who changed it, when, and why.</p>
+  <p>Notice the real damage. It is not the clutter. It is that the team stops trusting any copy, so people keep private copies (which diverge further), and numbers get rebuilt by hand from other spreadsheets, in copy-and-paste pipelines whose errors leave no trace. Version chaos is a trust failure before it is a filing failure, and the fix is a small system that makes one file obviously, boringly, the truth.</p>
+  <h2>The system: one master, and the name never changes</h2>
+  <p>Rule one does most of the work. There is exactly one master copy of each shared spreadsheet, in one agreed location, and its filename never changes: no dates, no version numbers, no final. The stability is the point. Everyone&#x27;s shortcuts, links, and habits point at the same file forever, and the question of which spreadsheet is current stops existing, because there is only one candidate. Files that leave the folder, sent to a client, a board, or another team, are copies, and those copies do get dated names, in the year-month-day format that sorts correctly, plus a version label if the recipient will see more than one. The master stays home; dated copies travel.</p>
+  <p>Small-team standardisation guidance lands in the same place from the naming side: names built from project, type, date, and version actually identify a file, while final, final_new, and final_latest identify nothing, and if a status word is used at all, only one file may carry the approved label at any time. Inside the master, history lives in two places that filenames used to fake: snapshots and a log.</p>
+  <h2>Snapshots and the change-log tab</h2>
+  <p>History matters at predictable moments: before a reporting deadline, before a structural change, and after any version someone might need to defend later. At each of those moments, save a read-only snapshot copy into an archive subfolder, named with the date and the occasion: the quarter-end numbers, the pre-restructure state. Snapshots are never edited. They exist so that any past number can be reproduced and any argument about what the file used to say can be settled in a minute.</p>
+  <p>The change-log tab is the master&#x27;s first worksheet and its memory: date, who, what changed, and why, in one line each. It takes twenty seconds per edit session and it answers, permanently, the four questions version chaos makes unanswerable. Pair it with the dull disciplines that keep one file interpretable by everyone: standardised date and currency formats, agreed column names, formula cells protected with input cells clearly marked, and a validation pass before the file feeds any report, checking totals, filters, hidden rows, duplicates, and chart ranges, because a controlled file with a broken total is still a broken total.</p>
+  <h2>The rescue procedure for an existing mess</h2>
+  <p>Teams already holding competing finals need a one-time rescue before the rules can hold:</p>
+  <ol>
+    <li>Gather every candidate copy into one place and line them up by modification date, then identify what actually differs: values, formulas, or only formatting. Most folders hold fewer real variants than filenames.</li>
+    <li>Choose the master by evidence, not by filename: the copy whose numbers reconcile to the last reported figures, or the one its main editor can account for, change by change. When two copies hold unique real edits, merge deliberately, cell range by cell range, and log the merge as the change-log&#x27;s first entry.</li>
+    <li>Snapshot all the losers into the archive folder untouched, in case the merge missed something, and rename them with their dates so nobody mistakes them for live files again.</li>
+    <li>Announce the master, once, with its location, and delete the stray copies from desktops and email threads as they surface. Success check: a new team member, pointed at the folder, can identify the current file in under ten seconds and find what changed last, and when, without asking anyone.</li>
+  </ol>
+  <h2>When to admit the file has outgrown this</h2>
+  <p>This system serves a small team with a handful of shared spreadsheets well. It stops serving when edits collide daily, when an auditor or regulator needs a tamper-evident history, or when the spreadsheet has quietly become infrastructure that other work waits on. Document-management guidance makes the general point: manual versioning carries no centralised history and invites duplication and loss, while real systems capture who accessed, edited, and approved, with timestamps. Moving a genuinely critical workbook into a platform with built-in version history and check-in discipline is not defeat; it is the same system, enforced by software instead of by agreement. The master-and-log habits transfer intact, and the team that learned them manually is exactly the team that will use the software properly.</p>
+  <h2>Worked example: the budget file, rescued</h2>
+  <p>A five-person team&#x27;s budget spreadsheet, as found: four copies in the shared folder with hopeful names, one more attached to an email thread, and a quarter-end report due Friday whose figures two members privately doubt. The rescue starts with dates and reconciliation, not opinions. The copies are lined up by modification time and compared, and three of the five turn out to differ only in formatting and a frozen pane: the folder&#x27;s apparent chaos is two real variants, not five.</p>
+  <p>The two real variants disagree in exactly one place, a block of updated figures one member pasted into their copy during a week the other editor was away. That discovery reframes the rescue: nobody was careless, the team simply had no master, so two conscientious updates grew in separate files. The copy that reconciles to last quarter&#x27;s reported totals becomes the master candidate, the divergent block is merged into it deliberately, and the merge is written into a new change-log tab as its first, honest entry, describing the variants it reconciled and the date it happened.</p>
+  <p>By Friday the folder holds one budget file with its original plain name, an archive subfolder containing all five ancestors untouched and date-labelled, and a team that can answer the auditor&#x27;s question, what changed in this file and when, by opening the first tab. The report goes out from the master, and the snapshot taken just before it is the version the team can defend in a year. Nothing in the rescue required software, permission, or a meeting longer than twenty minutes; it required deciding that one file was the truth and writing down why.</p>
+  <h2>FAQ</h2>
+  <p>Our cloud drive already keeps version history. Do we still need this? Yes, the parts that matter: one canonical file (history cannot help five competing files), snapshots at reporting moments (history buries them among autosaves), and the change-log&#x27;s why, which no automatic history records.</p>
+  <p>Who is allowed to edit the master? Anyone on the team, in the master, with a log line. Editing a private copy and pasting it back is the behaviour the whole system exists to retire.</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

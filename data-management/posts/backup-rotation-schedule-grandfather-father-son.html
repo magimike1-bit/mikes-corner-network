@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backup Rotation Schedules: Grandfather Father Son, With the Arithmetic Done | Data Management Basics</title>
+<meta name="description" content="Grandfather father son rotation keeps daily, weekly, and monthly restore points instead of every backup for a fixed number of days. A worked starter policy with restore-point totals, media labelling, and the monthly restore check.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Backup rotation schedules: grandfather father son, with the arithmetic done</h1>
+  <p class="meta">Backups &middot; 7 min read</p>
+
+  <p><em>Published 2026-11-28.</em></p>
+
+  <p>24 restore points. That is what one well-known example rotation policy stores, and those 24 points reach back three years: every day for the last week, every week for the last month, every month for the last year, and the last three year-ends. Keeping every nightly backup for 30 days stores more points and reaches back one month. That contrast is the whole idea behind the grandfather father son rotation, usually shortened to GFS. Instead of keeping all backups for a fixed window and then deleting the lot, GFS keeps backups at three ages and thins them as they get older, so recent mistakes can be undone to the day and old ones can still be undone to the month.</p>
+
+  <h2>The three generations</h2>
+  <table>
+    <tr><th>Tier</th><th>Runs</th><th>Typical retention</th><th>Job it does</th></tr>
+    <tr><td>Son</td><td>Daily</td><td>One to two weeks</td><td>Undo yesterday's deletion, overwrite, or bad update</td></tr>
+    <tr><td>Father</td><td>Weekly, the last full backup of the week</td><td>Four to six weeks</td><td>Reach back past a problem noticed a few weeks late</td></tr>
+    <tr><td>Grandfather</td><td>Monthly, the last full backup of the month</td><td>Twelve to twenty-four months, often offsite</td><td>Historical recovery, investigations, the copy that survives the building</td></tr>
+  </table>
+  <p>Rotation inside each tier is first in, first out. When a new son arrives, the oldest son is overwritten or purged; when a backup is promoted to father or grandfather, it leaves the younger tier's churn and stays for its tier's full retention. Many setups add a fourth tier of yearly points on top of the monthly ones. The labels describe how long a point is kept and how often it is taken; they say nothing about the backup type, and a tier can be built from full, incremental, or differential backups depending on the tool.</p>
+
+  <h2>A starter policy you can copy</h2>
+  <p>For a household or a small team backing up to disk or cloud storage, this policy is a sane starting point, and its totals are worth doing once, on paper, before switching it on. Keep 7 daily points, 4 weekly points, and 12 monthly points. That is 23 slots, and because the most recent weekly point is usually also one of the daily points, the stored total lands a little lower, around 22 distinct restore points. Storage cost is roughly the size of one full backup multiplied by the number of distinct points your tool cannot deduplicate, which is why the count matters: simple 90-day retention of nightly backups stores up to 90 points to buy a shorter reach than these 22. If the monthly tier matters, and for tax records, contracts, and photo libraries it does, GFS is the cheaper way to buy time. Shrink the monthly tier to 6 points if storage is tight; lengthen the daily tier to 14 if the team's work changes fast. The shape matters more than the exact counts.</p>
+
+  <h2>Running it on two physical drives</h2>
+  <p>Rotation was invented for tapes, and it still maps cleanly onto two external drives swapped weekly, which is how many small teams run their offsite tier. The procedure:</p>
+  <ol>
+    <li>Label the drives plainly before anything is written: DRIVE A and DRIVE B, plus the month and year each enters service, on a physical label, not just a volume name.</li>
+    <li>Run the daily and weekly tiers to whichever drive is on site. At the end of each week, swap drives: the drive that just took the weekly father point goes offsite, and the returning drive takes the next week's daily points.</li>
+    <li>On the last day of the month, designate that day's backup as the grandfather point before the swap, and record it in a one-page log: date, drive, and where the drive is stored.</li>
+    <li>Always reuse the oldest media first when a drive is retired or a tier is reset, matching the scheme's first in, first out rule, and note the retirement in the same log.</li>
+    <li>Once a month, restore one file from the oldest grandfather point and one from a father point, and record that both worked. A rotation that is never test-restored is a schedule, not a backup.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Ask the system three questions and it answers all of them: can we undo a file deleted yesterday, a folder corrupted three weeks ago, and a records request from eleven months ago? A working GFS policy says yes to each, names the tier holding the point, and the monthly log proves the oldest tier still restores. The failure this prevents is the classic one: keeping only the newest backup, and discovering too late that the newest copy faithfully contains the same problem as the original.</p>
+
+  <h2>Trade-offs, stated plainly</h2>
+  <p>GFS gives up fine-grained history at long range. Eleven months back, you can have the month-end state, not the state on the 14th. For fast-moving shared folders that may not be enough, and the honest fix is a longer daily tier, not a different scheme. The scheme also assumes the schedule actually runs: a missed monthly run is a hole in the oldest tier that nothing later fills, which is why the log and the monthly restore check are part of the policy rather than decoration. Finally, retention is a decision, not a default. Legal and tax record obligations may demand longer monthly retention than twelve points, and personal archives may deserve yearly points kept indefinitely. Set the tiers from what the data is, then let the arithmetic above tell you what it costs.</p>
+
+  <p>&mdash; Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -13,6 +13,12 @@
   <div class="wrap">
     <a class="brand" href="/">Data Management Basics</a>
     <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/" class="active" aria-current="page">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
@@ -21,28 +27,379 @@
     <p>No enterprise software required. Plain, practical guides for everyday data management:
     naming files so you can find them, backups that actually happen, shared drives your team
     can follow, sensible retention habits, and simple access control.</p>
+    <p class="hero-cta"><a class="btn" href="/posts/file-naming-so-you-can-find-things.html">Start with file naming &rarr;</a></p>
+    <img class="hero-image" src="images/hero.jpg" alt="Cheerful cartoon of neatly organized file folders, a smiling hard drive, and a safe on a tidy desk" width="1920" height="1280" loading="eager">
   </section>
   <section class="posts">
     <h2>Start here</h2>
     <article class="card">
+      <span class="card-tag">Access</span>
+      <h3><a href="/posts/shared-folder-ownership-transfer-checklist.html">Shared folder ownership transfer checklist: hand over the files before the account closes</a></h3>
+      <p>Transferring a folder is not transferring the files inside it. The Google, Dropbox, and OneDrive ownership rules side by side, the 30 and 93 day deletion countdown, and the successor check that proves the handover worked.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/google-takeout-download-and-archive-guide.html">Google Takeout, done properly: download the archive, then prove it opens</a></h3>
+      <p>Takeout exports around 50 services, but the download is only half the job. Product selection, split archive parts, the format conversions inside, and the open one item per product verification that makes it an archive.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/nas-snapshot-schedule-explained.html">NAS snapshot schedules explained: snapshots are not backups, and that is the point</a></h3>
+      <p>A snapshot lives on the same volume as the data, which makes it fast and useless against a dead NAS. Copy on write, retention ladders, immutable snapshots, and the copy off the box that completes the job.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Photos</span>
+      <h3><a href="/posts/export-photos-before-cancelling-cloud-plan.html">Export your photos before you cancel the cloud plan: originals first, downgrade last</a></h3>
+      <p>With Optimize Storage on, the only full resolution copy sits in the plan you are about to cancel. The 1,000 item download limit, verification beyond item counts, and the order that keeps a library intact.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backup-rotation-schedule-grandfather-father-son.html">Backup rotation schedules: grandfather father son, with the arithmetic done</a></h3>
+      <p>24 restore points that reach back three years beat 30 nightly points that reach back one month. A copyable starter policy, restore-point totals, two-drive labelling, and the monthly restore check.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/portable-ssd-vs-usb-flash-drive-for-backups.html">Portable SSD vs USB flash drive for backups: the controller decides</a></h3>
+      <p>Both are flash in a portable shell; the controller inside decides the job. Recurring backups, big libraries, handoffs, and boot media scored head to head, with the workload rule that settles it.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/ssd-health-checks-and-replacement-thresholds.html">SSD health checks and replacement thresholds: read the log before the drive decides</a></h3>
+      <p>The percentage is an endurance estimate, not a verdict. Read the health log in priority order, errors before wear, with the count-up and count-down trap named, a five-step check procedure, and a recheck cadence.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Costs</span>
+      <h3><a href="/posts/google-one-family-storage-sharing-rules.html">Google One family storage sharing: the pooled rules nobody explains before the pool runs dry</a></h3>
+      <p>One bucket, six accounts, no per person limits and no cap setting anywhere. The pooled mechanics from Google own help, a setup order that starts with house rules, and the downgrade and exit consequences setup guides skip.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Costs</span>
+      <h3><a href="/posts/nas-drive-replacement-and-rebuild-procedure.html">NAS drive replacement and rebuild procedure: one drive at a time, repair started, rebuild finished</a></h3>
+      <p>One disk of tolerance means one drive at a time. Identify by SMART, back up first, swap, start the repair in Storage Manager, and verify the rebuild actually finishes, with the expansion rules most guides skip.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Costs</span>
+      <h3><a href="/posts/cost-of-losing-client-files.html">What losing client files actually costs: price the re-creation, not the borrowed statistic</a></h3>
+      <p>Per-minute downtime statistics cannot price your loss. Sort files by recreatability, price four cost lines with your own rates, and let the total set the backup budget, with a stop line for when basic copies are enough.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/cleaning-up-files-before-selling-a-business.html">Cleaning up your files before you sell the business: a due diligence cleanup in the right order</a></h3>
+      <p>Buyers ask for documents by category, but delays come from messy files: duplicates, unsigned drafts, personal files mixed in. A seven step cleanup to run before the data room opens.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/organizing-screenshots-and-screen-recordings.html">Organizing screenshots and screen recordings: one home, a retention rule, and a monthly purge</a></h3>
+      <p>Screenshots and screen recordings land in different places on Mac, Windows, iPhone, and Android. Set one home per device, keep each capture only as long as its job requires, redact before sharing, and purge monthly.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/phone-photo-backup-when-switching-android-to-iphone.html">Phone photo backup when switching from Android to iPhone: back up first, transfer second, verify before you wipe</a></h3>
+      <p>A transfer is not a backup. Make an independent photo copy before iPhone setup, choose between Move to iOS, Google Photos, and the computer route by what each carries, then verify counts and albums before wiping the Android phone.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/managing-two-phones-personal-and-work-data.html">Two phones, two lives: keeping personal and work data separate without losing either</a></h3>
+      <p>Two physical phones are the clearest boundary, until accounts, backups and habits leak across it. A data map per phone, the official controls checked against Google and Apple docs, and a monthly crossover audit.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/client-onboarding-file-collection-checklist.html">Collecting files from new clients: an onboarding system that stops the email chase</a></h3>
+      <p>One link instead of an email thread: every requested item carries a format spec and a reason, reminders name the missing items, files are verified on receipt, and a kickoff gate separates blocking items from ones that can follow.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/a-simple-data-inventory-for-households-and-small-teams.html">A simple data inventory for a household or small team: know what you have, where it lives, and who can reach it</a></h3>
+      <p>One spreadsheet row per kind of data: every location a copy lives, who owns it, how sensitive it is, whether it is backed up, and a keep, archive, or delete decision, reviewed twice a year.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/tags-metadata-and-folders-when-labels-beat-more-folders.html">Tags, metadata, and folders: when searchable labels beat another folder level</a></h3>
+      <p>Folders answer where a file lives; tags answer what else it is. Mac tags cover any file, Windows tags only some formats, checked against the specs, plus a five-file survival test for copy, sync, and email.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/document-version-control-for-non-programmers.html">Document version control for non-programmers: stop saving Final_v2_REALLYFINAL</a></h3>
+      <p>One live document whose name never changes, named versions at decision points, and a dated milestone copy before built-in history expires, plus a rescue for the folder that already has five finals.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Retention</span>
+      <h3><a href="/posts/client-data-retention-for-freelancers-and-small-studios.html">Client data retention for freelancers and small studios: what to keep, archive, and delete on a schedule</a></h3>
+      <p>A one-page retention register, a keep-archive-delete schedule by category with triggers instead of bare years, the CRA six-year floor under financial records, and a quarterly review that actually deletes.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/full-vs-incremental-vs-differential-backups.html">Full vs incremental vs differential backups: what each type copies and what a restore actually needs</a></h3>
+      <p>Full, incremental and differential backups differ in exactly one thing: what each run copies. A worked week of backups, the safe pruning rule, and how to tell which type you are already running.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/choosing-a-file-system-for-external-drives.html">APFS, NTFS, exFAT or FAT32: which file system does this external drive actually need?</a></h3>
+      <p>The right format depends on the drive's job, not the drive. The four file systems checked against the spec sheet, plus Time Machine and File History requirements and a format-and-verify procedure.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Email</span>
+      <h3><a href="/posts/exporting-email-to-a-local-archive.html">Exporting email to a local archive you can actually open: Takeout, PST and the verification pass</a></h3>
+      <p>A downloaded email export is not a backup until it has been opened. Google Takeout MBOX vs Outlook PST vs EML, the one-week download window, and a six-step verification pass.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/annual-storage-audit-drives-cloud-quota.html">The annual storage audit: find what is eating your drives and cloud quota</a></h3>
+      <p>Map every quota pool first, measure local drives and cloud accounts in one sitting, keep a one-page record sheet, then delete, archive, or change the plan.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/client-file-handover-systems-freelancers.html">Client file handover systems for freelancers: what to send, keep, and delete</a></h3>
+      <p>Decide finals versus source files in the contract, deliver against a manifest with receipt confirmation, revoke access on a date, then run a keep, archive, and delete schedule.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Retention</span>
+      <h3><a href="/posts/invoice-payment-records-freelancers-filing-system.html">Invoice and payment records for freelancers: a filing system that survives tax time</a></h3>
+      <p>Retention clocks reconciled for Canadian freelancers, a folder tree and naming rule keyed to the return, and a monthly three-way match between invoices, deposits, and confirmations.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Security</span>
+      <h3><a href="/posts/securely-wiping-devices-before-selling-donating.html">Securely wiping devices before selling or donating: Clear, Purge, or Destroy?</a></h3>
+      <p>One decision table for computers, phones and loose drives: pick the erase level by media type and sensitivity, run the right procedure, and verify before handover.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backing-up-text-messages-chat-history.html">Backing up text messages and chat history before you switch phones: archive first, transfer second</a></h3>
+      <p>SMS, iMessage and WhatsApp each live somewhere different: export what cannot transfer, deregister iMessage, then use the setup window, with a count check before wiping.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backing-up-game-saves-and-mod-libraries.html">Backing up game saves and mod libraries before a PC upgrade or reinstall</a></h3>
+      <p>Steam Cloud is a check, not a backup: verify each game's save location, copy mod files and mod-manager state separately, restore in reverse order, and test a save before wiping.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backing-up-voicemail-and-voice-recordings.html">Backing up voicemails and voice recordings before they are deleted or lost</a></h3>
+      <p>Saved in the mailbox is not backed up: carrier auto-delete runs on a clock. Export each voicemail and recording as a file, name it, play it on another device, and keep two copies.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Photos</span>
+      <h3><a href="/posts/automatic-photo-backup-setup-no-duplicates.html">Automatic photo backup setup with no duplicates: one phone, one library</a></h3>
+      <p>Choose one primary library, turn off the four duplicate generators, set upload size and folders once, and prove it with a 30-day count.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Photos</span>
+      <h3><a href="/posts/removing-photo-metadata-before-sharing.html">Removing photo metadata before sharing: strip the location, keep the original</a></h3>
+      <p>Clean the outgoing copy, not the library: which photo copy to strip, what each removal route actually removes, and how to verify the file that leaves.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Sync</span>
+      <h3><a href="/posts/resolving-sync-conflict-copies.html">Resolving sync-conflict copies: which file wins and how to merge safely</a></h3>
+      <p>Nothing wins automatically: what each sync service preserves, how to decide by content not timestamp, and a quarantine-first merge procedure.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/downloads-folder-triage-system.html">A downloads-folder triage system that stays clean: four decisions and a weekly reset</a></h3>
+      <p>Downloads is an inbox, not storage: four triage decisions, a one-week Delete Later quarantine, destinations by job, and a 15-minute weekly reset.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Email</span>
+      <h3><a href="/posts/email-retention-and-auto-delete-rules.html">Email retention and auto-delete rules that don't delete what you need: keep-list first, staged deletion second</a></h3>
+      <p>Write the keep-list first, separate sender rules from age rules, and stage every delete rule through an archive-first trial inside the 30-day recovery window.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/archiving-large-video-files-without-losing-originals.html">Managing and archiving large video files without losing originals: masters, proxies and project files are three different things</a></h3>
+      <p>Size storage from real per-minute figures, copy originals untouched, file the project beside its media, and verify the archive yearly.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/browser-profile-backup-sync-and-recovery.html">Browser profile backup, sync and recovery across computers: sync is not a backup</a></h3>
+      <p>Sync is a live mirror, not a snapshot: compare sync, exports and a profile-folder copy, back up with the browser fully closed, and recover by ladder.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/organizing-browser-bookmarks-across-browsers.html">Organizing browser bookmarks across browsers: one taxonomy, a backup first, and a dead-link audit</a></h3>
+      <p>One small folder system that works identically in Chrome and Firefox, an export taken before anything is deleted, and an audit pass for duplicates and dead links.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/protecting-important-documents-from-fire-and-flood.html">Protecting important documents from fire and flood: tier the papers, then protect each tier properly</a></h3>
+      <p>Rank papers by how hard they are to replace, then match each tier to its protection: off-site originals, a rated home container, encrypted digital copies, plus the retrieval drill.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/email-plus-addressing-and-aliases-system.html">Email plus addressing and aliases: a naming system, filters that file automatically, and the honest limits</a></h3>
+      <p>Use one tag taxonomy with matching filters from day one, migrate existing subscriptions in priority order, and know the three limits that decide when a true alias service is worth it.</p>
+    </article>
+                                <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backup-schedule-by-file-type.html">A backup schedule by file type: what needs daily, weekly and monthly copies</a></h3>
+      <p>Daily, weekly and monthly tiers assigned by how fast a file changes and whether it can be replaced, with the retention window each tier needs to actually protect you.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/family-photo-sharing-and-originals.html">Family photo sharing without losing the originals: who holds the master copy</a></h3>
+      <p>Name one keeper of an untouched master library, share copies on purpose, and see what Apple and Google sharing routes actually do to a photo.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/usb-drives-and-sd-cards-labelling-and-care.html">USB drives and SD cards: labelling, formatting and care so small media stop getting lost</a></h3>
+      <p>Three labels that must agree, a file-system choice by device, an eight-step triage, and the failure signs that decide when small media retire.</p>
+    </article>
+                                    <article class="card">
+      <span class="card-tag">Access</span>
+      <h3><a href="/posts/shared-vaults-for-households-and-small-teams.html">Shared vaults for households and small teams: share the login, not the password</a></h3>
+      <p>How to structure a password manager for a household or small team: private vaults per person, shared vaults by purpose, permissions by risk, and the one-master-password-per-person rule.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Planning</span>
+      <h3><a href="/posts/digital-estate-and-account-access-plan.html">A digital estate and account access plan: passwords are not enough</a></h3>
+      <p>Why a password list fails the people settling your accounts, the second factor is the real wall, and how to build an access plan using official legacy tools instead of shared credentials.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/raid-levels-explained-for-home-storage.html">RAID levels explained for home storage: the capacity maths nobody shows you</a></h3>
+      <p>RAID 0, 1, 5, 6 and 10 in plain language, with the usable-capacity formulas worked on real drive counts, and the one sentence that matters most: RAID is not a backup.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Maintenance</span>
+      <h3><a href="/posts/external-drive-health-checks-and-when-to-replace.html">External drive health checks and when to replace it: read the warning before the failure</a></h3>
+      <p>S.M.A.R.T. without the jargon, what CrystalDiskInfo's Good, Caution and Bad actually mean, and the replacement rule: back up first, decide second.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/migrating-to-a-new-computer-without-losing-files.html">Migrating to a new computer without losing files: backup, transfer, verify</a></h3>
+      <p>The old machine stays evidence until the new one proves itself: an independent backup first, the transfer methods compared, and a verification pass before any wipe.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Security</span>
+      <h3><a href="/posts/ransomware-recovery-checklist-for-small-teams.html">Ransomware recovery checklist for small teams: contain, report, restore</a></h3>
+      <p>The first-hour order that matters, isolate before shutting down, record before wiping, never restore into a dirty network, with the CISA-backed sequence behind each step.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Organization</span>
+      <h3><a href="/posts/photo-and-video-library-organization-system.html">Photo and video library organization: one canonical library, duplicates in the right order</a></h3>
+      <p>Measure first, build a hash manifest, separate exact duplicates from near-duplicates, then choose one canonical library, folders and renaming come last.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/offline-backup-copy-basics.html">Offline backup copy basics: the disconnected copy, and the rotation that keeps it current</a></h3>
+      <p>What counts as offline (and what only looks like it), offline vs immutable vs offsite, and a two-set rotation procedure with a recovery order.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/checksum-verification-for-backups-and-archives.html">Checksum verification for backups and archives: prove the copy is intact, not just present</a></h3>
+      <p>Build a SHA-256 manifest at backup time and verify it on schedule, with certutil, Get-FileHash, shasum and sha256sum commands for every platform.</p>
+    </article>
+<article class="card">
+      <span class="card-tag">Naming</span>
       <h3><a href="/posts/file-naming-so-you-can-find-things.html">File-naming conventions that make files findable</a></h3>
       <p>A simple, consistent naming scheme, dates that sort, versions that don't lie, and characters to avoid.</p>
     </article>
     <article class="card">
+      <span class="card-tag">Backups</span>
       <h3><a href="/posts/backups-that-actually-happen.html">Backup habits that survive real life</a></h3>
       <p>Automate it, keep a copy offsite, and test your restores, a backup routine for busy people, not IT departments.</p>
     </article>
     <article class="card">
+      <span class="card-tag">Shared drives</span>
       <h3><a href="/posts/organizing-shared-drives.html">Shared drive structures teams can follow</a></h3>
       <p>Top-level ownership, folder conventions, and an index file, how to stop the shared drive from becoming a junk drawer.</p>
     </article>
     <article class="card">
+      <span class="card-tag">Retention</span>
       <h3><a href="/posts/data-retention-basics.html">Data retention basics: how long to keep things</a></h3>
       <p>Active, archive, delete, a simple tiering habit plus general guidance on how long different kinds of records stick around.</p>
     </article>
     <article class="card">
+      <span class="card-tag">Permissions</span>
       <h3><a href="/posts/access-and-permissions.html">Access and permissions: who should see what</a></h3>
       <p>Keep it simple, default-private folders, role-based sharing, and a regular cleanup of who can access what.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Cleanup</span>
+      <h3><a href="/posts/cleaning-up-duplicate-files-safely.html">Cleaning up duplicate files safely: prove it is a copy before you delete it</a></h3>
+      <p>Names lie, hashes do not. Size grouping, a hash check, a dry run, and the Recycle Bin: duplicates removed without losing the wrong copy.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Security</span>
+      <h3><a href="/posts/passkeys-and-password-managers-basics.html">Passkeys and password managers, in plain language: what changes and what does not</a></h3>
+      <p>Passkeys explained without hype: why a fake login page gets nothing, what a password manager still does, and a safe switching order.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/spreadsheet-version-control-for-teams.html">Spreadsheet version control for small teams: ending the final_v2 era</a></h3>
+      <p>One master, a change-log tab, dated snapshots, and no word final in a filename. Version control a small team will keep, with no new software.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/archiving-old-projects-without-losing-them.html">Archiving old projects without losing them: triggers, mirrors, and a retrieval test</a></h3>
+      <p>Triggers instead of someday, a mirrored folder structure, a ten-line yearly index, and a retrieval test: archiving that stays findable.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Email</span>
+      <h3><a href="/posts/email-inbox-organization-system.html">An email inbox organization system that survives a busy week: labels, filters, and a weekly triage</a></h3>
+      <p>Status-first labels, filters that file predictable mail before it lands, and a weekly triage routine, for a personal inbox or a shared one.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Shared drives</span>
+      <h3><a href="/posts/shared-drive-audit-checklist.html">The shared-drive audit checklist: orphaned files, oversharing, and stale owners</a></h3>
+      <p>One ordered checklist for the three ways a shared drive drifts, a fix ladder instead of a purge, and a one-page audit log.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Costs</span>
+      <h3><a href="/posts/cloud-storage-costs-explained.html">Cloud storage costs explained: per-user quotas, pooled space, and the charges beyond the sticker</a></h3>
+      <p>Per-user quotas, pooled storage, and metered egress explained from vendor documentation, with allocation math that uses labelled example numbers.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/backup-restore-drills-that-prove-backups-work.html">Backup restore drills that prove backups work: schedule, targets, and pass/fail criteria</a></h3>
+      <p>A green checkmark proves a file was written, not a recovery. A tiered drill schedule and pass/fail criteria written down in advance.</p>
+    </article>
+
+
+
+
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/the-3-2-1-backup-rule-explained.html">The 3-2-1 backup rule explained: what counts, what does not, and a 20-minute audit</a></h3>
+      <p>Three copies, two media, one offsite, an honest audit of what counts, a scored table of common setups, and the ransomware-era extension in plain language.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Backups</span>
+      <h3><a href="/posts/sync-vs-backup-what-actually-protects-files.html">Sync vs backup: what actually protects your files when something goes wrong</a></h3>
+      <p>Sync mirrors the present; backup preserves the past. Five loss scenarios scored, retention windows explained, and a procedure to classify which folders have which protection.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Recovery</span>
+      <h3><a href="/posts/version-history-and-file-recovery.html">Version history and file recovery: where previous versions live, and the safe order to get them back</a></h3>
+      <p>Cloud version history, trash, File History, and backups keep different things on different clocks. A recovery procedure ordered from least destructive to last resort.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Security</span>
+      <h3><a href="/posts/authenticator-app-backup-and-recovery-codes.html">Authenticator app backup and recovery codes: the three backups that are not the same thing</a></h3>
+      <p>App sync, per-account recovery codes, and a manual transfer restore different things. A comparison, a storage framework, a pre-loss audit, and the lost-phone sequence.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Permissions</span>
+      <h3><a href="/posts/secure-file-sharing-links-and-expiry.html">Secure file sharing links: expiry, view-only, and taking access back</a></h3>
+      <p>Named people over anyone-links, the least role that works, and expiry as each platform really offers it, plus an audit for seeing who has access and removing them.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Workflows</span>
+      <h3><a href="/posts/scanning-and-organizing-paper-documents.html">Scanning and organizing paper documents: settings, searchable PDFs, and which originals to keep</a></h3>
+      <p>Settings by document type, the OCR step with a search test that proves it worked, and a decision framework for which paper originals still matter.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Storage</span>
+      <h3><a href="/posts/nas-vs-cloud-storage.html">NAS vs cloud storage for a home or small office: five-year costs, and the backup gap</a></h3>
+      <p>A five-year cost comparison at 2 TB from dated price checks, who does the maintenance on each side, and why the honest answer for most readers is both.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Permissions</span>
+      <h3><a href="/posts/offboarding-checklist-for-departing-staff.html">Offboarding checklist for departing staff: files, access, and the order that prevents lockouts</a></h3>
+      <p>Suspend before delete, transfer ownership before closure, the Google and Microsoft deadlines, a two-speed checklist, and a verification pass.</p>
+    </article>
+    <article class="card">
+      <span class="card-tag">Security</span>
+      <h3><a href="/posts/encrypting-backups-and-sensitive-folders.html">Encrypting backups and sensitive folders: four methods, and the recovery-key rule</a></h3>
+      <p>Four methods matched to four threats, where recovery keys should live, an encrypted-drive setup procedure, and what encryption does not do.</p>
     </article>
   </section>
 </main>
@@ -50,7 +407,8 @@
   <div class="wrap">
     <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
     <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
-  <p class="footer-nav"><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
 </div>
 </footer>
 </body>

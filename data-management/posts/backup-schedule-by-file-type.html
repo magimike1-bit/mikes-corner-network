@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A backup schedule by file type: what needs daily, weekly and monthly copies | Data Management Basics</title>
+<meta name="description" content="Daily, weekly and monthly backup tiers assigned by file type, change rate and replaceability, with the retention window each tier needs to actually protect you.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>A backup schedule by file type: what needs daily, weekly and monthly copies</h1>
+  <p class="meta">Backups &middot; 8 min read</p>
+  <p><em>Published 2026-10-22.</em></p>
+
+  <p>Most backup schedules fail in one of two opposite ways. Everything is backed up daily, including a photo archive that has not changed in a year, until the backup drive fills and the whole job quietly stops running. Or everything is backed up monthly, including the spreadsheet that changes every working day, so the most valuable files carry the least protection. A single frequency is the problem. Different file types change at different speeds and differ completely in whether they can be replaced, and a workable schedule simply matches the copying rhythm to those two facts. This guide builds that schedule, daily, weekly and monthly tiers, each with a retention rule, for a household or a small team, using the same layered shape long known as grandfather-father-son. General information only.</p>
+  <h2>The two questions that set frequency</h2>
+  <p><strong>How fast does it change?</strong> A file edited daily can lose a day of work for every day between backups. A file that changes once a year loses almost nothing by being copied monthly. Change rate sets the ceiling on sensible frequency: copying more often than a file changes adds cost and storage churn, not safety. <strong>Can it be replaced?</strong> Downloaded installers, ripped media with the discs still on the shelf, and exported copies of data that lives primarily elsewhere can be re-obtained. Photographs, working documents, accounts data and configuration built up over years cannot. Irreplaceable files deserve both more frequent copies and longer retention, because the second question also decides how bad a loss is when a backup window turns out to be too short. Apply the two questions as a decision framework to any file type not listed below: change rate picks the tier, replaceability decides whether to add retention or an extra copy within that tier.</p>
+  <h2>The schedule by file type</h2>
+  <table>
+    <tr><th>File type</th><th>Tier</th><th>Why</th><th>Keep at least</th></tr>
+    <tr><td>Active working documents, spreadsheets, writing in progress</td><td>Daily (or continuous version history)</td><td>Changes every working day; a week-old copy loses real work</td><td>Daily copies for 2-4 weeks</td></tr>
+    <tr><td>Accounts, bookkeeping and business data files</td><td>Daily on days they are touched</td><td>High change value, painful to reconstruct; practitioners back accounting databases up daily</td><td>Dailies for a month, month-end copies for a year</td></tr>
+    <tr><td>Email held locally, active project folders</td><td>Daily incremental, weekly full pass</td><td>Steady change across many files; institutional guidance pairs weekly complete copies with daily incrementals for user files</td><td>A month of dailies, a quarter of weeklies</td></tr>
+    <tr><td>New photos and video as they arrive</td><td>Weekly, plus copy-on-import</td><td>Arrives in bursts; the risky gap is between the shoot and the first copy</td><td>Monthly snapshots for a year, then yearly</td></tr>
+    <tr><td>Whole system image / full computer backup</td><td>Weekly to monthly, and before major changes</td><td>Large and slow-changing; its job is fast recovery, not document history</td><td>Last two or three images</td></tr>
+    <tr><td>Settled photo and media archives, finished projects</td><td>Monthly check, copy on any change</td><td>Near-static; monthly copies verify the archive still copies cleanly</td><td>Yearly snapshots, kept indefinitely for irreplaceable sets</td></tr>
+    <tr><td>Installers, downloads, re-obtainable media</td><td>No scheduled backup, or yearly</td><td>Replaceable by definition; spending daily capacity here crowds out the irreplaceable</td><td>Not applicable, re-download instead</td></tr>
+  </table>
+  <p>The layering in that table is deliberate, and it has an established name. Grandfather-father-son rotation keeps daily backups (the sons) for recent weeks, weekly backups (the fathers) reaching back across months, and monthly backups (the grandfathers) stretching further still, trading moderate storage for deep reach-back. The simpler alternative, first-in-first-out, overwrites the oldest copy with the newest and has no memory beyond its window, acceptable for scratch and working folders, dangerous as the only scheme for anything irreplaceable. Tool mechanics support the layering rather than replacing it: mainstream backup tools take a full copy first and then copy only new or changed files, periodically starting a fresh full set, which is exactly what makes a daily tier cheap enough to run.</p>
+  <h2>Retention: the half of the schedule most people skip</h2>
+  <p>Frequency without retention answers only half the question. A daily backup that keeps two days protects against a deleted file noticed immediately, and against nothing that was quietly corrupting for a fortnight before it was noticed, ransomware, a sync error propagating, a spreadsheet formula broken last month. Retention guidance that pairs the two is rare in consumer advice but standard in institutional tables: one university guideline set, for example, pairs daily database backups with a month or more of retention and weekly copies with a year or more, while giving short-lived transport data only days. The household translation is the Keep-at-least column above: think of every tier as a window, and check that the window is longer than the time a problem could plausibly go unnoticed. For most households that means dailies measured in weeks, weeklies in months, and monthlies in years for the irreplaceable tiers.</p>
+  <h2>Setting the schedule up</h2>
+  <ol>
+    <li>List the file types actually present, in the schedule table's terms. Most households find six or seven rows cover everything that matters.</li>
+    <li>Mark each row's change rate honestly: open the folder and sort by modified date. Files untouched for a year do not get a daily tier out of habit.</li>
+    <li>Assign each row its tier and its retention window from the table, adjusting only where the two questions clearly argue otherwise, and write the exception down.</li>
+    <li>Configure the backup tool as one daily incremental job for the daily rows, one weekly job that also sweeps the weekly rows in full, and one monthly job for the archive rows and a system image. Stagger the start times so the jobs never compete for the drive.</li>
+    <li>Confirm the tool's retention settings match the windows chosen, tier jobs that overwrite after two days do not deliver a month of dailies, whatever the calendar says.</li>
+    <li>Run each job once manually and open one restored file from each tier. A schedule that has never produced a test restore is a plan, not a backup.</li>
+    <li>Put a quarterly diary note to re-run the two questions. File types migrate between tiers as projects finish and new ones start; the schedule should follow.</li>
+  </ol>
+  <h2>What success looks like</h2>
+  <p>Success is a one-page schedule, pinned to the actual folders, under which yesterday's version of today's working document, last month's version of the accounts, and a year-old snapshot of the photo archive can each be produced on request, and a backup drive that is not full of daily copies of files that never change. Producing those three test files, one per tier, is the whole audit.</p>
+  <h2>FAQ</h2>
+  <p>Does continuous cloud sync replace the daily tier? Sync covers the change-rate half for working files and adds version history in some services, but it propagates deletions and corruption quickly, which is what the retention windows in the weekly and monthly tiers exist to outlast. Treat sync as a convenience layer inside the daily tier, not as the schedule.</p>
+  <p>What if the backup drive is too small for these windows? Shorten retention on the replaceable and system-image rows first, then on weeklies, and protect the daily window for working files and the monthly snapshots of irreplaceable archives to the last. Capacity pressure should fall on the most replaceable data, never evenly.</p>
+  <p>How does this fit the 3-2-1 rule? Orthogonally. The 3-2-1 pattern decides where copies live, how many, on what media, and where, while this schedule decides how often each type is copied and how long each generation is kept. A complete setup answers both questions.</p>
+  <p><strong>Sources checked 22 October 2026:</strong> University of Vermont, Backup guidelines (file type, frequency and retention table); Handy Backup, Backup rotation schemes and schedules (grandfather-father-son and FIFO); Spiceworks Community, Types of data you backup (practitioner frequencies); Microsoft Q&amp;A, Are Windows backups cumulative or incremental.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

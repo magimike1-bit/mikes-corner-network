@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backing up game saves and mod libraries before a PC upgrade or reinstall | Data Management Basics</title>
+<meta name="description" content="Steam Cloud is a check, not a backup: verify each game's save location, copy mod files and mod-manager state separately, restore in reverse order, and test a save before wiping.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Backing up game saves and mod libraries before a PC upgrade or reinstall</h1>
+  <p class="meta">Backups &middot; Published November 1, 2026</p>
+
+  <p>Will Steam Cloud bring your saves back after a reinstall? Sometimes, for the games that use it, for the files the developer chose to sync, if the last session uploaded cleanly. That is three conditions, and a reinstall is a bad time to discover which one failed. Saves, mod files, and mod-manager state are three separate things, stored in separate places, protected by separate mechanisms. Back them up as three jobs, verify each one, and wipe the old drive only after a restored save has actually been opened on the new system.</p>
+
+  <h2>First, check what Steam Cloud actually covers</h2>
+  <p>Steam Cloud stores files selected by a game's developer and makes them available on other computers signed in to the same Steam account. Supported files are normally uploaded after a game exits and downloaded before it launches. The developer chooses the files and the locations; Steam does not sweep a whole save folder by default.</p>
+  <p>That produces the spec check that matters, per game:</p>
+  <ol>
+    <li>Check the global switch: Steam &gt; Settings &gt; Cloud, and confirm Steam Cloud synchronization is enabled for supported applications.</li>
+    <li>Check the per-game switch: in the Library, right-click the game, open Properties &gt; General, and look for the option to keep game saves in Steam Cloud for that game.</li>
+    <li>Treat a missing per-game option as information, not an error. It may mean the title does not support Steam Cloud, uses its own account-based save system, or does not expose a user-facing toggle. Some games use another service's account saves instead. Rockstar, Ubisoft Connect, the EA app, or Xbox services, among others named in sync guides.</li>
+    <li>Look at the cloud status beside the game after a normal play session. A game left mid-sync, closed by shutting the PC down, has not finished uploading.</li>
+  </ol>
+  <p>One limit decides the rest of the procedure: Steam Support cannot recover lost saves or resolve cloud conflicts for the user. Cloud sync is useful evidence that a copy exists. It is not a backup with a restore guarantee, so every game that matters also gets a local copy below.</p>
+
+  <h2>Three things to back up, not one</h2>
+  <table>
+    <tr><th>Layer</th><th>What it holds</th><th>What protects it</th></tr>
+    <tr><td>Game saves and profiles</td><td>Progress, characters, settings and profiles, in a folder the developer chose</td><td>Steam Cloud for supported titles only; otherwise nothing automatic, a manual folder copy is the backup</td></tr>
+    <tr><td>Installed game files</td><td>The game itself, under the Steam library (steamapps)</td><td>Re-download, or Steam's Backup and Restore Games feature, this layer is replaceable and is the least urgent of the three</td></tr>
+    <tr><td>Mod files</td><td>Mods installed for each game, plus any mods placed by hand directly in a game folder</td><td>A copy of the mod folders; manually installed mods are tracked by no manager and must be copied separately</td></tr>
+    <tr><td>Mod-manager state</td><td>Profiles, plugin load order, staging and downloads folders, and the manager's own backups</td><td>The manager's backup feature plus a copy of its data folder, without this layer, the mod files exist but the working combination does not</td></tr>
+  </table>
+  <p>The order in the table is the priority order. Game files can be downloaded again. A save with hundreds of hours in it, and a mod list tuned over months, cannot.</p>
+
+  <h2>Where saves actually live on Windows</h2>
+  <p>There is no single save folder. Developers choose different folders, so the inventory is a sweep of the known locations, game by game:</p>
+  <ul>
+    <li>Documents, including the My Games folder and a Saved Games folder, plus individual game folders directly under Documents.</li>
+    <li>The user profile's AppData folders: Local, LocalLow, and Roaming. Search each by game name and by publisher name.</li>
+    <li>The Steam userdata folder, organised by Steam ID and game, where cloud-synced files also appear locally.</li>
+    <li>The game's own installation folder, for the minority of titles that keep saves beside the program.</li>
+  </ul>
+  <p>Copy the whole save folder for each game, not selected files inside it. A profile often splits progress, settings, and screenshots across files that only make sense together, and a partial copy can look complete until the game refuses to load it.</p>
+
+  <h2>Mod-manager state: the layer most backups miss</h2>
+  <p>A mod manager holds the recipe, not just the ingredients. For Vortex, backup files are created automatically under <em>AppData\Roaming\Vortex\temp\state_backups_full</em>, and a backup can also be made manually to any location under Settings / Workarounds &gt; Create backup. Make the manual one, on the backup drive, an automatic backup sitting on the drive being wiped is not a backup.</p>
+  <p>For Mod Organizer 2, the install type decides what to copy. A portable instance stores its mods and profiles inside the same folder as Mod Organizer itself, so copying that folder carries the lot. An instanced installation stores its data under <em>%LocalAppData%\ModOrganizer</em> instead. On a portable reinstall, the folders named for preservation are downloads, mods, and overwrite. MO2 profiles carry the mod configuration, the plugin load order management, and per-profile settings, losing them means rebuilding the list order by hand even if every mod file survived.</p>
+  <p>Close the game and the launcher before copying any of this. A save or a manager database copied while the program is writing to it can be copied mid-change.</p>
+
+  <h2>The backup procedure, in order</h2>
+  <ol>
+    <li>List the games that matter and, for each one, record whether it has the per-game Steam Cloud option, and where its local save folder is. Games with no cloud option go to the top of the manual list.</li>
+    <li>Play each important game briefly and exit it normally, then check that Steam shows the sync as finished. This gives the cloud copy its best chance and dates the local save.</li>
+    <li>Close the games, Steam, and the mod manager.</li>
+    <li>Copy each game's whole save folder to a backup drive, in a folder named for the game, with the date in the backup folder name.</li>
+    <li>Copy the mod layer: the manager's staging and downloads folders, any manually installed mods from inside game folders, and, for MO2 portable installs, the instance folder itself.</li>
+    <li>Make a manual mod-manager backup (Vortex: Settings / Workarounds &gt; Create backup) and save it to the backup drive, alongside a copy of the manager's data folder.</li>
+    <li>Optionally, use Steam &gt; Backup and Restore Games for installed game files if re-downloading would be slow. This step saves time, not progress, do it last, and never instead of steps 4 to 6.</li>
+    <li>Keep at least one copy outside the Steam library and on another device. A backup folder on the same drive as the reinstall protects against almost nothing.</li>
+  </ol>
+
+  <h2>Restore in the opposite order, then test</h2>
+  <p>On the new system, reverse the logic: platform first, manager second, mods third, saves last. Install Steam and sign in to the same account, install the games (or restore them from the game-file backup), then install the mod manager and restore its backup or data folder before deploying any mods. Copy each save folder back to the exact location it came from, the same Documents, AppData, or userdata path, before launching that game for the first time, so the game finds the restored save instead of creating a fresh one and syncing that over the top.</p>
+  <p>Then test before trusting it. Launch one heavily played game, load the restored save, play briefly, and exit normally. Open it a second time and confirm the progress is still there. A save that survives a full close-and-sync cycle, on two launches, is restored. A save that merely appears in a menu is a claim.</p>
+
+  <h2>What success looks like</h2>
+  <ol>
+    <li>Every game on the priority list has a named save folder on the backup drive, copied with the game and manager closed.</li>
+    <li>The per-game Steam Cloud check is recorded for each game, option present and on, option absent, or another account system, with no game assumed covered.</li>
+    <li>A manual mod-manager backup file sits on the backup drive, not only the manager's automatic backup on the old system drive.</li>
+    <li>Mod files, staging or downloads folders, and any hand-installed mods are copied separately from the game files.</li>
+    <li>After the reinstall, one restored save has been loaded, played, closed, and loaded again successfully, and only then is the old drive wiped or reused.</li>
+  </ol>
+  <p><strong>Sources checked 1 November 2026:</strong> ExitLag, Steam Cloud error guide (Valve documentation summary: developer-selected files, global and per-game toggles, save locations, Steam Support limits); Drecov / PandaOffice, backing up Steam games, saves and mods separately; Tom's Hardware forum, Steam save folder locations; Nexus Mods, Vortex modlist exporter (Vortex backup locations and manual backup); STEP Modifications, unofficial Mod Organizer guide (portable versus instanced storage, preserved folders); TechBloat, Steam Cloud sync error fix (per-game toggle wording and save locations).</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 3-2-1 backup rule explained: what counts, what does not, and a 20-minute audit | Data Management Basics</title>
+<meta name="description" content="Three copies, two media, one offsite, what each number in the 3-2-1 backup rule actually requires, a scored table of common setups, a step-by-step audit, and the 3-2-1-1-0 extension in plain language.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>The 3-2-1 backup rule explained: what counts, what does not, and a 20-minute audit</h1>
+  <p class="meta">Backups &middot; 7 min read</p><figure class="post-figure">
+  <img class="post-image" src="../images/the-3-2-1-backup-rule-explained.jpg" alt="A smiling laptop flanked by two cheerful external drives, with a happy cloud above linked by a dotted path" loading="lazy" width="1920" height="1280">
+  <figcaption>Local copies beside the machine, one copy in the cloud, the shape of the rule.</figcaption>
+</figure>
+
+
+  <p><em>Published 2026-10-16.</em></p>
+
+  <p>Most backup advice eventually shrinks to three numbers. The 3-2-1 rule says: keep three copies of any data that matters, store those copies on two different types of media, and keep one copy offsite. Guidance from the US Cybersecurity and Infrastructure Security Agency (CISA) puts it in almost exactly those terms, three copies of important files, on two different types of storage media such as a hard drive and the cloud, with one copy stored away from your location. The rule is easy to repeat and surprisingly easy to claim without actually meeting. Three folders on one drive feel like three copies. A synced cloud folder feels like an offsite copy. A mirrored drive array feels like two media. This guide treats the rule as an audit rather than a slogan: what each number genuinely requires, how to test a real setup against it in about twenty minutes, and what to do first if the setup falls short.</p>
+  <h2>What each number actually requires</h2>
+  <p><strong>Three copies means the original plus two more.</strong> Vendor guidance that popularised the modern form of the rule is explicit on the arithmetic: the total is three, counting the working original, so a single backup drive leaves a setup one copy short. The point of the third copy is not tidiness. Copies fail independently only when they are genuinely separate; if the original is corrupted and the one backup turns out to be stale, incomplete, or sitting on a failing drive, there is nothing left to fall back to.</p>
+  <p><strong>Two media types means two different failure modes.</strong> The classic pairing is disk and tape; the common household pairing is a local drive and cloud storage. Two external drives from the same batch, plugged into the same machine, in the same room, share most of their risks, power surges, theft, fire, and a single compromised computer that can reach both. Media diversity is really failure diversity: the copies should not all be vulnerable to the same single event.</p>
+  <p><strong>One offsite means a different location, not a different folder.</strong> Offsite exists for the events that take out a place rather than a device: fire, flood, and burglary are the standard examples in consumer explanations of the rule. A copy in a cloud backup service counts, because it lives elsewhere. A copy on a drive in a desk drawer in the same room does not, however comforting its presence feels.</p>
+  <h2>The audit: does your setup really count?</h2>
+  <p>Run this check against the files that would actually hurt to lose, documents, photos, financial records, not against everything on the machine.</p>
+  <ol>
+    <li>List the copies. For one important folder, write down every place a complete copy exists right now: the working folder, each backup destination, each cloud service. Count them. Fewer than three total, and the first number fails.</li>
+    <li>Test independence. For each pair of copies, ask what single event could destroy both: same drive, same device, same room, same account, same always-connected computer. Any pair sharing an answer is, for audit purposes, closer to one copy than two.</li>
+    <li>Check the media split. Confirm the copies span at least two genuinely different kinds of storage, for most households, local disk plus cloud, rather than two disks side by side.</li>
+    <li>Check the offsite copy specifically. Confirm at least one copy is outside the building, updates automatically or on a stated schedule, and is not merely a synced folder whose deletions mirror everywhere (a companion guide on this site covers the sync-versus-backup distinction in full).</li>
+    <li>Open one file from the farthest copy. Pick a document or photo from the offsite copy and open it. A copy that cannot be opened is a claim, not a copy.</li>
+    <li>Write down the result: copies counted, media counted, offsite confirmed or missing, and the date. The audit is a snapshot; it expires the moment a drive is retired or a subscription lapses.</li>
+  </ol>
+  <h2>Common setups, scored honestly</h2>
+  <table>
+    <tr><th>Setup</th><th>3 copies?</th><th>2 media?</th><th>1 offsite?</th><th>Verdict</th></tr>
+    <tr><td>Working files plus two extra folders on the same drive</td><td>No, one device</td><td>No</td><td>No</td><td>One failure from zero</td></tr>
+    <tr><td>Laptop plus an external drive kept beside it</td><td>No, two total</td><td>Partly, both are local disks</td><td>No</td><td>Survives drive failure, not fire or theft</td></tr>
+    <tr><td>Laptop plus a synced cloud folder only</td><td>No, two total</td><td>Yes</td><td>Yes, with a catch</td><td>Deletions and corruption can sync to the only other copy</td></tr>
+    <tr><td>Laptop plus external drive plus cloud backup</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Meets the rule, if the cloud copy keeps older versions</td></tr>
+    <tr><td>Mirrored (RAID) network drive alone</td><td>No, a mirror is one system</td><td>No</td><td>No</td><td>Protects against one disk dying, nothing else</td></tr>
+  </table>
+  <p>The pattern in the table is the whole lesson: most real setups fail on counting, not on effort. The work of backing up is often already being done; it is concentrated in one place, on one device, or under one account, so the protection is narrower than it looks.</p>
+  <h2>The modern extension: 3-2-1-1-0, in plain language</h2>
+  <p>Newer guidance extends the rule with two more digits aimed at ransomware. The extra 1 calls for one copy that is immutable, it cannot be changed or deleted for a set period, or air-gapped, meaning physically disconnected, such as a backup drive that is unplugged after each run. The 0 stands for zero errors: backups verified, with restore processes checked so recovery is proven rather than assumed. Business guidance from the US Chamber of Commerce describes the same extension, including making one cloud copy tamper-proof with object lock or write-once settings. For a household, the proportionate version is modest: one backup drive that lives unplugged between scheduled backups already supplies most of the air-gap benefit, and a quarterly test restore supplies the spirit of the zero. General information only, regulated businesses have formal obligations this summary does not replace.</p>
+  <h2>If the full rule is out of reach today</h2>
+  <p>A partial setup that exists beats a perfect plan that does not. Close the gaps in the order that removes the most risk per hour of effort. First, get any copy offsite, for most people that means turning on a cloud backup for the important folders, because site-level events destroy everything local at once. Second, add the third copy, usually the external drive, so a single bad backup cannot strand the data. Third, diversify: once three copies exist, check they do not all hang off the same device or account. Fourth, disconnect one copy between runs if ransomware is a realistic worry. Each step is independently worthwhile; the numbers are a destination, not a pass mark that makes everything below it worthless.</p>
+  <h2>What success looks like</h2>
+  <p>Success is a written audit, dated, that reads: three copies of the important folders, on two kinds of storage, one of them outside the building, and one file opened from the farthest copy to prove it works. If any clause in that sentence cannot be said honestly, the sentence itself names the next job.</p>
+  <h2>FAQ</h2>
+  <p>Does a second internal drive count as the second medium? It counts as a second device, which helps against a single drive failing, but it shares the machine, the room, and usually the same always-on exposure. It is a step, not the whole second number.</p>
+  <p>Is cloud storage the offsite copy, or do I need cloud backup specifically? Storage that only mirrors the current state of a folder can mirror a deletion too. The offsite copy earns its place when it keeps older versions or deleted files for a window of time, so a mistake discovered later is still recoverable.</p>
+  <p>How often should the audit be repeated? After any change, a new computer, a retired drive, a lapsed or switched cloud plan, and otherwise about once a year. Setups drift quietly; the audit is cheap.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

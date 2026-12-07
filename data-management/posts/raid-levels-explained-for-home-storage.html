@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAID levels explained for home storage: the capacity maths nobody shows you | Data Management Basics</title>
+<meta name="description" content="RAID 0, 1, 5, 6 and 10 in plain language, with the usable-capacity formulas worked on real drive counts, and the one sentence that matters most: RAID is not a backup.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>RAID levels explained for home storage: the capacity maths nobody shows you</h1>
+  <p class="meta">Storage &middot; 9 min read &middot; Published October 21, 2026</p>
+
+  <p>Every NAS purchase runs into the same quiet surprise: the capacity on the drive boxes is not the capacity you get. Four 8&nbsp;TB drives hold 32&nbsp;TB of raw space, yet depending on one settings-menu choice they become 32, 24, 16 or 8 usable terabytes. That choice is the RAID level, and it is really two decisions wearing one name: <strong>how many drives are allowed to fail</strong> before you lose data, and <strong>how much capacity you pay</strong> for that insurance. This guide gives you the formulas, works them on real drive counts, and ends with the sentence every RAID guide should print in bold.</p>
+  <h2>The three building blocks</h2>
+  <p>Every level below is assembled from three ideas. <strong>Striping</strong> splits data into chunks written across several drives at once, for speed and pooled capacity. <strong>Mirroring</strong> writes the same data to two drives, so either one alone is complete. <strong>Parity</strong> stores extra error-correction data from which a missing drive's contents can be rebuilt. RAID levels are just recipes: striping alone, mirroring alone, striping plus one drive's worth of parity, striping plus two, or mirrors that are then striped.</p>
+  <h2>The levels, with the maths shown</h2>
+  <table><thead><tr><th>Level</th><th>Minimum drives</th><th>Usable capacity</th><th>Failures survived</th><th>Four 4 TB drives give</th></tr></thead><tbody>
+  <tr><td>RAID 0</td><td>2</td><td>N x drive size</td><td>None, one failure loses everything</td><td>16 TB</td></tr>
+  <tr><td>RAID 1</td><td>2</td><td>One drive's size</td><td>1</td><td>4 TB (as two mirrored pairs territory)</td></tr>
+  <tr><td>RAID 5</td><td>3</td><td>(N-1) x drive size</td><td>1</td><td>12 TB</td></tr>
+  <tr><td>RAID 6</td><td>4</td><td>(N-2) x drive size</td><td>2</td><td>8 TB</td></tr>
+  <tr><td>RAID 10</td><td>4 (even)</td><td>50% of raw</td><td>1 per mirror pair</td><td>8 TB</td></tr>
+  </tbody></table>
+  <p>Read the table as prices. RAID 0 is free insurance-wise and charges nothing, and protects nothing. RAID 5 insures against one failure for the price of one drive. RAID 6 insures against two for the price of two. ZFS users meet the same recipes as RAID-Z1 and RAID-Z2, with checksums added. Owners of Synology boxes meet <strong>SHR</strong>, a managed variant that matters for one practical reason covered next.</p>
+  <h2>Two traps the formula hides</h2>
+  <p><strong>Trap one: the smallest drive sets the size.</strong> Traditional RAID builds every member to the smallest drive's capacity. Mix one 2&nbsp;TB drive with three 4&nbsp;TB drives in RAID 5 and the maths is (4-1) x 2&nbsp;TB = <strong>6&nbsp;TB usable</strong>, the spare halves of the big drives sit unused. Synology's SHR handles mixed drives better by building multiple virtual arrays, which is why gradual upgraders gravitate to it. Either way, the buying rule follows: in a traditional array, replace drives in matched sets, and never let one bargain small drive tax the whole box.</p>
+  <p><strong>Trap two: the rebuild is the dangerous hour, stretched over many hours.</strong> When a drive in a single-parity array (RAID 5, RAID-Z1) fails, the array runs degraded with <em>no remaining tolerance</em> while it rebuilds onto the replacement, a process measured at roughly <strong>8 to 16 hours for 8&nbsp;TB drives</strong> in home-server guidance, during which a second failure, or one unreadable sector on a surviving drive, loses the array. That arithmetic is why guidance for three-plus drives holding irreplaceable data leans to dual parity (RAID 6, RAID-Z2, SHR-2) despite the capacity price, and why RAID 5 remains a reasonable economy only on smaller drives that rebuild quickly.</p>
+  <h2>Choosing in four questions</h2>
+  <p>Work these in order, this is a decision guide, and the procedure is the decision, so it carries numbered steps and a success check.</p>
+  <ol>
+  <li><strong>How many bays, honestly?</strong> Two bays leave one sane answer: RAID 1 (or SHR). The decision framework only opens up at three bays and beyond.</li>
+  <li><strong>Run the formula before you buy.</strong> Write raw capacity, then usable capacity for each candidate level, using the table. If RAID 6's number disappoints you, the fix is bigger drives in the plan, not thinner insurance.</li>
+  <li><strong>Price the failure you fear.</strong> If the data is replaceable (re-rippable media, caches), RAID 0 or 5 economics are defensible. If it is the only copy of family photos or business records, dual parity is the floor, and see the final section before feeling safe.</li>
+  <li><strong>Match the workload.</strong> Databases and virtual machines favour RAID 10's mirrored performance; big sequential media libraries favour parity levels' capacity efficiency.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a written line in your setup notes, level chosen, usable capacity computed, failures survived, that you produced <em>before</em> the drives arrived, and that still matches the NAS's report after setup. A level chosen by a setup wizard's default is not a decision; the formula on paper is.</p>
+  <h2>RAID is not a backup</h2>
+  <p>Redundancy protects against exactly one event: a drive dying. It replicates everything else faithfully and instantly, the accidental deletion, the encrypted-by-ransomware file, the corrupted save, to every drive in the array, and it does nothing at all if the box itself is stolen, flooded or burned. The glossary definition is blunt: RAID is a piece of a broader backup strategy, not the strategy. So the complete home-storage plan is a RAID array for uptime <em>plus</em> a backup, versioned, and with at least one copy outside the array, for everything else. If this guide changes one purchase, let it be that: budget the backup drive in the same order as the NAS, not as a later accessory.</p>
+  <h2>A worked purchase, start to finish</h2>
+  <p>Put the framework on a concrete basket. A household wants room for a growing photo and video archive and prices a four-bay NAS with four 8&nbsp;TB drives: 32&nbsp;TB raw. RAID 0 would show all 32&nbsp;TB and protect none of it, rejected for irreplaceable data. RAID 5 shows (4-1) x 8 = 24&nbsp;TB and survives one failure, but the rebuild of an 8&nbsp;TB member sits in the long, unprotected window the home-server guidance prices at 8 to 16 hours. RAID 6 shows (4-2) x 8 = 16&nbsp;TB and survives two failures, including one during that rebuild. The decision the household actually faces is therefore not "which RAID is best" but "is the second failure's insurance worth 8&nbsp;TB", and for the only copy of a family's archive, priced against the cost of one more drive in a backup set, most honest answers land on dual parity plus a separate backup, accepting 16&nbsp;TB now and larger drives later. Note what the worked example never does: it never asks the wizard's default to decide.</p>
+  <h2>FAQ</h2>
+  <p><strong>Can I change RAID levels later?</strong> Some NAS platforms migrate certain level pairs in place; many cannot. Treat the initial choice as sticky, which is why the formula work happens first.</p>
+  <p><strong>Do drives need to be identical?</strong> They need to be the same size for full value in traditional RAID (see the smallest-drive trap) and NAS-rated drives are built for 24/7 array duty in a way desktop drives are not.</p>
+  <p><strong>Is RAID 5 dead?</strong> No, it is a capacity-efficient single-parity choice whose rebuild risk grows with drive size. On small drives in a backed-up home array it remains defensible; on huge drives holding sole copies, dual parity is the honest recommendation.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

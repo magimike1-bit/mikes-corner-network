@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encrypting backups and sensitive folders: four methods, and the recovery-key rule | Data Management Basics</title>
+<meta name="description" content="Encryption trades a theft risk for a key-loss risk. Four methods matched to four threats, where recovery keys should live, a step-by-step setup for an encrypted backup drive, and an honest list of what encryption does not do.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Encrypting backups and sensitive folders: four methods, and the recovery-key rule</h1>
+  <p class="meta">Security &middot; 8 min read</p>
+
+  <p><em>Published 2026-10-18.</em></p>
+
+  <p>Encryption makes the data in a file or on a drive unreadable to anyone without the key or password. That sentence is where most explanations stop, and it hides the trade at the centre of the subject: encryption converts a theft risk into a key-loss risk. An unencrypted backup drive in a stolen bag is a privacy disaster; an encrypted backup drive whose key is forgotten is a total loss with better manners. Guides list tools. BitLocker, FileVault, VeraCrypt, Cryptomator, 7-Zip, but the tool is the easy part. This guide organises the subject the way the decision actually presents itself: four methods matched to four threats, then the recovery-key rule that decides whether any of it helps, then a setup procedure. General information only, not security advice for regulated data.</p>
+  <h2>Four methods, four different threats</h2>
+  <table>
+    <tr><th>Method</th><th>Typical tools</th><th>Protects against</th><th>Watch out for</th></tr>
+    <tr><td>Full-disk encryption</td><td>BitLocker (Windows), FileVault (macOS), LUKS (Linux)</td><td>A lost or stolen computer or drive: everything on it is sealed when it is off or locked</td><td>Protects data at rest only; an unlocked, running machine is open</td></tr>
+    <tr><td>Per-file and folder encryption</td><td>Windows EFS; encrypted disk images on macOS</td><td>Other users of the same machine reaching specific sensitive folders</td><td>Not available in the Home edition of Windows; keys tied to the user account</td></tr>
+    <tr><td>Encrypted containers and archives</td><td>VeraCrypt containers; password-protected 7-Zip archives</td><td>A backup drive or a single archive falling into the wrong hands; files sent or stored anywhere</td><td>One forgotten container password seals everything inside it at once</td></tr>
+    <tr><td>Client-side encryption before cloud upload</td><td>Cryptomator and similar tools</td><td>The cloud provider itself, or anyone who gets into the cloud account, seeing readable files</td><td>The vault password is the only key; filenames are encrypted too, which some find disorienting</td></tr>
+  </table>
+  <p>The rows differ in <em>where the encryption happens</em>, and that is what chooses between them. Full-disk encryption. BitLocker on Windows, FileVault on macOS, secures everything on the drive, backups stored on it included, and once enabled runs transparently in the background. Per-file encryption is the selective version: Microsoft's own support page walks through encrypting a file or folder so that only someone with the correct decryption key can open it, and notes that the feature is absent from Windows Home editions. Containers and archives make encryption portable, a VeraCrypt container or an encrypted archive is a sealed object that stays sealed on any drive, in any bag, on any service. Client-side tools such as Cryptomator encrypt file contents and filenames locally, on your machine, before the files are synchronised to a cloud service, so what arrives at the provider is ciphertext rather than documents. Per-file cryptographic tools in the PGP family exist too, but they require managing keys by hand, which checked sources describe as complex and time-consuming next to the built-in tools, a specialist option, not a household default.</p>
+  <h2>The recovery-key rule: the part that decides whether this helps</h2>
+  <p>Every method above issues the same homework: a recovery key or password that must survive independently of the thing it unlocks. The vendors state the stakes without softening them. When FileVault is switched on, Apple has the user choose between unlocking via an iCloud account or a recovery key, a string of letters and numbers created at setup, and instructs that a copy be kept somewhere other than the encrypted disk itself, and not in the same physical location as the Mac where it could be discovered alongside it. Apple's warning is exact: forget your login password, be unable to reset it, and forget the recovery key, and you will not be able to log in, and your files and settings will be lost forever. Windows tells the same story in different numbers: the BitLocker recovery key is a 48-digit numerical password, kept in places such as a Microsoft account, a printed copy, or a saved file, and if it is lost and the drive cannot be unlocked, data recovery may not be possible unless a separate backup exists. No support desk can reissue these keys. That is not a flaw in the system; it is the system.</p>
+  <p>So the rule, stated once and applied everywhere: <strong>no encryption gets switched on until its recovery key exists in two places that are not the device being encrypted.</strong> A password manager on another device and a printed copy in a sealed envelope stored elsewhere are the standard pair. A key saved only on the encrypted drive is decoration. A key kept beside the machine defeats the theft protection the encryption was for. Apple's instruction to keep it in a different physical location exists because a key taped to the laptop travels with the laptop.</p>
+  <h2>Setting up an encrypted backup drive, step by step</h2>
+  <ol>
+    <li>Decide the threat first, using the table above. For the common case, a backup drive that could be lost, stolen, or read by whoever finds it, full-disk encryption of the external drive (BitLocker To Go on Windows, an encrypted format on macOS) or a VeraCrypt container both fit; the container is the better choice if the drive must also open on other operating systems.</li>
+    <li>Set a passphrase that is long, unique to this drive, and not reused from any account. Length matters more than exotic characters, and uniqueness matters most of all: this password must not be the one that unlocks anything else.</li>
+    <li>Capture the recovery key the tool shows during setup, before doing anything else. Save it into a password manager, and print a copy for the sealed envelope in the second location.</li>
+    <li>Run the encryption, then copy a small test set of files onto the drive, a handful of documents and photos, not the whole backup.</li>
+    <li>Perform the unlock test: eject the drive, plug it into a different computer (or at minimum a different user session), and open the test files using only the stored key. This is the step that converts hope into knowledge; a drive you have never unlocked from its stored key is a hypothesis, not a backup.</li>
+    <li>Now run the real backup onto the drive, and record the essentials in the backup log: method, tool, date, and where the key lives, the location, never the key itself.</li>
+  </ol>
+  <p>Repeat the unlock test whenever the key's storage changes, a new password manager, a moved envelope, and at least once a year alongside a test restore, because the two failures (a backup that will not restore, a drive that will not unlock) are indistinguishable on the day you can least afford either.</p>
+  <h2>What encryption does not do</h2>
+  <p>Encryption protects data at rest: a drive that is off, locked, or in someone else's hands. Checked sources are consistent on the limits. It does not stop malware, because malware runs inside the unlocked session where everything is already readable. It does not stop someone who gains access to an unlocked, signed-in computer, for the same reason. It does not prevent accidental deletion, hardware failure, or ransomware damage, confidentiality is not availability, which is why backup guidance pairs encryption with independent copies rather than treating it as a substitute for them. And it is silently cancelled by any unencrypted copy of the same files left on another drive, in a synced folder, or in an email attachment: the protection of a set of copies is the protection of its weakest copy.</p>
+  <h2>What success looks like</h2>
+  <p>Success is: every backup drive and sensitive folder encrypted by a method chosen for its actual threat; every recovery key stored in two places, neither of them the device it unlocks nor the same room as it; and a dated unlock test, from a second machine, proving the stored key opens the drive. If the unlock test has never been run, the honest description of the setup is not "encrypted backups", it is "files that may or may not be recoverable," which is the one outcome encryption was supposed to prevent.</p>
+  <h2>FAQ</h2>
+  <p>Is a password-protected zip file real encryption? A modern 7-Zip archive with AES-256 encryption and a strong password is genuinely encrypted, not merely locked, the distinction that matters is the algorithm and the password, not the format. Its weakness is human: one archive, one password, and no recovery key if the password goes.</p>
+  <p>Should the computer itself be encrypted too, or only the backups? Both, for different threats. Full-disk encryption on the computer protects the working files against theft of the machine; encryption on the backup drives protects the copies against theft of the bag, the car, or the drawer. Each copy needs its own protection because each can be lost separately.</p>
+  <p>Where exactly should recovery keys be stored? Two places, neither on the encrypted device: a password manager (reachable from another device) and a physical copy, printed, sealed, kept in a different location from the machine. What matters is independence: any single loss, a house fire, a forgotten master password, a mislaid envelope, must leave the other copy standing.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

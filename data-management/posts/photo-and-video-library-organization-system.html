@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo and video library organization: manifest first, one canonical library | Data Management Basics</title>
+<meta name="description" content="Organise a photo and video library in the order that works: measure, build a hash manifest, separate exact duplicates from near-duplicates, then choose one canonical library, folders and renaming come last.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Photo and video library organization: one canonical library, duplicates handled in the right order</h1>
+  <p class="meta">Organization &middot; Published October 19, 2026</p>
+
+  <p>Photo libraries do not become unusable because the folder structure was wrong. They become unusable because nobody knows which copy is complete: the phone dump on the laptop, the partial copy on the external drive, the camera folder that was copied twice under two names. Every reorganisation attempted on top of that uncertainty makes it worse, renaming three copies of the same file, carefully filing a set that turns out to be missing a year, deleting the "duplicate" that was actually the only full-resolution original. The fix is an order of operations, and the order is the system: inventory first, deduplication second, one canonical library third, and only then folders and filenames. Each step changes what the next one should do, which is why doing them in the popular order, folders first, fails.</p>
+
+  <h2>Step zero: measure before buying or moving anything</h2>
+  <p>Start with the library's real size, measured on the folders that actually exist, including RAW files, edited exports, phone videos, and catalogue files, not just the tidy JPEG folder. Sizing matters twice: once for the working disk, and once for every backup destination, which needs headroom for growth and for the older versions a backup keeps. A practical planning rule from a home photo-backup workflow is to size each destination at the current library size multiplied by 1.5, rounding up to a real drive size rather than one that starts nearly full. The same workflow's planning examples show why file counts alone mislead: 10,000 phone photos at roughly 5&nbsp;MB average is about 50&nbsp;GB, while 10,000 RAW files at roughly 30&nbsp;MB average is about 300&nbsp;GB, and video breaks count-based estimates entirely, so mixed libraries must be measured, not estimated.</p>
+
+  <h2>The manifest: inventory before organisation</h2>
+  <ol>
+    <li>Gather every candidate location into one list: phone exports, camera cards copied to disk, downloads folders, old drives, cloud downloads. Do not move anything yet.</li>
+    <li>Generate a manifest of every photo and video found: current path, file size, format, modification time, and a content hash for each file. A spreadsheet-grade CSV is enough; a small database is nicer. The hash is the load-bearing column, it is what makes the next step safe.</li>
+    <li>Record each file's original filename and capture timestamp in the manifest <em>before</em> anything is renamed. Several cameras can produce files within the same second, and time zones are a common failure point, so timestamp-based renaming without the manifest creates collisions that destroy the audit trail.</li>
+    <li>Total the manifest by year and by device. Gaps found here, a missing year, a phone that never got imported, are found while every original still exists somewhere, which is the only time they are cheap to fix.</li>
+  </ol>
+  <p>This inverts the usual advice deliberately. Renaming should never be the first cleanup step: without an inventory, hours go into identifying and renaming multiple copies of the same file. Organisation applied to an unmeasured pile is decoration.</p>
+
+  <h2>Duplicates: two categories, two different treatments</h2>
+  <table>
+    <tr><th>Category</th><th>How it is identified</th><th>Treatment</th></tr>
+    <tr><td>Exact duplicates</td><td>Identical content hash in the manifest</td><td>Safe deduplication candidates: keep the copy inside the canonical library, retire the rest</td></tr>
+    <tr><td>Near-duplicates</td><td>Perceptual similarity, same timestamp burst, same scene</td><td>A review list for a human: burst frames, edited exports and resized copies are related files, not automatically duplicates</td></tr>
+    <tr><td>Same name, different file</td><td>Same filename, different hash or size</td><td>Never merged by name: keep both with a suffix, automated library tools do exactly this when two different files share a name and date</td></tr>
+  </table>
+  <p>The distinction is the difference between a safe cleanup and a quiet disaster. A resized export and its original look identical in a thumbnail grid and are not the same file; deleting by appearance deletes originals. Hash equality, by contrast, is a proof: two files with the same content hash are interchangeable, and retiring copies of them loses nothing. For the human review that near-duplicates need, the manual method is unglamorous and effective: sort by date so same-day shots sit together, compare candidates side by side for composition, lighting, and framing differences, and move confirmed duplicates to a holding folder first instead of deleting them outright. The holding folder is the undo button, it empties only after the organised library has been backed up and used for a while.</p>
+
+  <h2>One canonical library, and its shape</h2>
+  <p>With duplicates understood, choose exactly one library to be canonical, the working library every other copy is a backup <em>of</em>. Multiple unsynchronised "final" folders are a distinct risk from having no backup: there may be three copies, with no way to tell which contains the latest edit. Automated library tools enforce the same discipline from the other side: unique files are <em>copied, not moved</em>, into date-stamped folders such as 2019/2019-05-01 with original filenames retained, files already in the library are not re-copied, and imports are checked for corruption on the way in.</p>
+  <p>The folder shape that survives is boring on purpose: a year folder, inside it dated event folders (2026-10-08 followed by a short event name), originals kept distinguishable from finished exports, and exports in their own clearly named place. One management warning matters more than the shape: if a catalogue application manages the folders. Lightroom is the common case, do not rename or move its folders from outside the application unless prepared to reconnect everything afterwards. The library's embedded metadata is also part of the system: capture dates and camera information stored in the files themselves are what let a future reorganisation recover when folder names fail.</p>
+
+  <h2>What success looks like</h2>
+  <p>One folder tree is named, in writing, as the canonical library. The manifest exists, predates any renaming, and every exact-duplicate retirement can be traced to a hash match in it. A spot check passes: pick five events at random from different years and devices, and each is present once, complete, at full resolution, with its exports identifiable as exports. And the library is backed up at its measured size with headroom, at least 1.5 times current size per destination, so the organised library is also a protected one. Organisation that ends without the backup step has produced a single, beautifully arranged point of failure.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Should duplicates be deleted as they are found?</strong> Exact hash matches can be retired safely once the canonical copy is confirmed. Anything identified by appearance alone goes to a holding folder for review first, bursts and exports are related files, not proven duplicates.</p>
+  <p><strong>Why not just start with a good folder structure?</strong> Because structure applied before inventory organises copies blindly. The manifest takes an afternoon at most and decides which files the structure will hold.</p>
+  <p><strong>Two files have the same name. Are they duplicates?</strong> Not necessarily, check size and hash. Different files sharing a name and date get a numeric suffix, never an overwrite.</p>
+  <p><strong>Sources checked 19 October 2026:</strong> PhotoStructure automatic library organisation documentation; App-Board media-library organisation procedure discussion; The High Tech Hobbyist, Back Up Your Photos at Home: A Simple 3-2-1 Workflow; UMA Technology duplicate-photo guide.</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

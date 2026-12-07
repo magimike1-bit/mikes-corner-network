@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two phones, two lives: keeping personal and work data separate without losing either | Data Management Basics</title>
+<meta name="description" content="Two physical phones are the clearest boundary, until accounts, backups and habits leak across it. A data map per phone, the official controls checked against Google and Apple docs, and a monthly crossover audit.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Two phones, two lives: keeping personal and work data separate without losing either</h1>
+  <p class="meta">Organization &middot; Published November 1, 2026</p>
+
+  <p>Two phones sit on the desk, so the data must be separate, right? Not by itself. Hardware draws the line, but accounts erase it: sign both phones in to the same account and photos, messages, and backups start flowing across the boundary the second device was supposed to create. Most advice for this problem assumes the opposite setup, one phone carrying both lives through a work profile or a notification filter. Carrying two phones needs a different system: a map that says what lives where, controls checked against what Google and Apple actually document, and a short audit that catches leaks before they turn into a work photo in a personal library, or the reverse.</p>
+
+  <h2>The short answer: separation is an accounts problem</h2>
+  <p>A separate work phone does provide the clearest physical boundary when a role or employer requires one. But the boundary holds only where the accounts hold. Separate accounts are the cleanest option for a personal and a work phone: nothing is shared automatically, so messages and photos stay private to each device. Share one account across both phones and those same messages and photos can appear on both, unless settings are adjusted carefully, and every adjustment is a setting that can drift back. Start from separate accounts, then treat everything else as reinforcement.</p>
+
+  <h2>The data map: what lives on which phone</h2>
+  <p>Write the map once, per data type, and settle disputes with it instead of memory.</p>
+  <table>
+    <tr><th>Data type</th><th>Work phone</th><th>Personal phone</th><th>Rule</th></tr>
+    <tr><td>Account sign-in</td><td>Work account only</td><td>Personal account only</td><td>One account per phone; a second account added for convenience is the most common leak</td></tr>
+    <tr><td>Photos and video</td><td>Work camera, work library</td><td>Personal camera, personal library</td><td>Photo upload follows the signed-in account, so the account rule above decides where pictures land</td></tr>
+    <tr><td>Messages</td><td>Work number and work messaging apps</td><td>Personal number and personal apps</td><td>Check which account is active before sharing a file or a photo</td></tr>
+    <tr><td>Email and calendar</td><td>Work mailbox and work calendar</td><td>Personal mailbox and personal calendar</td><td>Do not add the work mailbox to the personal phone "just for weekends", that is the boundary, removed</td></tr>
+    <tr><td>Files</td><td>Work storage under the work account</td><td>Personal storage under the personal account</td><td>A file that must cross goes deliberately, one file at a time, never by syncing a whole folder</td></tr>
+    <tr><td>Backup</td><td>Backs up under the work account</td><td>Backs up under the personal account</td><td>Each backup belongs to its own device and account, see the setup procedure below</td></tr>
+    <tr><td>Authenticator codes</td><td>Codes for work accounts</td><td>Codes for personal accounts</td><td>Keep recovery codes for each side with that side's records, so losing one phone does not lock both lives</td></tr>
+  </table>
+  <p>Two rows do most of the work: account sign-in and photo upload. Get those right and the rest of the table is easy to keep.</p>
+
+  <h2>What the official controls actually do, checked against the docs</h2>
+  <p>Three controls get recommended for this problem, and each does less than its name suggests. The specs, verified 1 November 2026:</p>
+  <p><strong>Android Work Profile is a one-device control.</strong> Google documents it as a way to separate work apps and data from personal apps and data on the same device: the organization manages the work apps and data, personal apps, data, and usage remain private, and work apps carry a briefcase icon so they can be told apart. Work Profile apps cannot access SMS or MMS data from the personal profile on Android 11+. Useful when one of the two phones also carries a personal side, irrelevant as a way to organise two separate phones.</p>
+  <p><strong>Pausing is not separating.</strong> On a phone with a Work Profile, pausing temporarily disables work apps and notifications: paused apps do not run, generate notifications, or consume data and battery, and they cannot be opened. Google also documents the limit, scheduling cannot pause work apps continuously for consecutive days, such as over a weekend, and on a company-owned device an admin can cap how long a profile stays paused. On a true work phone, the stronger version of the same idea costs nothing: leave the phone off, or in a drawer, outside work hours.</p>
+  <p><strong>iPhone Focus filters notifications, not data.</strong> Apple documents Focus as a way to silence all notifications or allow only specific ones, choosing which people and apps can notify during a Focus such as Work or Personal. Focus filters can choose which mail account or calendar an app shows. That is attention control. Focus does not create a separate secure work container, and the filters do not even sync across devices when Share Across Devices is on, each device's filters are set separately. On two iPhones, Focus is how each phone behaves; the separate accounts are how the data stays apart.</p>
+  <p>One employer question belongs before any enrolment on a personal device: can IT remove only the managed work data, or can it erase the whole device? The answer depends on ownership, enrolment, and policy, and adding a second account alone does not create a managed Work Profile.</p>
+
+  <h2>Set up the boundary: a numbered procedure</h2>
+  <ol>
+    <li>Give each phone a unique name that says its job. Work Phone and Personal Phone, in the same spirit as naming two iPhones Work iPhone and Personal iPhone, so backup lists, find-my-device lists, and sharing sheets never present two identical names.</li>
+    <li>Sign each phone in with its own account only. Remove the other life's account from each phone entirely rather than silencing it.</li>
+    <li>Check photo upload on both phones: open the photo app's account or backup setting and confirm the library belongs to that phone's account.</li>
+    <li>Confirm backups per device. A computer can store a local backup for each phone independently, backups are tied to the specific device and do not overwrite each other, but confirm which phone is selected before any sync, backup, or restore, every time.</li>
+    <li>Set notification behaviour per phone: a Work or Personal Focus on iPhone, choosing allowed people and apps under Settings &gt; Focus; on an Android phone that carries a Work Profile, confirm the Work tab's Pause work apps switch and the Quick Settings work tile behave as documented (dimmed tile means paused).</li>
+    <li>Keep work and personal apps on different home screens where a phone carries both, label accounts clearly, and check the active account before sharing anything.</li>
+    <li>File each side's authenticator recovery codes with that side's own records, away from the other phone.</li>
+  </ol>
+
+  <h2>The crossover audit: ten minutes, monthly</h2>
+  <ol>
+    <li>On each phone, list the signed-in accounts. Exactly one life's account should appear. A second account is a finding, not a convenience.</li>
+    <li>Open each photo library and look at the most recent uploads. Anything from the other life means the upload account is wrong on one phone.</li>
+    <li>Check the backup screen on each phone: backup is on, it names that phone's account, and its date is recent.</li>
+    <li>Send one test message each way and confirm it arrived only on the intended phone.</li>
+    <li>Review newly installed apps since the last audit. A work app installed on the personal phone, or the reverse, is how boundaries erode one tap at a time.</li>
+  </ol>
+
+  <h2>What success looks like</h2>
+  <p>Success is testable: either phone can be picked up and shown to a colleague or a family member without the other life appearing; each phone's backup, opened in its account, contains only that phone's data; and the monthly audit finds zero extra accounts, zero crossed photos, and two recent backups. Anything less is a specific failed row in the data map, with a specific fix.</p>
+
+  <h2>If one phone is lost</h2>
+  <p>Loss is where separation pays out. The lost phone's account is the one to secure: change that account's password, review its backup and signed-in devices, and follow the employer's process if it was the work phone, including asking IT what they can wipe before anyone reaches for a full-device erase, since deleting a Work Profile deletes all local data inside that profile. The other phone needs no changes at all, because it never held the first phone's accounts, library, or codes. Its recovery codes, filed separately, are what get the owner back into the lost side's accounts from a replacement device, without ever having mixed the two to get there.</p>
+  <p><strong>Sources checked 1 November 2026:</strong> Google Support, What is an Android Work Profile? and Pause or turn on your Work Profile (separation, briefcase badge, SMS limit, pause behaviour and limits); Apple Support, Set up a Focus on iPhone (Focus options, allowed people and apps, Focus filters and their sync limit); Technijian, Separate Work and Personal Phone Use (Focus is not a container, enrolment wipe question, daily habits); Technical-tips, How to Use Two iPhones With One Mac (separate accounts cleanest, unique device names, per-device backups).</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

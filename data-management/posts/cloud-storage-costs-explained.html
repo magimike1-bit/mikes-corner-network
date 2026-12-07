@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud storage costs explained: per-user quotas, pooled space, and the charges beyond the sticker | Data Management Basics</title>
+<meta name="description" content="Cloud storage pricing looks like a single number and behaves like four: how the space is allocated, what counts against it, what leaving costs, and which extras ride along. How the models actually work, and how to compare them with honest arithmetic.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Cloud storage costs explained: per-user quotas, pooled space, and the charges beyond the sticker</h1>
+  <p class="meta">Costs &middot; 6 min read</p>
+  <p><em>Published 2026-10-15.</em></p>
+  <h2>The sticker price is one of four numbers</h2>
+  <p>Every cloud storage plan advertises one number, so much space, so much per month, and bills according to at least four: how the space is allocated between people, what counts against the allowance, what it costs to move data out, and which extras (extra seats, add-on space, retrieval from cold tiers) ride along. Two plans with identical stickers can differ by a factor of two in real cost purely on allocation, because storage demand inside a team is never even. This guide explains the mechanics using vendor-documented plan structures, and compares them with worked arithmetic using clearly labelled example numbers, example figures are illustrations of the math, not any vendor&#x27;s current prices, which change and should always be checked on the vendor&#x27;s own page before a decision. General information only, not financial or professional advice.</p>
+  <h2>Model one: per-user quotas</h2>
+  <p>Under a per-user model, each licensed person gets a personal allowance that nobody else can use. Microsoft&#x27;s documentation is the clean example: for most Microsoft 365 plans the default OneDrive storage is 1 TB per user, adjustable by an admin up to 5 TB for qualifying plans. The virtue is predictability and clear ownership. The cost is stranded space: a light user&#x27;s unused allowance cannot help a heavy user who hits the ceiling, so a team can be buying more seats or add-ons while most of its purchased storage sits idle in accounts that will never fill it.</p>
+  <h2>Model two: pooled storage</h2>
+  <p>Under a pooled model, every license contributes to one shared reservoir the whole organization draws from. Google Workspace works this way: pooled storage is shared by all users, each license adds to the pool, and because it is pooled a user can legitimately use more than the amount their own license contributed, which is why Google recommends admins set per-user limits if they want the pool shared fairly. Dropbox&#x27;s team plans show the same shape from the other direction: its Advanced plan documents storage as a team total, starting at 15 TB shared among the entire team, built from 5 TB per actively used license with a three-license minimum, rather than as private per-person buckets. Pooled models waste less, but they introduce a commons problem: one person&#x27;s video archive consumes everyone&#x27;s headroom, so the plan needs the usage reports and limits the vendor provides, actually watched.</p>
+  <h2>What counts against the allowance is a pricing decision</h2>
+  <p>The second hidden number is the meter itself. Google&#x27;s documentation lists what counts toward pooled storage: Drive files, Gmail messages and attachments including spam and trash folders, photos, shared-drive content, and items sitting in Trash until they are permanently deleted, while a file shared with you counts only against its owner&#x27;s storage, not yours. Each clause is a cost lever. Trash counting means deleted-but-not-emptied files still bill. Versions, backups held inside the same service, and meeting recordings landing in Drive all draw from the same pool as the documents people think of as &quot;the files&quot;. When a team is mysteriously near its limit, the answer is usually in this list, not in anyone&#x27;s document folder.</p>
+  <h2>Model three: metered storage and the exit charge</h2>
+  <p>Object-storage services (the kind sold by the gigabyte-month rather than by the seat) invert the model: storage itself is fractions of a cent per gigabyte, uploads are typically free, and the money is in movement, data transferred out, called egress, is charged per gigabyte, at a per-gigabyte rate that runs several times the monthly cost of storing that gigabyte. Retrieval from cheap archive tiers carries its own fees and delays by design. None of this is hidden, exactly; it is simply priced in a different place than a seat-based plan, which is why comparing a per-seat plan against a metered service on the storage line alone is meaningless. The honest comparison adds the expected movement: how much data leaves, how often, and what a full exit, migrating everything out at once, would cost, since that is the moment egress stops being a line item and becomes a switching cost.</p>
+  <h2>Worked example: the allocation math (example numbers only)</h2>
+  <p>The figures in this section are invented for the arithmetic and labelled as such; the point is the shape of the calculation, which holds at any real prices. Take a ten-person team. Under a per-user plan granting 2 TB each, the headline is 20 TB. Suppose three people do media-heavy work and need 4 TB each (12 TB), while seven people use 0.2 TB each (1.4 TB). Total real demand is 13.4 TB, comfortably under 20 TB, yet the per-user plan fails: the three heavy users hold only 6 TB of quota between them against 12 TB of demand, while 12.6 TB of the light users&#x27; quota sits stranded. The team pays for add-ons or extra seats despite having &quot;bought&quot; enough space. Under a pooled plan with the same 20 TB total, the same demand fits with 6.6 TB to spare, and the money question moves from buying space to governing the pool. Now add movement: suppose restoring or migrating 2 TB out of a metered service. At an illustrative egress rate of 5 cents per gigabyte, 2,000 GB costs about $100, trivial once, but the same restore done monthly is $1,200 a year, a number that belongs in the comparison from the start. Run both calculations with a vendor&#x27;s real, current figures before deciding; the arithmetic is the decision framework, the prices are perishable.</p>
+  <h2>A comparison checklist that survives real prices</h2>
+  <ol>
+    <li>Name the model first: per-user quota, pooled, or metered, comparisons only make sense inside one model, or with allocation math like the example above translating between them.</li>
+    <li>List what counts: trash, versions, mail, recordings, shared files (and for whom), from the vendor&#x27;s own documentation.</li>
+    <li>Price the movement: expected downloads, restores, and one full exit, at the vendor&#x27;s published egress terms.</li>
+    <li>Price the extras: add-on space, minimum seat counts, and what happens, read-only, grace period, or deletion, when the limit is hit.</li>
+    <li>Success check: a comparison is trustworthy when every figure in it can be pointed at on a vendor page with the date it was checked. If a number cannot be sourced that way, it belongs in a labelled example, not in the decision.</li>
+  </ol>
+  <h2>FAQ</h2>
+  <p>Is pooled storage always cheaper? No, it wastes less space, but a pooled plan with no per-user limits can be drained by one heavy user, and its per-seat price may be higher. The allocation math, run on a team&#x27;s real usage split, is what decides.</p>
+  <p>Why does downloading data cost anything if uploading is free? Because that is where metered providers price network use: ingress is encouraged, egress is metered per gigabyte. Whether the asymmetry is fair is a separate argument; for budgeting, what matters is that it is real and belongs in the comparison.</p>
+  <p>What is the single most common surprise charge? For seat-based teams, hitting the pool or quota ceiling through what-counts items like trash and recordings; for metered services, egress on restores and migrations that were assumed to be free.</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

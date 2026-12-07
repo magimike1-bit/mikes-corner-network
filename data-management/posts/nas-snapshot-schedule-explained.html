@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAS snapshot schedules explained: snapshots are not backups, and that is the point | Data Management Basics</title>
+<meta name="description" content="A NAS snapshot records the state of a folder on the same volume, which makes it fast and makes it useless against a dead NAS. How copy on write works, what retention really costs in space, immutable snapshots, and the schedule worth setting.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>NAS snapshot schedules explained: snapshots are not backups, and that is the point</h1>
+  <p class="meta">Backups &middot; Published December 3, 2026</p>
+  <p>The claim goes like this: the NAS takes snapshots every hour, so the data is backed up. The claim fails on one fact. A snapshot is a point in time record of a shared folder or dataset kept on the same volume as the data itself. Lose the volume, the drives, or the box, and the snapshots go with it. Synology states the related point about RAID directly: RAID is not a backup solution, because every copy still sits in the same box. Snapshots earn their place doing a different job, undoing deletions, bad edits, and encryption events in minutes, and they only become part of a backup when a replication or backup task copies them somewhere else.</p>
+  <h2>How a snapshot actually works</h2>
+  <p>On a Synology volume formatted with Btrfs, a snapshot uses copy on write. Creating one records the state of the metadata at that moment rather than duplicating the data, so a fresh snapshot takes very little space. When a file changes afterwards, only the changed blocks are preserved for the old version: edit 100 MB of a 10 GB file and the snapshot holds on to roughly that 100 MB of superseded data, not a second 10 GB. The limits are generous, up to 1,024 snapshots per shared folder and 65,536 per system on Synology, which is precisely why retention policy, not the limit, decides whether snapshots help or quietly fill a volume. Snapshots need a Btrfs volume and at least 100 MB of free space, and they are managed in the Snapshot Replication package, under the shared folder settings, where the schedule and the retention rule both live.</p>
+  <table>
+    <tr><th></th><th>Snapshot</th><th>Backup</th></tr>
+    <tr><td>Where it lives</td><td>Same volume as the data</td><td>Another drive, NAS, or cloud service</td></tr>
+    <tr><td>Speed of restore</td><td>Minutes, to a point in time</td><td>Slower; a copy has to be read back</td></tr>
+    <tr><td>Survives a dead NAS</td><td>No</td><td>Yes, if it completed</td></tr>
+    <tr><td>Space cost</td><td>Only the blocks changed since</td><td>A full or versioned copy of the data</td></tr>
+    <tr><td>Counts toward 3-2-1</td><td>No</td><td>Yes</td></tr>
+  </table>
+  <h2>Setting the schedule, step by step</h2>
+  <ol>
+    <li>Confirm the volume format. Snapshots require Btrfs on Synology; on QNAP they require a thick or thin volume in a storage pool, and static volumes do not support them. This decision is made when the volume is created, so check before planning around snapshots.</li>
+    <li>Install or open the snapshot tool. On Synology that is Snapshot Replication from Package Center. Select the shared folder, open its settings, and enable the snapshot schedule.</li>
+    <li>Set frequency to match churn, not anxiety. A folder edited all day earns snapshots every one to two hours during working hours. A mostly static archive folder earns one a day. Every snapshot of an unchanged folder costs almost nothing, but it also protects almost nothing new.</li>
+    <li>Set retention as a ladder. A workable pattern from vendor guidance is hourly snapshots kept for days, then daily and weekly steps kept longer, for example 24 hourly, 7 daily, and 4 weekly. The ladder gives fine granularity where mistakes are discovered quickly and coarse granularity further back.</li>
+    <li>Turn on immutability where the model supports it. Immutable snapshots cannot be deleted for a set protection period, even by an administrator, and Synology recommends a protection period of 7 to 14 days. That window is what stops an encryption event, or a compromised admin account, from deleting the recovery points too.</li>
+    <li>Add the copy off the box. Set a replication task, or a versioned backup such as Hyper Backup, to another device or a cloud destination. This is the step that converts snapshots from a convenience into protection.</li>
+    <li>Test a restore. Restore one file from yesterday snapshot to a scratch folder and open it. A schedule that has never restored anything is a setting, not a result.</li>
+  </ol>
+  <h2>The space question everyone asks second</h2>
+  <p>Snapshot space grows with change, not with folder size. A 2 TB folder that barely changes can carry weeks of snapshots in a few gigabytes. A video editing folder that rewrites large files daily can consume its volume with snapshots while the folder itself stays the same size, because every rewrite preserves the old blocks. Watch the volume, not the folder: if free space trends down week over week, shorten the hourly tier first, since recent snapshots of a high churn folder are the expensive ones.</p>
+  <h2>What success looks like</h2>
+  <p>Success is three statements that are all true at once. A file deleted this morning can be restored from a snapshot in minutes. A snapshot older than the protection window exists and cannot be deleted early. And one copy of the data, snapshot replica or versioned backup, exists on a different device, so the failure of the NAS itself is an inconvenience rather than a loss. If only the first statement is true, the setup has snapshots. It does not yet have a backup.</p>
+  <h2>A note on QNAP and TrueNAS, briefly</h2>
+  <p>The same logic travels, with different names and one hard precondition each. On QNAP, snapshots live in the Storage and Snapshots app and work on thick or thin volumes in a storage pool under QTS, or on shared folders and LUNs under QuTS hero; static volumes do not support them at all, which makes the volume decision at setup time the whole ballgame. TrueNAS takes the pattern furthest: a periodic snapshot task records datasets on a schedule, and a separate replication task copies those snapshots to another system, which is the snapshot to backup conversion built into the platform rather than bolted on. In every implementation the test from the previous section still applies unchanged: restore one file, confirm one old snapshot cannot be deleted early where immutability exists, and confirm one copy lives on different hardware.</p>
+  <p>By Dex Carter, Tech Writer</p>
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared vaults for households and small teams: share the login, not the password | Data Management Basics</title>
+<meta name="description" content="How to structure a password manager for a household or small team: private vaults per person, shared vaults by purpose, permissions by risk, and the one-master-password-per-person rule.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Shared vaults for households and small teams: share the login, not the password</h1>
+  <p class="meta">Access &middot; 9 min read &middot; Published October 21, 2026</p>
+
+  <p>The failure mode of household passwords is not weak passwords, it is <em>shared</em> ones: one login everyone knows, texted around, written on the router, unchanged since the streaming account was created. A password manager fixes this only if its structure is right, and the structure is a decision most setup guides skip in their hurry to reach the signup button. Get it right and the rules of daily life change: nobody knows the Wi-Fi password, nobody needs to, and nobody can leak what they never saw.</p>
+  <h2>The architecture: private by default, shared by purpose</h2>
+  <p>The model that works is three sentences long. <strong>Every person gets their own account and their own master password</strong>, nobody, including the organiser, knows anyone else's. <strong>Every person gets a private vault</strong> for personal accounts: their email, banking and messaging live there and are never shared. <strong>Shared vaults hold only what is genuinely used together</strong>, organised by purpose rather than by person. In practice that means a small number of shared vaults, a typical household lands on three: <em>Household</em> (Wi-Fi, utilities, broadband), <em>Streaming and shopping</em> (the accounts the whole home uses), and <em>Finance/Admin</em> (tax, insurance, the accounts whose compromise would hurt) with deliberately stricter membership. A small team maps the same pattern onto its work: a general vault for shared tools, and a restricted vault for finance and admin systems that only the people who administer them can open.</p>
+  <h2>Permissions are the policy</h2>
+  <table><thead><tr><th>Tier</th><th>Who gets it</th><th>Applies to</th></tr></thead><tbody>
+  <tr><td>View + autofill</td><td>Everyone who uses the login, including children and junior staff</td><td>Household, Streaming, general team tools</td></tr>
+  <tr><td>Edit</td><td>The people who administer the account</td><td>Finance/Admin and any vault whose entries others depend on</td></tr>
+  <tr><td>Manage vault (invite/remove)</td><td>Account owners; administrators where the platform allows</td><td>All shared vaults, held by as few people as practical</td></tr>
+  </tbody></table>
+  <p>The reasoning is least-privilege in kitchen-table language: the right to <em>use</em> a login is common; the right to <em>change</em> it, and thereby lock everyone else out or quietly copy it, is rare. Vendor procedures support exactly this shape: you create a custom vault, then share it with named members or groups, and email invitees must accept and be confirmed before they see anything. Sharing an entry moves the login; it never exposes the password in a chat thread, which is the habit the whole structure exists to replace.</p>
+  <h2>Set it up in the order that avoids lockouts</h2>
+  <ol>
+  <li><strong>Choose the manager on sharing features, not on price alone:</strong> per-person accounts, shared vaults or collections, permission tiers, and an emergency-access feature. Bitwarden and 1Password are the names the guides converge on for households and small teams.</li>
+  <li><strong>The organiser goes first, alone:</strong> create the account, set a strong master password, and turn on two-factor authentication for the manager itself before inviting anyone.</li>
+  <li><strong>Create the shared vaults empty.</strong> Names and membership first; passwords second. An empty, correct structure invites correct filing.</li>
+  <li><strong>Invite each person to their own account</strong> and have them install the app and browser extension on every device they use, the extension is what makes the manager capture new logins as they happen.</li>
+  <li><strong>Migrate shared accounts first</strong>, streaming, shopping, Wi-Fi, into the shared vaults; personal logins stay in private vaults. Import what browsers have saved, then replace weak and reused passwords a few at a time over the following days, email and banking first.</li>
+  <li><strong>Set up recovery and emergency access before you need them:</strong> a trusted person, with the waiting period the feature provides, so a forgotten master password or a family emergency is an inconvenience, not a lockout.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> each person can open the extension, find the right login instantly and autofill it, and when someone needs access, you share the entry or the vault, and no password is ever copied into a messaging app. That last clause is the real test; the chrome-themed family guide this structure draws on states the same success image, because it is the moment the household's habits have actually changed.</p>
+  <h2>The lifecycle nobody plans</h2>
+  <p>People leave: children move out, flatmates rotate, staff change roles, relationships end. The shared-vault model's decisive advantage shows up here, access is revoked by removing a person from a vault, instantly, without changing a single password, because they never knew the passwords to begin with. Compare the old world, where a departure technically requires changing every shared password and practically results in changing none. Review membership twice a year, on the same pass that checks emergency access is still pointed at the right person. A vault whose member list nobody has read in two years is not a security tool; it is an archive of former access, waiting to be noticed at the worst time.</p>
+  <h2>The small-team differences that matter</h2>
+  <p>A workplace adds three wrinkles to the household pattern. First, ownership: vaults belong to the organisation's account, never to an employee's personal plan, so a departure cannot take the company's logins along in someone's private vault. Second, groups: share vaults with role groups, support, finance, operations, rather than with individuals one by one, so a new starter inherits exactly the access their role needs and a role change is a group change, not an audit. Third, the admin vault discipline tightens: domain, registrar, banking and payroll logins sit in the smallest vault the business owns, with membership counted on one hand and reviewed whenever anyone with access changes jobs. None of this needs enterprise software; it needs the household model's three sentences applied with an org chart in view, own account per person, private by default, shared by purpose and tier. Teams skip it because setup day is busy, and then pay for the omission on the worst possible day: the departure of the one person whose personal vault held the keys.</p>
+  <p>One sentence for the organiser's wall: the day the structure is finished, the household's most-shared password should become the one nobody in it can recite.</p>
+  <h2>FAQ</h2>
+  <p><strong>Should children really have their own accounts?</strong> Yes, separate accounts with view-and-autofill rights on the vaults they need. Borrowing a parent's vault teaches exactly the credential-sharing habit the system exists to end.</p>
+  <p><strong>What if someone forgets their master password?</strong> That is what step 6 is for: recovery and emergency access arranged in advance. A manager account with no recovery path and a forgotten master password is, by design, unopenable, the organiser's job is to make sure the household never has to learn that.</p>
+  <p><strong>Can one vault hold everything to keep it simple?</strong> It can, and it quietly deletes the permission tiers that make the model safe. Three vaults is not complexity; it is the minimum shape of real life.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

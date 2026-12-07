@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backing up text messages and chat history before you switch phones: archive first, transfer second | Data Management Basics</title>
+<meta name="description" content="Three separate jobs hide inside a phone switch: SMS, iMessage and WhatsApp each live somewhere different. Export what cannot transfer, deregister iMessage, then use the setup window.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Backing up text messages and chat history before you switch phones: archive first, transfer second</h1>
+  <p class="meta">Backups &middot; Published October 26, 2026</p>
+
+  <p>3 different stores, 2 different jobs, 1 window that closes. That is the whole shape of a phone switch. Text messages, iMessage conversations, and WhatsApp chats do not live in one place, do not move by one method, and do not all survive a platform change. Treat the switch as a transfer alone and the losses are predictable: the setup window passes, the one service that cannot transfer was never exported, and incoming messages keep routing to a service the new phone cannot receive.</p>
+  <p><strong>Verdict:</strong> archive first, transfer second. Export anything that cannot move, deregister iMessage before an Android move, and only then start the new phone. Readers staying on the same platform still need the inventory below, the per-app backup switches do not turn themselves on.</p>
+
+  <h2>Two jobs, not one: archive versus transfer</h2>
+  <p>A transfer moves messages from the old phone to the new phone, usually during setup. An archive is a file kept separately, an export that can be read or restored later, even if the transfer fails or the platform changes again. The distinction decides what survives a mistake. A transfer that goes wrong inside the setup window may have no second attempt: SMS cannot be transferred after iPhone setup using native tools if the Move to iOS window was missed. An export taken beforehand has no such deadline.</p>
+  <p>So the order is fixed. Take the exports while the old phone is still active and signed in. Then run the transfer. Then verify counts on the new phone before the old phone is wiped or traded in.</p>
+
+  <h2>The inventory: which chats live where</h2>
+  <table>
+    <tr><th>Chat store</th><th>How it moves</th><th>Archive to take first</th></tr>
+    <tr><td>SMS / MMS (carrier texts)</td><td>Cable transfer during setup, following the on-screen selection of data including text messages; or a backup-and-restore app</td><td>On Android, SMS Backup &amp; Restore saves messages as XML files that can be uploaded to cloud storage</td></tr>
+    <tr><td>iMessage</td><td>Does not transfer directly to Android at all</td><td>Export before switching: PDF for a readable archive, CSV for a complete data backup</td></tr>
+    <tr><td>WhatsApp</td><td>Restores inside the app from its own backup</td><td>Run the in-app Google Drive backup on the old phone; the new phone needs the same phone number</td></tr>
+    <tr><td>Android texts moving to iPhone</td><td>No direct method transfers text messages from Android to iPhone, because the platforms store messages differently</td><td>Use the setup transfer route while it is open, backed by the XML export above</td></tr>
+  </table>
+  <p>One gap needs naming plainly. Other messengers were checked for this guide and no retrieved source documented their transfer mechanics, so no procedure for them is stated here. Check each such app on the old phone for its own backup or export setting before switching, and treat an app with no export as archive-at-risk rather than assuming it rides the phone backup.</p>
+
+  <h2>What cannot transfer, and how to export it instead</h2>
+  <p>iMessage is the hard case. It is Apple-only, and there is no way to transfer iMessage conversations directly to Android. That is not a settings problem to solve on switch day; it is a reason to export beforehand. Choose the export format by purpose. PDF suits a conversation that needs to be read later. CSV suits a complete data backup that needs to be searched or processed. Take both if a thread matters for records and for reading, the two formats serve different jobs, and the old phone is the only place either can be made.</p>
+  <p>For Android SMS, the documented export path is SMS Backup &amp; Restore. The same app covers the restore side, which keeps the archive and the tool matched.</p>
+  <ol>
+    <li>Install SMS Backup &amp; Restore on the old Android phone and run a backup of the messages to keep.</li>
+    <li>Save the resulting XML backup file to cloud storage, not only to the old phone.</li>
+    <li>Open the cloud copy from another device or a browser to confirm the file is present and complete before switching.</li>
+    <li>On the new phone, install the same app and restore from that backup file.</li>
+  </ol>
+
+  <h2>The traps: setup windows and iMessage deregistration</h2>
+  <p>Trap one is timing. Native setup transfers, including cable transfer with text messages selected on screen, happen during setup. Miss that window on an iPhone move and native tools cannot transfer SMS afterwards. The practical rule follows directly: do not finish setting up a new iPhone past the transfer step until the messages question is settled, and do not rely on fixing it later.</p>
+  <p>Trap two only affects iPhone-to-Android moves, and it affects incoming messages rather than old ones. Deregister iMessage before putting the SIM in an Android. Skip that step and messages from other iPhone users keep going to iMessage, where the Android phone does not receive them. The loss is silent, senders see a delivered iMessage, the recipient sees nothing, which is why deregistration belongs on the pre-switch checklist, not in troubleshooting after friends report missing replies.</p>
+
+  <h2>The switch-day procedure, in order</h2>
+  <ol>
+    <li>Complete the inventory table for the actual phone: SMS, iMessage if present, WhatsApp, and any other messenger checked individually.</li>
+    <li>Export what cannot transfer: iMessage threads as PDF, CSV, or both, before any platform change.</li>
+    <li>Run the WhatsApp in-app backup to Google Drive on the old phone, and confirm the account and phone number that the new phone will use are the same number the backup expects.</li>
+    <li>On Android, run SMS Backup &amp; Restore and upload the XML file to cloud storage.</li>
+    <li>If moving from iPhone to Android, deregister iMessage before the SIM moves.</li>
+    <li>Start the new phone and use the setup transfer. Move to iOS, Switch to Android, or cable transfer, while the setup window is open, selecting text messages where the on-screen choices offer them.</li>
+    <li>Restore WhatsApp inside the app on the new phone from its backup.</li>
+    <li>Verify before wiping anything, using the counts in the next section.</li>
+  </ol>
+
+  <h2>Verify before you wipe the old phone</h2>
+  <p>What success looks like is countable. The new phone shows the expected conversations in its messages app, including one long-running thread opened at an early message rather than only at the recent end. WhatsApp opens with its history present under the same phone number. The XML export and any PDF or CSV exports are visible in cloud storage from a device other than the old phone. And after an iPhone-to-Android move, a test message from an iPhone contact arrives as a normal text, proof that deregistration worked.</p>
+  <p>Hold the old phone, unwiped, until all four checks pass. A trade-in deadline is a reason to start earlier, not a reason to skip the count.</p>
+  <p><strong>Sources checked 25 October 2026:</strong> ChatKeepsake, saving iMessages when switching from iPhone to Android; Alibaba product insights, transferring data from Android to iPhone; DarwinsData, restoring a backup from Android to iPhone; ASAPGuide, transferring text messages from an old phone to a new one.</p>
+  <p>, Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

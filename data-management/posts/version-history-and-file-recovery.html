@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Version history and file recovery: where previous versions live, and the safe order to get them back | Data Management Basics</title>
+<meta name="description" content="Cloud version history, trash bins, Windows File History, and backups each keep different things for different lengths of time. A comparison table, the retention clocks, and a recovery procedure ordered from least to most destructive.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Version history and file recovery: where previous versions live, and the safe order to get them back</h1>
+  <p class="meta">Recovery &middot; 7 min read</p><figure class="post-figure">
+  <img class="post-image" src="../images/version-history-and-file-recovery.jpg" alt="A smiling clock with turning-back arrows above a stack of file folders, a magnifying glass resting beside them" loading="lazy" width="1920" height="1280">
+  <figcaption>Previous versions are a way back in time, if they were captured before the loss.</figcaption>
+</figure>
+
+
+  <p><em>Published 2026-10-16.</em></p>
+
+  <p>Almost every file disaster is discovered in the wrong order: the file is needed, it is missing or ruined, and only then does anyone ask what recovery options exist. Version history and file recovery are the quiet features that answer that question, but each one only works inside its own limits, and several only work if they were switched on before the loss. This guide maps the four places a previous version can live, the retention clocks attached to each, and a recovery procedure ordered from the least destructive step to the last resort, so a fix attempted in a panic does not destroy the very version it was meant to save.</p>
+  <h2>The four places a previous version can live</h2>
+  <table>
+    <tr><th>Recovery source</th><th>What it holds</th><th>Typical clock</th><th>Must exist beforehand?</th></tr>
+    <tr><td>Cloud version history (OneDrive, Google Drive, Dropbox)</td><td>Earlier saved versions of a file that still exists</td><td>About 30 days on standard accounts; longer on some work and paid plans</td><td>Automatic for files stored in the service</td></tr>
+    <tr><td>Cloud trash or recycle bin</td><td>Deleted files, restorable whole</td><td>About 30 days on personal accounts</td><td>Automatic</td></tr>
+    <tr><td>Windows File History / Previous Versions</td><td>Dated copies of library folders on a backup drive</td><td>Set by the owner, while the drive has space</td><td>Yes. File History must have been turned on</td></tr>
+    <tr><td>A separate backup</td><td>Full dated copies of files and folders</td><td>The backup retention the owner configured</td><td>Yes, the backup must have been running</td></tr>
+  </table>
+  <p>The table hides the most important asymmetry in file recovery: the first two rows switch themselves on, and the last two do not. Everything in the bottom half of the table is decided months before the bad day, which is why checking what is enabled, once, calmly, is worth more than any recovery technique learned mid-crisis.</p>
+  <h2>What the platforms actually keep</h2>
+  <p>Microsoft&amp;rsquo;s own support documentation states that OneDrive version history works with all file types, documents, PDFs, photos, videos, and more, and that file version history is retained for 30 days, with a caveat that a work or school administrator may have turned versioning off. Restoring is a right-click away on the OneDrive website: select the file, open Version history, and restore the chosen version; the version restored becomes the current version, and the version it replaced drops into the history list rather than vanishing, a forgiving design worth knowing about before relying on it. Google Drive draws a sharper line by file type, per Google&amp;rsquo;s help pages as reported in coverage of the feature: for uploaded files in non-Google formats, Drive keeps earlier versions only while they are under 30 days old and under 100 previous versions, while files created in Google Docs, Sheets, or Slides can be reverted to much earlier revisions. Windows File History is the local counterpart: it backs up library folders to an external or network drive, and its restore view lets the owner browse versions by date with forward and back arrows and restore a file to its original location, or right-click Restore to send it somewhere safer, but only for the period when it was switched on and the drive was connected.</p>
+  <h2>The recovery procedure, in safe order</h2>
+  <ol>
+    <li>Stop editing. If a file was overwritten, every new save can push the good version out of a limited history. Work on a copy from this point on.</li>
+    <li>Check the local Recycle Bin or Trash first. A simple local deletion is the cheapest recovery there is: find the file, restore it, and confirm it opens.</li>
+    <li>If the file still exists but its contents are wrong, open its version history in its cloud service before attempting any repair by hand. Preview the earlier version; restore it, or download a copy of it, whichever leaves the current state safest.</li>
+    <li>If the file is deleted and synced, check the cloud service recycle bin or trash on the web, deleting locally deletes the synced copy too, but the service bin holds it for its retention window.</li>
+    <li>On Windows, try Previous Versions: right-click the folder that held the file, open Properties and the Previous Versions tab, open a dated version to look inside it, and copy the needed file out to a safe location rather than restoring the whole folder over the present one.</li>
+    <li>If File History is configured, open Restore your files with File History, browse back to a date before the loss, select the file, and restore it, to a different location first if there is any doubt about what it will replace.</li>
+    <li>Only then turn to a separate backup, restoring the single file from the most recent backup that predates the damage.</li>
+    <li>Verify the recovered file by opening it and checking its contents, not just its name and size. Then make a fresh backup of the recovered state before resuming normal work.</li>
+  </ol>
+  <h2>Three traps that turn a recovery into a second loss</h2>
+  <p><strong>Restoring over the only good copy.</strong> Several restore actions replace the current version. Where the tool offers restore-to-a-different-location or a downloadable copy, take it until the recovered version is verified. <strong>Trusting System Restore for documents.</strong> System Restore rolls back system files and settings; it does not recover deleted personal documents, a distinction Microsoft itself draws, the folder-level Previous Versions feature is the document tool, and it depends on protection or File History having been active. <strong>Waiting.</strong> Every source in the table runs on a clock measured in days. A loss noticed late is recovered rarely, so the day a file is missed is the day to run the procedure above, not the following week. One more honesty note: recovery tools that promise to undelete files from a drive are a last resort outside this procedure, results vary, nothing is guaranteed, and writing new data to the same drive reduces the odds. General information only; organisational accounts follow their administrator&amp;rsquo;s retention settings, which override anything stated here.</p>
+  <h2>What success looks like</h2>
+  <p>The recovered file opens, its contents match the last known good state, and it was restored to a safe location and verified before anything was overwritten. Just as important, the incident ends with two settings checked, version history present on the cloud copies, File History or a backup running locally, so the next bad day starts from the top half of the table instead of the bottom of it.</p>
+  <h2>FAQ</h2>
+  <p>Can version history bring back a file deleted months ago? Usually not from the cloud services themselves: standard retention is around 30 days for both deleted files and, on OneDrive, file versions. Older recovery needs a backup whose retention the owner set deliberately.</p>
+  <p>Does restoring a version delete the newer one? In OneDrive, no: the restored version becomes current and the previous current version stays in the history list. Behaviour differs by service, which is why the procedure restores to a safe location first whenever the tool allows it.</p>
+  <p>File History was off. Is there anything left to try? Check the cloud rows of the table, trash and version history, and any separate backup. If none exist, the honest answer is that the version was never captured; the useful move is to switch File History or a backup on today, while the lesson is fresh.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

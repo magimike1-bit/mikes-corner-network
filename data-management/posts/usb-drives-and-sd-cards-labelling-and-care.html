@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USB drives and SD cards: labelling, formatting and care so small media stop getting lost | Data Management Basics</title>
+<meta name="description" content="Three labels that must agree, a file-system table for FAT32, exFAT and NTFS, an eight-step labelling and triage procedure, and the care rules and failure signs that decide when small media retire.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Data Management Basics</a>
+    <p class="tagline">Practical guides to keeping your files safe, organized, and findable</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>USB drives and SD cards: labelling, formatting and care so small media stop getting lost</h1>
+  <p class="meta">Storage &middot; 8 min read</p>
+  <p><em>Published 2026-10-22.</em></p>
+
+  <p>Every household and small team has the same drawer: half a dozen USB sticks that all look alike, two SD cards in a camera bag with no case, and no way to tell which one holds the only copy of anything. The media rarely fail first. They get lost socially, borrowed, mislabelled, reformatted by mistake, long before the flash wears out. The fix is not buying better sticks. It is giving every small device three labels that agree with each other, choosing its file system by the device that will read it, and running a short triage before a tired card is trusted with new files. General information only; formatting erases data, so copy anything needed elsewhere first.</p>
+  <h2>Why small media get lost</h2>
+  <p>Large drives get a place. Small media get pockets, laptop bags, and the top of a monitor, and because they are cheap they are treated as disposable even when the contents are not. Three failure patterns repeat. First, anonymity: an unlabelled stick must be plugged in to be identified, and plugging in unknown media just to peek is slow and, for found media, unwise. Second, stale labels: a stick labelled for one job gets reused for another and the label is never updated, so the label becomes misinformation. Third, single-copy trust: a card leaves a camera and becomes, for a week, the only copy of a day of photographs. A labelling system only works if it solves all three at once, identification without plugging in, a label that is cheap to change, and a rule that no card is the sole home of anything important for longer than the trip back to a computer.</p>
+  <h2>Three labels that must agree</h2>
+  <p><strong>The physical label</strong> answers the question in the drawer, without a computer. Options that survive handling include a small sticker on the flat body, a key-style tag looped through the hole many sticks provide, and permanent marker written on the body rather than near the connector. Tags have one advantage stickers lack: when the purpose changes, the tag is replaced in seconds, which removes the excuse for a stale label. <strong>The volume label</strong> answers the question on screen: rename the drive in the file browser to a short, descriptive name, so that when three devices are plugged in at once each shows its purpose instead of three identical removable-disk entries. <strong>The index</strong> answers the question next month: one simple list, a notebook page or a single spreadsheet, with one line per device giving its short code, its purpose, its capacity, and the date its contents were last checked. Forum advice for an office cabinet of unlabelled media lands in exactly this place: tag the drives, and keep a sheet referencing the contents by that tag number. Keep the code short (for example USB-03 or CARD-CAM1) and use the same code in all three places. The code never changes even when the purpose does; the purpose text is what gets updated, in all three places, in the same minute.</p>
+  <h2>Choosing a file system by device, not habit</h2>
+  <table>
+    <tr><th>File system</th><th>Best fit</th><th>Limit to know</th><th>Use when</th></tr>
+    <tr><td>FAT32</td><td>Cards 32 GB and under, older devices</td><td>Single file capped at 4 GB</td><td>The reading device is old, or the card is 32 GB or smaller</td></tr>
+    <tr><td>exFAT</td><td>Cards over 32 GB, large video files, Windows and Mac sharing</td><td>Some older devices cannot read it</td><td>Files over 4 GB are expected, or the stick moves between Windows and Mac</td></tr>
+    <tr><td>NTFS</td><td>Windows-only sticks needing permissions or very large files</td><td>Many cameras, TVs and consoles cannot write to it</td><td>The stick will only ever be used with Windows computers</td></tr>
+  </table>
+  <p>For cards that live in a camera, drone, console or phone, the strongest guidance is to format the card in that device: Kingston's file-system guide recommends the device's own formatting function for portable devices precisely because it applies the file system and layout that device expects. When formatting on a computer is necessary, the official SD Memory Card Formatter follows the SD specifications and will usually apply FAT32 up to 32 GB and exFAT above that. That capacity split is a useful default even without the tool: FAT32 for maximum compatibility with older devices, exFAT for large files and cross-platform use, and NTFS only for a Windows-only workflow. A long video recording is the classic FAT32 trap, the recording stops or splits at the 4 GB file limit, which looks like a card fault and is actually a file-system limit chosen months earlier.</p>
+  <h2>The labelling and triage procedure</h2>
+  <ol>
+    <li>Gather every USB stick and card in one place, including the ones in cameras, bags and other computers. The system only works if the census is complete.</li>
+    <li>Plug in one device at a time. Note its capacity and its actual contents in the index, and copy off anything that exists nowhere else before doing anything else to that device.</li>
+    <li>Assign the next free code (USB-04, CARD-02) and write it in the index with purpose, capacity and today's date.</li>
+    <li>Apply the physical label with the code and a two-or-three-word purpose. Keep the writing off the connector and off the gold contacts of a card.</li>
+    <li>Rename the volume to match: code plus purpose, short enough to read in a file-browser sidebar.</li>
+    <li>Decide whether a format is needed. Format only to change file system for a new device, or to clean a healthy card for a new purpose, in the reading device where possible, and confirm the index copy step is done first, because formatting erases everything.</li>
+    <li>Run the health test: copy a mix of small files and one large file to the device, then open several of them back. Note the result in the index.</li>
+    <li>Store the device in its case, in the one agreed place. A card without a case goes in a labelled small box, never loose in a bag with keys and coins.</li>
+  </ol>
+  <h2>Care rules that actually extend life</h2>
+  <p>Most care advice reduces to four habits. <strong>Eject, every time.</strong> SanDisk card manuals and formatting guides agree: always use the operating system's eject or Safely Remove Hardware step and wait for confirmation before pulling the device, because removal during a write can corrupt the file system, and for a camera, power the device off before removing its card. <strong>Touch the edges, not the contacts.</strong> Oils and dirt on gold contacts affect connection; if contacts look dirty, wipe gently with a clean, dry, lint-free cloth and use no liquids or abrasives. <strong>Store cased, cool and dry.</strong> Keep cards in a protective case away from extreme temperatures, direct sunlight and strong magnetic fields, as the card manuals specify. <strong>Format sparingly.</strong> Flash storage has a limited number of write cycles, so frequent full formats accelerate wear; quick format is sufficient for routine reuse of a healthy card, and simply deleting files is gentler still. Finally, retire on evidence, not age: files disappearing or corrupting, transfers becoming extremely slow, or the device randomly disconnecting are the documented signs of failing flash. A device showing any of them gets its contents copied off, its index line marked retired, and no new job, a five-dollar stick is never worth a lost afternoon of photographs.</p>
+  <h2>What success looks like</h2>
+  <p>Success is picking up any stick or card in the drawer and, without plugging it in, reading its code and purpose; plugging it in and seeing the same name on screen; and finding the same code in the index with a checked date and a health note. Any device that cannot pass all three checks goes back through the procedure, not back into the drawer.</p>
+  <h2>FAQ</h2>
+  <p>Should a bootable installer stick be labelled differently? Yes, give it its own code, mark it do-not-format in the index, and store it apart from working sticks. Installer media are the most commonly destroyed by an absent-minded reformat, precisely because they look like spare sticks.</p>
+  <p>Is writing on a card with marker safe? On the card body and label area, yes; keep marker off the contacts and, on full-size SD cards, away from the write-protect slide switch on the side. A tag or sticker is preferable when the writing surface is tiny.</p>
+  <p>How often should the index be re-checked? Whenever a device changes purpose, and otherwise about twice a year. The check is the procedure's step 7 test copy, ten minutes for a whole drawer, and the moment tired media are caught before they matter.</p>
+  <p><strong>Sources checked 22 October 2026:</strong> Kingston, Understanding file systems and drive formatting; Position Is Everything, How to format a USB flash drive or SD card using Windows 11; SanDisk Ultra SDXC manual (via Manuals.plus); Tom's Hardware forum, Drowning in storage media, how to label; iUSB, Useful tips on how to label and categorize your USB drives.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Data Management Basics, practical guides to everyday data organization. Content is general information only, not legal, tax, or professional advice.</p>
+      <p class="disclaimer">Disclaimer: The guides on this site are general information about file organization, backups, storage, and data management for households and small teams. They are not IT, legal, tax, or professional advice. Tools, plans, and prices change, and every setup is different, so test your backups, verify important steps before relying on them, and consult a qualified professional before acting on anything that puts important data at risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

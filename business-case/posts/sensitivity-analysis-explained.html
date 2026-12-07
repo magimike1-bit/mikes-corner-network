@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensitivity Analysis Explained Simply: Stress-Testing Your Business Case Numbers | How to Write a Business Case</title>
+<meta name="description" content="Sensitivity analysis in plain English: pick the assumptions that matter, move them one at a time, find the switching value where the decision flips, and show your approver the table.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Sensitivity analysis explained simply: stress-testing your business case numbers</h1>
+  <p class="meta">Financials &middot; 8 min read</p><figure class="post-figure">
+  <img class="post-image" src="../images/sensitivity-analysis-explained.jpg" alt="Three brass dials on a dark metal panel, each turned to a different setting" loading="lazy" width="1920" height="1280">
+  <figcaption>Change one assumption at a time and watch what the result does.</figcaption>
+</figure>
+
+
+
+  <p>Every business case rests on numbers nobody can guarantee: how much time a new tool
+ will save, how many people will use it, what it will really cost once implementation
+ is counted. Sensitivity analysis is the simple technique for dealing with that
+ honestly. It asks: if my key assumptions turn out to be wrong, does the case still
+ hold up, and how wrong do they have to be before it stops making sense?</p>
+
+  <h2>Sensitivity analysis in one sentence</h2>
+  <p>Sensitivity analysis means changing one assumption at a time, the benefit, a cost,
+ a volume, and re-running the result, to see which assumptions the decision actually
+ depends on. It is also called <em>what-if analysis</em>, and for a typical internal
+  business case it needs nothing more than a spreadsheet. HM Treasury's Green Book,
+  the UK government's appraisal guidance, describes it as a way of testing the
+  vulnerability of options to unavoidable future uncertainties, and treats it as a
+  standard part of appraising any proposal.</p>
+
+  <h2>Why a single base case is not enough</h2>
+  <p>Most business cases present one set of figures: the base case. The problem is that
+  a base case quietly presents estimates as facts. A benefit stated as a single number
+  tells the approver nothing about how much slack surrounds it. If the projected saving
+  can fall by half and the proposal still pays, that is a robust case. If a 10 percent
+  shortfall wipes out the entire margin, the approver deserves to know before they
+  commit, not after.</p>
+  <p>Sensitivity analysis converts a single fragile number into a range with a story:
+  here is the result if things go as expected, here it is if the main benefit is
+  20 percent smaller, and here is the exact point where the proposal stops being
+  worth doing. That is a much easier decision to say yes to. As University of Western
+  Australia professor David J. Pannell has put it, in comments quoted by
+  CFO.University, the technique is "easy to do, easy to understand, and easy to
+  communicate." The Green Book makes the companion point: avoid spurious accuracy,
+  and test your conclusions against the likely range of values your key variables
+  could actually take.</p>
+
+  <h2>The assumptions worth stressing (and the ones to leave alone)</h2>
+  <p>Do not stress-test everything, that produces a table nobody reads. Stress the
+ assumptions that are both <strong>uncertain</strong> and <strong>material</strong>:</p>
+  <ul>
+    <li><strong>The main benefit driver.</strong> Hours saved, extra capacity, error
+ reduction, expected demand or revenue, whatever carries the case. The Green Book
+ lists forecast revenues, demand, and prices as the classic variables that are both
+ inherently uncertain and fundamental to an appraisal.</li>
+    <li><strong>The largest cost.</strong> A licence fee, a contractor rate, an
+    implementation estimate. Big costs deserve a "what if it comes in higher" row.</li>
+    <li><strong>Adoption or usage.</strong> Benefits usually assume people actually use
+    the new thing. Test a lower adoption level explicitly.</li>
+  </ul>
+  <p>Leave fixed, contracted, or trivially small figures alone. A price you have in
+  writing from a supplier does not need a sensitivity row; a hoped-for time saving
+  does. Two or three stressed variables is enough for almost any internal proposal.</p>
+
+  <h2>How to run a simple sensitivity analysis</h2>
+  <ol>
+    <li><strong>Write down the base case</strong> in one place: each key assumption, the
+    result it produces, and the source or reasoning behind the number.</li>
+    <li><strong>Pick the two or three assumptions</strong> that are both uncertain and
+    material, using the list above.</li>
+    <li><strong>Choose plausible downside (and upside) moves</strong> for each one, typically 10, 20, and 40 percent, based on how shaky the estimate is, not on
+ round-number habit. A guess gets a wider range than a measured figure.</li>
+    <li><strong>Change one variable at a time</strong> and record the new result each
+    time. Everything else stays at the base-case value.</li>
+    <li><strong>Find the switching value</strong> for the most important variable (see
+    the next sections).</li>
+    <li><strong>Optionally, run one combined downside</strong>, the main benefit down
+ and the main cost up together, as a reality check.</li>
+    <li><strong>Write one sentence of interpretation</strong> under the table: what the
+    approver is being asked to believe, and how much room for error there is.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a non-technical approver can look at your
+ table and answer two questions without help, "which assumption does this decision
+ depend on most?" and "how badly can that assumption miss before the proposal stops
+ being worth it?" If they can, the analysis has done its job.</p>
+
+  <h2>A worked example with hypothetical numbers</h2>
+  <p>Imagine a proposal to automate a weekly reporting task. The figures below are a
+  <strong>hypothetical illustration</strong>, invented for this example, they are not
+ data from any real organisation. The base case: the automation is expected to save
+ time valued at $30,000 per year, and to cost $18,000 per year all-in, giving a net
+ benefit of $12,000 per year.</p>
+  <table>
+    <tr><th>Test (one change at a time)</th><th>Benefit</th><th>Cost</th><th>Net per year</th></tr>
+    <tr><td>Base case</td><td>$30,000</td><td>$18,000</td><td>$12,000</td></tr>
+    <tr><td>Benefit 10% lower</td><td>$27,000</td><td>$18,000</td><td>$9,000</td></tr>
+    <tr><td>Benefit 20% lower</td><td>$24,000</td><td>$18,000</td><td>$6,000</td></tr>
+    <tr><td>Benefit 40% lower</td><td>$18,000</td><td>$18,000</td><td>$0</td></tr>
+    <tr><td>Cost 10% higher</td><td>$30,000</td><td>$19,800</td><td>$10,200</td></tr>
+    <tr><td>Cost 25% higher</td><td>$30,000</td><td>$22,500</td><td>$7,500</td></tr>
+    <tr><td>Combined downside: benefit −20% and cost +25%</td><td>$24,000</td><td>$22,500</td><td>$1,500</td></tr>
+  </table>
+  <p>Read the table as a story. The case is far more sensitive to the benefit than to
+ the cost: costs can climb substantially before the case breaks, but the benefit
+ carries the decision. The combined downside still leaves the proposal ahead, but
+ only just, which tells the writer exactly where to spend effort: firm up the
+ time-saving estimate, because everything hangs on it.</p>
+
+  <h2>Switching values: where the decision flips</h2>
+  <p>The switching value is the most useful single number in the whole exercise. The
+  Green Book defines it as the point at which a variable has moved far enough to make
+  an option stop being worth undertaking: how far a benefit would have to fall, or a
+  cost rise, before the proposal breaks even.</p>
+  <p>In the worked example, the benefit switching value is a 40 percent fall: the
+  saving can miss its estimate by up to 40 percent before the net benefit reaches
+  zero. On the cost side, costs could rise by about 67 percent (from $18,000 to the
+  $30,000 break-even point) before the case fails. State both in the business case,
+  in plain words: "this proposal still pays if the time saving comes in up to
+  40 percent below estimate." An approver can judge whether that margin feels safe
+  far more easily than they can judge the raw estimate itself.</p>
+
+  <h2>Sensitivity is not scenario analysis</h2>
+  <p>The two techniques are often confused. Sensitivity analysis changes <em>one</em>
+ variable at a time, which is what isolates the assumption that matters. Scenario
+ analysis changes several variables together to describe a coherent future, a
+ "downside scenario" where demand is lower <em>and</em> costs are higher. The
+ combined-downside row in the example table is a small scenario, included as a
+ reality check after the one-at-a-time tests have identified what matters. Use
+ sensitivity first to find the load-bearing assumptions; use a scenario or two to
+ sanity-check the whole picture. Heavier techniques exist, simulation methods
+ that run thousands of randomised combinations, but they are rarely proportionate
+ for an internal proposal.</p>
+
+  <h2>What to do when the downside case fails</h2>
+  <p>A case that flips under a plausible downside is not an embarrassment to hide; it
+  is information. There are three honest responses:</p>
+  <ul>
+    <li><strong>Firm up the estimate.</strong> If the case depends on one shaky number,
+ get better evidence for that number, a short trial, a vendor reference, measured
+ data from a similar change, and narrow the range.</li>
+    <li><strong>Reshape the proposal.</strong> A pilot, a phased rollout, or a smaller
+    first step can cap the downside while the uncertain benefit is proven.</li>
+    <li><strong>Withdraw or defer.</strong> If a modest, plausible shortfall kills the
+ case and the estimate cannot be firmed up, the honest recommendation is not to
+ proceed yet. As study guides on the technique note, a highly sensitive plan calls
+ for more research, a safety margin, or a backup plan, sensitivity analysis has
+ done its job precisely when it stops a fragile proposal.</li>
+  </ul>
+  <p>What not to do: quietly shrink the tested range until the table looks comfortable.
+  An approver who later discovers a favourable range was chosen after the fact will
+  not trust the next case either.</p>
+
+  <h2>How to present the results to an approver</h2>
+  <p>Keep the presentation to three elements: the base case, the sensitivity table,
+ and one or two switching values stated in words. Put the full workings in an
+ appendix. Round the figures, "$24,000" persuades; "$24,137" makes a reader wonder
+ what else was invented. And label every illustration as an estimate with its range,
+ so the approver is approving a judgement with stated margins, not a false promise
+ of precision.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>How many variables should I test?</strong> Two or three: the main benefit
+  driver, the largest cost, and adoption or usage if the benefit depends on people
+  changing behaviour. More than that and the table stops being read.</p>
+  <p><strong>What percentages should I use?</strong> Match the range to the evidence.
+ A measured figure might merit ±10 percent; a judgement call merits ±20 to 40 percent.
+ If you cannot defend why a range is plausible, widen it.</p>
+  <p><strong>Does every business case need this?</strong> Any case whose numbers are
+  estimates benefits from at least a benefit-downside test and a switching value.
+  A case built entirely on fixed quoted prices may need only a line saying so.</p>
+
+  <p><em>All figures in the worked example are hypothetical illustrations created for
+  this guide. This article is general information about preparing business cases, not
+  financial advice for a specific decision.</em></p>
+
+  <p><a href="/posts/options-appraisal-do-nothing-do-minimum.html">Next: appraising your options, do-nothing vs do-minimum vs the full proposal &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business case for process automation: baseline first, full cost stack, honest payback | How to Write a Business Case</title>
+<meta name="description" content="An automation case stands on its baseline: measure volume, hours, cost, errors and cycle time first, price technology, training, support and change in full, refuse the cost-divided-by-labour shortcut, and claim benefits per completed outcome.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Business case for process automation: baseline the manual process first</h1>
+  <p class="meta">Appraisal &middot; Published October 19, 2026</p>
+
+  <p><strong>Disclaimer:</strong> This guide is general information about building a business case, not financial or management advice for a specific organisation. Every figure in the worked example is illustrative and labelled as such; a real case uses its own measured baseline.</p>
+  <p>Automation proposals fail in a predictable way: they arrive carrying the vendor's savings percentage and leave carrying the approver's doubts. The doubts are justified. A percentage claimed across someone else's customers says nothing about what one specific manual process costs today, in this team, at this volume, and without that number, there is nothing for the savings to be a percentage <em>of</em>. The credible published method for an automation case, set out in NetSuite's accounts-payable automation guidance, runs the other way: measure the current state first, price the whole change second, and let the return fall out of the comparison. This guide builds that structure: the baseline, the full cost stack, the benefit definition that survives scrutiny, and the screening test that decides which process deserves a case at all.</p>
+
+  <h2>The baseline: measure the manual process before pricing its replacement</h2>
+  <p>The baseline has five measurements, taken over a representative period, a normal month, not the quietest or the worst: <strong>volume</strong> (how many units of work the process completes), <strong>labour hours</strong> (touch time per unit, including chasing, checking, and correcting), <strong>cost per unit</strong> (hours at loaded rates, plus any per-unit external costs), <strong>error rate</strong> (units that come back, are corrected, or are paid wrong), and <strong>cycle time and late rate</strong> (how long a unit takes end to end, and how often it misses its deadline). Each figure gets a source and a date inside the case: time-tracking exports, a two-week sampling diary, the finance system's own reports. An approver who can see where the baseline came from stops arguing about the baseline, which frees the meeting to argue about the future instead, the argument the case actually needs to win.</p>
+  <p>Errors deserve their own line rather than a footnote, because they carry three costs at once: the rework hours, the direct losses (a missed early-payment discount, a duplicated payment, a penalty), and the audit exposure of a process whose trail lives in inboxes. The automation workflow itself, in the AP example, is a chain of named stages, capture the document electronically, extract its data, match it against orders and receipts, apply business rules to the approval, route only the exceptions to a human reviewer, schedule the payment, and record an audit trail for every transaction. Writing the current process in the same stage-by-stage form is what makes the before-and-after honestly comparable: the case can then say which stages disappear, which shrink, and which, exception handling, always, remain stubbornly human.</p>
+
+  <h2>The full cost stack, and the payback error to avoid</h2>
+  <table>
+    <tr><th>Cost line</th><th>What belongs in it</th><th>Commonly forgotten?</th></tr>
+    <tr><td>Technology</td><td>Licences or per-use fees, implementation and configuration, integration with the systems the process touches</td><td>Integration is the usual omission</td></tr>
+    <tr><td>People</td><td>Training time for every affected role, backfill while training happens, the process owner's time during rollout</td><td>Yes, routinely costed at zero</td></tr>
+    <tr><td>Run costs</td><td>Support contract, administration, exception handling at its real (reduced, not zero) volume, periodic rule and template maintenance</td><td>Exception handling is assumed away</td></tr>
+    <tr><td>Change costs</td><td>Parallel running during transition, the temporary productivity dip, communications and revised procedures</td><td>Almost always</td></tr>
+  </table>
+  <p>Against that stack, the case must refuse the shortcut that published ROI guidance names as the most common error in automation analysis: dividing the system cost by displaced labour cost and calling the quotient a payback period. The Wiss manufacturing-automation guide is specific about why it fails, the shortcut underestimates actual labour costs by 30 to 60% and misses quality, throughput, and downtime benefits entirely, so it is wrong in both directions at once, flattering the labour line while ignoring half the benefit. The honest calculation the guide's evidence supports: full cost stack against measured per-unit savings plus priced error reduction, which in the published deployment data it cites produces positive returns over one to three years with typical payback inside 12 to 18 months <em>when the case was built on accurate pre-implementation baselines</em>. That qualifier is the whole lesson. The same source reports the context approvers already sense. Deloitte's 2025 Smart Manufacturing Survey found 78% of manufacturing leaders allocating more than 20% of improvement budgets to automation initiatives, with process automation the top priority for 46%, which means the competition for the budget is other well-built cases, not scepticism about automation itself.</p>
+  <p>A compact worked example shows the shape, with invented figures: a process completes 2,000 units a month at a measured 12 minutes of touch time each, 400 hours, plus a 4% error rate costing a further measured 30 hours of rework. Automation priced in full (licences, implementation, training, support, and exception handling at a quarter of current volume) costs the equivalent of 140 hours a month all-in on an ongoing basis, plus a one-off implementation figure. The case's claim is then narrow and checkable: roughly 290 hours a month released, the error rate re-measured after rollout against the 4% baseline, and the one-off cost divided by the monthly net to give a payback in months that a reviewer can recompute from the page. Narrow and recomputable beats large and round, every time.</p>
+
+  <h2>Which process deserves the case: the screening test</h2>
+  <ol>
+    <li><strong>High frequency?</strong> The per-unit saving only matters multiplied by volume; a monthly process rarely pays back its implementation.</li>
+    <li><strong>Rules-based decisions?</strong> The automatable core is work where the correct action follows from stated rules, matching, routing, validating. Judgement-heavy steps become the exception queue, and the case must size that queue honestly.</li>
+    <li><strong>Measurable today?</strong> If volume, time, and errors cannot be baselined, the case cannot be written yet, the first project is instrumentation, not automation.</li>
+    <li><strong>Handoffs and waiting?</strong> Much of automation's value is removing idle time between steps, instant routing, pre-filled forms, validation at entry rather than correction at exit, so processes that mostly <em>wait</em> gain cycle time even where touch time barely moves.</li>
+  </ol>
+  <p>Approvals, evidence collection, onboarding, invoice routing, background checks, contract approvals, and enrolments are the recurring shapes that pass this screen, because each combines volume, rules, and handoffs. The benefit definition that survives the benefits-realisation review is the same one the screening implies: count completed outcomes, units finished correctly, end to end, not tasks touched by the software. A process whose steps are automated while a human still shepherds every unit has digitised its paperwork, not automated its work, and a case that claims the second while buying the first will be found out at the first benefits review.</p>
+
+  <h2>Rollout and the ask</h2>
+  <p>Close the case the way the method prescribes: a phased rollout (one team, one document type, one region first), the success metrics named in advance and tied to the baseline figures, cost per completed unit, error rate, cycle time, a change-management plan, and a review date at which the baseline is re-measured and the promised numbers are checked in public. That closing structure converts the approver's risk: they are not betting the budget on a vendor's percentage, they are funding a measured experiment with a pre-agreed verdict. Cases built that way get approved, and, not coincidentally, they are also the ones whose benefits survive being measured.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>What is the single most important number in an automation case?</strong> The measured current cost per completed unit of work, with its source and date. Every saving in the case is that number, changed, if it is guessed, everything downstream is guessed.</p>
+  <p><strong>Can the case claim all the released hours as savings?</strong> Only if the hours are genuinely removed (a post, overtime, a contractor) or verifiably redeployed to work that needed doing. The defensible claim is hours released and error costs avoided, each stated separately.</p>
+  <p><strong>What payback period should the case promise?</strong> The one its own arithmetic produces. Published deployment experience cited in ROI guidance puts typical payback at 12 to 18 months for cases built on accurate baselines, a case promising dramatically faster returns should expect to be asked which cost line it omitted.</p>
+  <p><strong>Sources checked 19 October 2026:</strong> NetSuite, Make the Business Case for AP Automation; Wiss, Manufacturing Automation ROI: Financial Justification Guide (reporting Deloitte's 2025 Smart Manufacturing Survey); StackGo, 9 Benefits of Business Process Automation.</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

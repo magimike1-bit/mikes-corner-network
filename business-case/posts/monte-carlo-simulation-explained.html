@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monte Carlo Simulation in a Business Case: From One Forecast to a Range | How to Write a Business Case</title>
+<meta name="description" content="Monte Carlo simulation explained for business cases: simulate the model you already have, read percentiles as decision lines, set contingency from a stated confidence level, and know when sensitivity analysis is enough.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Monte Carlo simulation in a business case: turning one forecast into a range you can defend</h1>
+  <p class="meta">Techniques &middot; Published October 28, 2026</p>
+
+  <p><strong>Disclaimer:</strong> This guide is general information about building a business case, not financial advice for a specific organisation. Worked figures in a real case come from the organisation's own model and data.</p>
+
+  <p>The most precise-looking number in the room is usually the least honest one. A business case that announces a single net present value, or a single project cost, has quietly assumed that demand, prices, and delivery all land exactly on forecast, and everyone reading it knows they will not. Monte Carlo simulation is the standard repair: instead of one forecast, the model runs many trial outcomes with random inputs and reports the spread. This guide treats it as a business-case technique, not a coding exercise: what it does to the model you already have, the procedure for running it proportionately, and, the part most explainers skip, how an approver should read the output and turn it into a decision.</p>
+
+  <h2>What the simulation actually does</h2>
+  <p>The mechanics are plain. You keep your existing cost-benefit model, but the inputs you are genuinely unsure about, sales volume, a key cost, the delivery date's effect on benefits, stop being fixed numbers. Each becomes a probability distribution: a statement of which values are more likely and which are less. Each run of the simulation draws a random value from every distribution, calculates the result, and repeats the process many times. What comes out is not a number but a spread of outcomes: the average result, the most likely range, and the chances of a bad outcome, such as a cash shortfall or the project losing money.</p>
+  <p>That spread is the point. Two projects can show the same average profit while one has a much wider range of results than the other, and a decision-maker who needs predictable cash flow may rationally choose the steadier one. A single-point case cannot even express that difference. The method sits inside a recognised appraisal category: New Zealand Treasury guidance describes quantitative risk analysis as an evidence-based modelling technique that gives risks numerical values from quantifiable data, considers it superior to relying on optimism-bias adjustments or flat contingencies, and treats Monte Carlo analysis as one of its forms, one that also allows for known correlations between variables, which one-at-a-time methods cannot.</p>
+
+  <h2>How it differs from the sensitivity analysis you may already have</h2>
+  <table>
+    <tr><th></th><th>Sensitivity analysis</th><th>Monte Carlo simulation</th></tr>
+    <tr><td>What moves</td><td>One input at a time</td><td>Many inputs at once, drawn randomly across many trials</td></tr>
+    <tr><td>Question it answers</td><td>Which inputs drive the result most?</td><td>How likely is each outcome, including the bad ones?</td></tr>
+    <tr><td>Correlations</td><td>Not captured, variables move alone</td><td>Known correlations between variables can be built in</td></tr>
+    <tr><td>Output</td><td>A ranking of drivers and switching values</td><td>A distribution: average, likely range, probability of loss or overrun</td></tr>
+    <tr><td>Cost to produce</td><td>Low, an afternoon on the existing model</td><td>Higher, distributions must be argued for, and interpretation takes care</td></tr>
+  </table>
+  <p>The two are complements, not rivals. Sensitivity analysis tells you which assumptions deserve scrutiny; the simulation tells you what those assumptions do to the decision when they move together, as they will in reality.</p>
+
+  <h2>The procedure: simulate a case you already have</h2>
+  <p>This is a decision guide with a genuine procedure at its core, so the steps below are the working method. Steps 1 to 3 are judgement; the software only enters at step 4.</p>
+  <ol>
+    <li><strong>Finish the ordinary case first.</strong> Build the deterministic model, single estimates, a stated NPV or payback, and make it as good as it can be. A simulation of a broken model produces a precise-looking distribution of nonsense.</li>
+    <li><strong>Run sensitivity analysis and keep only the drivers.</strong> Identify the handful of inputs that actually move the result. Simulate those, typically three to five, and leave stable inputs fixed. Every extra distribution is another assumption to defend.</li>
+    <li><strong>Give each chosen input a range, not a story.</strong> Where you know a minimum, a most likely value, and a maximum, a triangular distribution expresses exactly that and nothing more. Wider ranges are more honest than narrow ones; the output is only ever as good as the input ranges and distributions chosen.</li>
+    <li><strong>State the decision thresholds before you run it.</strong> Agree in advance what output changes the decision: for example, the maximum acceptable probability of a negative NPV, or the cost percentile the budget must cover. Thresholds set after seeing results are decoration.</li>
+    <li><strong>Run enough trials.</strong> A handful of scenarios proves nothing; simulations are commonly re-run at a large number of rounds, 10,000 scenarios is a typical scale, before the shape of the distribution is stable enough to quote.</li>
+    <li><strong>Record the distributions and their evidence in the case.</strong> Each range needs its basis, past project data, supplier quotes, published benchmarks, written next to it, so a reviewer can challenge the inputs rather than the arithmetic.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a reviewer can take any figure in the simulation section, find the distribution and evidence behind it in the document, and state the pre-agreed threshold it is being judged against. If the section reports a beautiful curve but nobody can say what result would have changed the recommendation, the simulation was performed, not used.</p>
+
+  <h2>Reading the output: percentiles are decision lines</h2>
+  <p>Three readings do most of the work in an approval meeting. The <strong>probability of a bad outcome</strong>, the share of runs in which NPV is negative, or the budget is exceeded, is compared directly against the threshold agreed at step 4. The <strong>percentile cost</strong> replaces the flat-percentage contingency: budgeting at, say, the 80th percentile of simulated cost means accepting a stated one-in-five chance of overrun, openly, instead of hiding the same judgement inside an unexplained uplift. And the <strong>width of the spread</strong> compares options: between two options with similar averages, the narrower distribution is the safer claim on the organisation's cash. Single-point probability analysis, multiplying a risk's probability by its consequence to get an expected value, remains useful for individual register risks, but it does not account for variability in outcomes, especially at the extremes, which is precisely the territory the simulation covers.</p>
+
+  <h2>When Monte Carlo is the wrong tool</h2>
+  <p>Proportionality cuts both ways. Treasury guidance places the technique where it belongs: investment proposals with several key variables carrying significant uncertainties, correlated uncertainties, or both, or where simpler approaches cannot describe the variation in net benefits between options well enough. Outside that territory, decline politely. If one input dominates and the rest are stable, sensitivity analysis answers the real question faster. If the ranges themselves are guesses with no data or experience behind them, the simulation manufactures confidence rather than measuring risk, narrow the uncertainty first, or present honest scenarios instead. And note the guidance's own caution: you may need expert advice to develop the model and interpret the results, which is a real cost line for a small case. A simulation that costs more to build and defend than the decision is worth has failed the same test as any other overhead.</p>
+
+  <h2>The decision checklist</h2>
+  <ul>
+    <li>The deterministic case stands on its own before any simulation begins.</li>
+    <li>Only the sensitivity-proven drivers are simulated; every distribution carries its evidence.</li>
+    <li>Decision thresholds, loss probability, budget percentile, were agreed before the run.</li>
+    <li>The recommendation quotes the spread and the bad-outcome probability, not just the average.</li>
+    <li>Contingency, if any, is a named percentile, not a flat percentage.</li>
+    <li>The case states why simulation was proportionate here, or why sensitivity analysis was enough.</li>
+  </ul>
+  <p>A case built this way does not promise the future. It does something an approver can actually use: it shows how wrong the forecast can be, how often, and what was agreed to do about it before the money moved.</p>
+
+  <p><strong>Sources checked 28 October 2026:</strong> Fiveable, Monte Carlo Simulation (Intro to Business); The Treasury New Zealand, Techniques to Quantify Risk and Uncertainty (Better Business Cases guidance); Towards Data Science, Intro to Monte Carlo Simulations Using Business Examples.</p>
+
+  <p>, Sterling Cole, Money Writer. Earning Desk</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

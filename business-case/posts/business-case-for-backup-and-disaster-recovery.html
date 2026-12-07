@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business case for backup and disaster recovery: price your own downtime, not an industry's | How to Write a Business Case</title>
+<meta name="description" content="How to cost disaster recovery honestly: build the downtime figure from your own revenue, payroll and recovery targets (RTO/RPO), compare DIY, managed and hybrid routes, and refuse borrowed per-minute statistics.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Business case for backup and disaster recovery: price your own downtime, not an industry's</h1>
+  <p class="meta">Appraisal &middot; 9 min read &middot; Published October 21, 2026</p>
+  <p><strong>Disclaimer:</strong> This guide is general information about building a business case, not financial or management advice for a specific organisation. Every figure in the worked example is illustrative and labelled as such; a real case uses its own measured baseline.</p>
+
+  <p>Disaster-recovery cases open with a frightening statistic, and the statistic is always somebody else's company. The published spread proves the point: small-business downtime is quoted at <strong>$137 to $427 per minute</strong> in one widely cited study, at $50,000 to $100,000 per hour in another, and at up to $150,000 per hour in a third. These are not measurements of your firm. The credible case works the other way: a short formula, your revenue, your payroll, your chosen recovery targets, and a number an approver can interrogate line by line, because every input came from their own building.</p>
+  <h2>Set the two targets before pricing anything</h2>
+  <p>Two definitions govern the whole spend. <strong>RTO, recovery time objective</strong>, is the maximum time the business tolerates to restore systems after an incident. <strong>RPO, recovery point objective</strong>, is the maximum data loss tolerated, expressed in time: an RPO of one hour means backups at least hourly. These are business decisions, not IT preferences: the survey data behind the per-minute figures found <strong>71% of SMB IT departments require recovery within 24 hours</strong>, a defensible starting RTO for many small firms, and a far cheaper target than the four-hour figure a vendor will happily sell you. Write the targets down first; every option is then judged against them instead of against a feature list.</p>
+  <h2>Build your downtime number</h2>
+  <p>The standard formula is deliberately simple: <strong>average revenue per hour x percentage of revenue affected x hours of downtime per year</strong>. Its published worked example, $10,000 per hour, 50% affected, 10 hours a year, produces $50,000, and yours will be smaller or larger for your own reasons, which is precisely the point. Add two honest components the formula omits: idle payroll during the outage (staff you pay while systems are down), and the one-off recovery costs of the incident itself. IDC's figures, cited in the Carbonite study, put a single small-business downtime event at <strong>$82,200 to $256,000</strong> all-in, use that as a sanity ceiling for your estimate, not as the estimate. A worked example in the TechTarget method shows the full shape: $6,440 per hour across 12 hours plus two $9,000 data events gives an expected annual loss of $95,280, against which a recovery spend can be compared rationally.</p>
+  <h2>Three routes, priced like-for-like</h2>
+  <table><thead><tr><th>Route</th><th>Annual cost (10 users, sourced guide)</th><th>What you still own</th></tr></thead><tbody>
+  <tr><td>DIY</td><td>$1,000 to $2,000, hardware plus cloud subscriptions</td><td>Setup, monitoring, restore testing, and the incident itself, at 2 a.m., personally</td></tr>
+  <tr><td>Hybrid</td><td>$1,500 to $3,500, your hardware, managed monitoring</td><td>The hardware lifecycle; the provider watches and verifies restores quarterly</td></tr>
+  <tr><td>Managed (MSP)</td><td>$2,000 to $5,000, monitoring, automated testing, incident response, 24/7 support</td><td>Choosing the provider, and verifying their test reports</td></tr>
+  </tbody></table>
+  <p>The table's third column is the case. DIY's price is real but incomplete: it excludes the staff hours for monitoring and testing, which are also the first duties skipped in a busy month, and an untested backup is a hope, not a recovery plan. The guide behind these figures states the decision rule plainly: the managed route makes sense when <strong>one failed recovery costs more than the annual fee</strong>, which it says holds for most businesses above $500,000 in revenue. Below that line, DIY with disciplined testing is defensible; above it, you are not buying software, you are buying the certainty that someone tests your restores while you sleep.</p>
+  <h2>The decision rule</h2>
+  <p>Approve the cheapest route that <em>demonstrably</em> meets your written RTO and RPO, demonstrably meaning a timed, successful test restore witnessed within the last quarter, attached to the case as evidence. Then write the re-test into the approval: quarterly restore tests, reported in one line, with two consecutive failures escalating the route (DIY to hybrid, hybrid to managed) automatically. That clause is what separates a resilience case from an insurance purchase nobody examines until the fire: the approval buys a verified capability and a standing obligation to keep verifying it, and the first annual review compares the year's incident log against the downtime model you built, replacing borrowed statistics with your own, permanently.</p>
+  <h2>Writing the ask so it survives the meeting</h2>
+  <p>Lead with the targets, not the threat. The first page states the RTO and RPO the business is being asked to adopt, in plain language, "systems back within a day; no more than an hour of work lost", because an approver who has agreed the targets has already agreed the shape of the spend. Follow with your own downtime arithmetic, every input visible: revenue per hour from your accounts, the affected percentage argued from how your operation actually stops, the payroll that idles, and the incident history you can document. Then the three routes priced like-for-like, with the third column, what the organisation still owns under each route, filled in as honestly as the prices, because that column is where the cheap option usually stops being cheap. Close with the evidence clause: the last test restore, timed and dated, and the quarterly re-test written into the approval itself, with automatic escalation of route after two consecutive failures. A board that approves targets, arithmetic and a testing obligation has not bought a product; it has adopted a standard, and standards are much harder for next year's budget round to quietly delete than a subscription line is.</p>
+  <p>One final discipline applies to every version of this case: keep the model, the inputs and the decision in one file, dated. Cases fail organisations less often at the approval meeting than two years later, when nobody can reconstruct why the number was believed. A dated model turns that future argument into a lookup.</p>
+  <h2>FAQ</h2>
+  <p><strong>Can we quote the $427-per-minute figure to the board?</strong> Only as an attributed industry figure with its source and year, and expect the follow-up question you cannot answer: "is that us?" Lead with your own formula result.</p>
+  <p><strong>Is cloud backup alone a disaster-recovery plan?</strong> No. Backup is the data; recovery is the restored, working system inside the RTO. The case funds both, or it funds a library of files nobody can run the business from in time.</p>
+  <p><strong>How often should restores be tested?</strong> Quarterly is the cadence managed guides build in, and it is the cadence the decision rule above assumes. An annual test leaves three quarters in which the plan can silently rot.</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

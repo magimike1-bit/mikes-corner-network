@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Case for Cybersecurity Investment: Costing a Benefit That Is a Loss Avoided | How to Write a Business Case</title>
+<meta name="description" content="How to write the cybersecurity business case without borrowed breach statistics: build the cost of one incident from your own figures, work occurrence as a range, calculate expected loss and ROSI at each level, and state the break-even rate.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Business case for cybersecurity investment: costing a benefit that is a loss avoided</h1>
+  <p class="meta">Risks &middot; Published October 17, 2026</p>
+
+  <p>A cybersecurity business case has an awkward benefit: nothing happening. No revenue arrives, no cost line disappears; the return is a loss that does not occur, or occurs less often, or costs less when it does. That makes the genre vulnerable to a particular kind of dishonesty, borrowed numbers. A global average breach cost describes organisations of every size and sector; it says almost nothing about what one incident would cost a specific organisation, and a return percentage built on it can be made to say almost anything. This guide builds the case the defensible way: from the organisation&#x27;s own incident costs, with the frequency expressed as a range rather than a single guess, and with the break-even point stated in terms an approver can actually judge. No industry breach statistic is used anywhere in it, deliberately.</p>
+
+  <h2>The benefit is something not happening</h2>
+  <p>The standard calculation for this kind of case is return on security investment, or ROSI, which measures value through losses avoided and risk reduced rather than revenue generated. It rests on annualised loss expectancy: ALE equals single loss expectancy multiplied by the annualised rate of occurrence. The single loss expectancy is the total cost if one incident occurs; the rate of occurrence is the estimated probability of it happening within a year. ROSI then compares the expected loss a control avoids against the control&#x27;s cost: ROSI equals the risk exposure multiplied by the mitigation percentage, minus the cost of the control, all divided by the cost of the control. Each of those three inputs, one incident&#x27;s cost, its frequency, and how much the control reduces it, is an estimate, and the quality of the case is the quality of those estimates. The sections below take them in order.</p>
+
+  <h2>Build the cost of one incident from your own numbers</h2>
+  <p>The single loss expectancy should be assembled from components the organisation can price from its own operations, not imported from a survey. The components of one incident typically include: emergency response, whether internal overtime or external help; system rebuilding and data recovery; lost revenue or lost productive output during downtime, priced at the organisation&#x27;s own daily rate for its own critical process; legal counsel and the cost of notifying affected parties; increased insurance premiums in following years; and customer attrition where there is a basis for estimating it. Finance can price most of these without any security expertise: downtime is days multiplied by the daily contribution of the affected process, recovery is the quoted or rostered cost of the people who would do it. Where a component genuinely cannot be estimated, list it as unpriced rather than borrowing a figure for it, an approver can weigh a named gap, but cannot weigh a number dressed up as local knowledge that is actually a global average.</p>
+
+  <h2>How often? Work in ranges, not a single guess</h2>
+  <p>Frequency is the softest input, and a single-point frequency is where these cases quietly become fiction. Two disciplines help. First, express the rate of occurrence as a low, central, and high estimate, each with its basis stated, the organisation&#x27;s own incident history first, then near-misses and detected attempts, then any sector information, in that order of trust. Second, treat the mitigation percentage with the same suspicion: accurately estimating how much a control reduces risk is the acknowledged weak point of the method, and figures supplied by the control&#x27;s vendor should be treated as optimistic starting points, not as inputs. A fuller quantification approach, FAIR, makes the same point structurally: it expresses risk as loss event frequency multiplied by loss magnitude, and because every input is a range, mature analyses report a distribution of outcomes rather than a single number. A small case does not need that machinery, but it should copy the habit, a range with stated bases beats a point estimate with none.</p>
+
+  <h2>A worked expected-loss calculation (hypothetical)</h2>
+  <p>Every figure in this example is invented to show the method. An organisation prices one serious incident from its own components: downtime of two days at 6,000 a day in lost contribution, 12,000; response and recovery help, 18,000; system and data rebuild, 9,000; notification and legal, 6,000. The single loss expectancy is 45,000. Occurrence is estimated as a range, low 0.1, central 0.2, high 0.4 incidents a year, giving an annualised loss expectancy of 4,500, 9,000, or 18,000 respectively. A proposed control costs 7,500 a year and is assumed, cautiously, to halve the expected loss, a mitigation of 50 percent. The avoided expected loss is therefore 2,250 at the low rate, 4,500 centrally, and 9,000 at the high rate, and ROSI is minus 70 percent, minus 40 percent, or plus 20 percent depending on which frequency is believed.</p>
+  <table>
+    <tr><th>Occurrence per year (illustrative)</th><th>ALE at SLE 45,000</th><th>Avoided at 50% mitigation</th><th>ROSI on a 7,500 control</th></tr>
+    <tr><td>Low: 0.1</td><td>4,500</td><td>2,250</td><td>-70%</td></tr>
+    <tr><td>Central: 0.2</td><td>9,000</td><td>4,500</td><td>-40%</td></tr>
+    <tr><td>High: 0.4</td><td>18,000</td><td>9,000</td><td>+20%</td></tr>
+  </table>
+  <p>Read honestly, that table does not say the control is a bad investment. It says the decision depends on a judgement about frequency that no spreadsheet can make, which is exactly the information an approver needs, presented in a form that invites the right argument instead of suppressing it.</p>
+
+  <h2>The break-even question an approver can actually judge</h2>
+  <p>Convert the range into one question. At a mitigation of 50 percent, the control breaks even when the avoided loss equals its 7,500 cost, which requires an annualised loss expectancy of 15,000, which at a single-loss figure of 45,000 means an occurrence rate of about 0.33, roughly one incident of this size every three years. The case can then be decided on a sentence: is an incident of this cost at least once in three years a credible planning assumption for this organisation, given its own history and exposure? That is a judgement senior people are equipped to make, argue about, and own. The same break-even discipline exposes weak cases in both directions: a control that only pays at an occurrence rate nobody believes should be cut or rescoped, and a control that pays even at the low estimate should not be held up by arguments about the central one. After approval, the case also needs its evidence loop: track incident numbers, detection and response times, and insurance premium movements, since a measurable premium reduction is third-party evidence that the risk position actually improved.</p>
+
+  <h2>What to keep out of the number</h2>
+  <p>Some real benefits do not belong inside the ROSI figure. A compliance duty is not a return: if a control is required, the case is about the cheapest compliant way to meet the duty, and folding the duty into an expected-loss calculation double-counts it. Insurance effects overlap the same way, premium changes belong in the tracking evidence, not added to avoided loss that already assumes incidents still happen at a reduced rate. And enabling value, a control that lets the organisation take on work, customers, or certifications it otherwise could not, is a benefit of a different kind, argued on its own evidence. The honest structure is two-part: the monetised expected-loss calculation, presented as a range with its break-even, and beside it a short list of unmonetised factors, labelled unmonetised. Approvers distrust a single miraculous percentage; a range, a break-even question, and a clearly separated list of judgement factors is a case that can survive the room.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Why not use the widely reported average cost of a breach?</strong> Because an average across organisations of all sizes and sectors is not an estimate of what an incident would cost one specific organisation. Building the single-loss figure from the organisation&#x27;s own downtime rate, recovery costs, and obligations produces a smaller, less dramatic, and far more defensible number, and the approver can challenge each component, which is the point.</p>
+  <p><strong>What if the organisation has never had an incident?</strong> Then the frequency range rests on near-misses, detected attempts, insurer and auditor findings, and exposure, and the case should say so, widen the range, and lean harder on the break-even question. Zero history does not mean zero frequency; it means the estimate is a judgement, and it should be presented as one.</p>
+  <p><strong>Does a negative ROSI settle the matter?</strong> No. A negative figure at every credible frequency is a strong argument against that control at that price. A figure that is negative centrally but positive at a frequency the approver judges credible is a risk decision, not an arithmetic one, the case should frame it that way, with the unmonetised factors listed separately, rather than adjusting the inputs until the percentage turns positive.</p>
+
+  <p><em>General information only, not business, legal, financial, or security advice. Assess any real security investment against your own organisation&#x27;s risks, obligations, and figures, with qualified advice where the sums warrant it.</em></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

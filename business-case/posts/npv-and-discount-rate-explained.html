@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPV and Discount Rate Explained Simply: What the Number Actually Decides | How to Write a Business Case</title>
+<meta name="description" content="NPV and the discount rate in a business case: the formula in plain words, one hypothetical project calculated at two rates so the decision flips, where the rate comes from, and the real-vs-nominal rule.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>NPV and discount rate explained simply: what the number actually decides</h1>
+  <p class="meta">Numbers &middot; Published October 16, 2026</p><figure class="post-figure">
+  <img class="post-image" src="../images/npv-and-discount-rate-explained.jpg" alt="Brass hourglass and a blank folder on a dark boardroom table at night, city lights behind" loading="lazy" width="1920" height="1280">
+  <figcaption>Time is the input NPV prices: later money counts for less than money today.</figcaption>
+</figure>
+
+
+  <p>Net present value, usually shortened to NPV, is the calculation approvers reach for when a proposal lasts long enough that timing matters. Its question is precise: after translating every future cost and benefit into today&#x27;s terms, does this proposal create more value than it consumes? A positive answer is expressed as a positive NPV. A negative NPV means the proposal falls short of the return the organisation requires, even if the undiscounted totals look comfortable.</p>
+  <p>That translation into today&#x27;s terms is done by the discount rate, and the discount rate is where most NPV arguments are really decided. This guide states the formula in plain words, works one hypothetical project all the way through at two different discount rates so the decision can be seen flipping, explains where a defensible rate comes from, and sets out the consistency rule that prevents the most common NPV error. All example figures are invented to show the arithmetic; they are not a real proposal.</p>
+
+  <h2>What NPV is actually asking</h2>
+  <p>NPV is the difference between the present value of cash inflows and the present value of cash outflows over a period. It is used in capital budgeting and investment planning to judge whether a project is worthwhile. The underlying idea is the time value of money: money available today can be used today, so a unit promised in four years is not worth a full unit now. Discounting is the adjustment that expresses those later amounts in present-value terms so that costs and benefits arriving at different times can be compared on a consistent basis.</p>
+  <p>Two consequences follow. First, NPV is a value statement, not a cash statement: a project can be cash-positive in every later year and still show a negative NPV, because the return arrives too late to beat the required rate. Second, NPV depends entirely on two inputs the writer controls, the forecast flows and the chosen rate, so an honest case shows both, rather than presenting the single resulting number as if it were measured rather than calculated.</p>
+
+  <h2>The formula in plain words</h2>
+  <p>For each future period, divide that period&#x27;s net cash flow by (1 + r) raised to the power of the period number, where r is the discount rate. Add those present values together, then subtract the initial investment. The initial outlay, made today, is not itself discounted: no time has elapsed for it. In symbols, NPV is the sum over periods t of CFt divided by (1 + r)^t, with the time-zero flow included at its full value.</p>
+  <p>The discount factor for a year is 1 divided by (1 + r)^t. At 8 percent, a unit arriving in year four is multiplied by about 0.735, so it counts as roughly seventy-three and a half cents in today&#x27;s terms. The further away a flow sits, and the higher the rate, the smaller its present value becomes. That single mechanic explains nearly everything else in this guide, including why long, back-loaded proposals are so sensitive to the rate an approver accepts.</p>
+
+  <h2>One project, two discount rates (hypothetical worked example)</h2>
+  <p>Consider a hypothetical proposal, invented for this guide: an initial outlay of 80,000 today, followed by net cash inflows of 20,000 in year one, 25,000 in year two, and 30,000 in each of years three and four. Undiscounted, the inflows total 105,000 against the 80,000 outlay, a surplus of 25,000 that looks decisive. Now discount the same flows two ways.</p>
+  <table>
+    <tr><th>Year</th><th>Net flow</th><th>Present value at 8%</th><th>Present value at 12%</th></tr>
+    <tr><td>0</td><td>-80,000</td><td>-80,000.00</td><td>-80,000.00</td></tr>
+    <tr><td>1</td><td>20,000</td><td>18,518.52</td><td>17,857.14</td></tr>
+    <tr><td>2</td><td>25,000</td><td>21,433.47</td><td>19,929.85</td></tr>
+    <tr><td>3</td><td>30,000</td><td>23,814.97</td><td>21,353.41</td></tr>
+    <tr><td>4</td><td>30,000</td><td>22,050.90</td><td>19,065.54</td></tr>
+    <tr><td><strong>NPV</strong></td><td><strong>+25,000 undiscounted</strong></td><td><strong>+5,817.85</strong></td><td><strong>-1,794.06</strong></td></tr>
+  </table>
+  <p>Nothing about the project changed between the two columns. The flows, the timing, and the outlay are identical. Only the required return changed, and with it the verdict: at 8 percent the project beats its hurdle and creates value in today&#x27;s terms; at 12 percent it falls short. The rate at which NPV crosses zero for a project is its internal rate of return, a useful label, but not a substitute for stating the rate the organisation actually requires. A case that reports NPV at only one rate, chosen by the writer, hides the most contestable judgement in the whole document inside a single authoritative-looking number.</p>
+
+  <h2>Where the discount rate comes from</h2>
+  <p>A discount rate is not picked to make the answer attractive. In a commercial case it normally represents the organisation&#x27;s required return, its hurdle rate, often related to its cost of capital, and the case should name that source explicitly: the finance policy, the hurdle set for this class of investment, or the return available from the realistic alternative use of the money. If the organisation has a standard rate, use it and cite it. If it does not, state the rate chosen, state why, and show the sensitivity table so the approver can apply a different rate without rebuilding the model.</p>
+  <p>Public-sector appraisal shows the prescribed end of this spectrum. In UK government appraisal under the Green Book, costs and benefits are discounted at the Social Time Preference Rate, set at 3.5 percent in real terms for the first thirty years of a proposal, then 3.0 percent for years thirty-one to seventy-five, and 2.5 percent thereafter. A private case will rarely use those values, but it should copy the discipline behind them: one published rate, applied consistently to every option, with the basis open to inspection rather than negotiated project by project.</p>
+
+  <h2>Real or nominal: keep the flows and the rate consistent</h2>
+  <p>Discounting is distinct from adjusting for inflation, and mixing the two is the most common technical error in case NPVs. A real rate is applied to flows expressed in real terms, that is, with general inflation already removed. A nominal rate is applied to flows that include expected inflation. Discount nominal, inflation-inclusive flows at a lower real rate and the present values come out overstated; discount real flows at a nominal rate and a sound project can be made to look worthless. The repair is simple and belongs on the page: label every flow as real or nominal, label the rate the same way, and confirm the two labels match before any NPV is quoted.</p>
+
+  <h2>A decision framework for the page</h2>
+  <p>Use this sequence. First, list net flows by period, with running costs inside the flows, never beside them. Second, name the discount rate and its source in one sentence an approver can challenge. Third, calculate NPV at that rate and show the present-value table, not just the total. Fourth, recalculate at one higher and, where it is informative, one lower rate, and state whether the verdict changes, the worked example above is the template. Fifth, confirm the real-or-nominal labels match between flows and rate. A case that does those five things has not proved its forecast right; no calculation can do that. It has made the judgement inside the number visible, which is what an approver is actually being asked to accept.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Does a positive NPV guarantee a project will succeed?</strong> No. NPV is calculated from forecast flows. A positive NPV means the proposal beats the required rate if the forecasts hold. It says nothing about whether the forecasts themselves are sound, which is why the assumptions behind the flows still need their own scrutiny.</p>
+  <p><strong>Why not just use the lowest defensible discount rate?</strong> Because the rate represents a real requirement: the return the organisation needs, or could obtain elsewhere. Choosing a low rate to clear the hurdle does not change the underlying economics; it only hides the shortfall until the results arrive.</p>
+  <p><strong>When is NPV overkill?</strong> For small, short, reversible decisions, a cancellable subscription, a pilot measured in months, simple payback and ROI, stated net and with their periods named, usually give an approver everything material. NPV earns its place when the commitment is large, the horizon is long, or competing options have differently shaped flows.</p>
+
+  <p><em>General information only, not business or financial advice. Use your own organisation&#x27;s prescribed discount rate and appraisal policies where they exist.</em></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

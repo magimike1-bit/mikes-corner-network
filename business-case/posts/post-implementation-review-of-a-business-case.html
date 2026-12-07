@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Implementation Review of a Business Case | How to Write a Business Case</title>
+<meta name="description" content="How to run a post-implementation review against the original business case: a forecast-vs-actual table with the arithmetic shown, variance explained by cause, and a lessons log that improves the next case.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">How to Write a Business Case</a>
+    <p class="tagline">Practical guides for getting projects approved</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Post-implementation review of a business case</h1>
+  <p class="meta">Appraisal &middot; 9 min read</p>
+
+  <p>A business case is a forecast dressed as an argument: it predicts costs,
+ running costs and benefits, and the approval is given on the strength of those
+ predictions. A post-implementation review (PIR) is where the forecast gets
+ marked. Practitioner guidance from HRA Consulting puts the PIR's questions
+ plainly: how good was the original business case, are running costs as
+ predicted, and, for a system, do the users actually like it? This guide runs
+ the review at the scale of an ordinary internal business case: one table that
+ puts forecast and actual side by side, variances explained by cause, and a
+ lessons log written so the next case starts smarter.</p>
+
+  <h2>PIR, lessons-learnt review, benefits review: three different questions</h2>
+  <p>The terms are often used interchangeably, and the confusion wastes the
+ exercise. HRA Consulting separates them by timing and subject: a lessons-learnt
+ review examines how well the project was done, and works best at the end of
+ each project stage; a post-implementation review is conducted after the project
+ has finished, usually after the project team has disbanded, and examines the
+ case itself, whether the benefits claimed are being achieved and whether
+ running costs match the prediction. A benefits review is narrower still: it
+ tracks one or more named benefits against their realisation plan.</p>
+  <p>This article is about the second one. Its subject is not the project team's
+ performance. PM-Partners' guidance is explicit that a PIR is not about
+ assessing the project manager or the team; the objective is organisational
+ learning. The subject is the document: were its numbers honest, complete and
+ well-judged? That framing matters, because a review people experience as a
+ blame exercise produces careful silence instead of information.</p>
+
+  <h2>When to hold it: late enough for benefits, early enough for memory</h2>
+  <p>PM-Partners puts the timing tension in one line: the review should include
+  contributions after some of the project benefits have come to fruition, but not
+  before key details are forgotten. Review at go-live and the benefit column is
+  empty; review two years later and nobody remembers why the estimate was built
+  the way it was. Two practical rules resolve it:</p>
+  <ul>
+    <li><strong>Book the date at approval.</strong> When the case is approved, fix
+ the review date in the decision record, typically after the first full
+ measurement period the benefits were forecast over (a full quarter or year
+ of running), not at project closure.</li>
+    <li><strong>Split the review if the horizon is long.</strong> A short early
+    review covers implementation cost and adoption while memory is fresh; the
+    later review covers running costs and benefits once they can be measured.</li>
+  </ul>
+  <p>The Association for Project Management (APM) notes that a business case is
+  reviewed and revised at decision gates as estimates mature. The PIR is the
+  same discipline continued past the point where most organisations stop: the
+  approved case is a record of the decision and its rationale, and the review
+  tests that record against reality.</p>
+
+  <h2>How to run the review</h2>
+  <ol>
+    <li><strong>Retrieve the approved case, not the latest draft.</strong> The
+ forecast to test is the one the approver actually signed, numbers as
+ approved, including the assumptions log and the contingency.</li>
+    <li><strong>Agree the actuals' sources before collecting them.</strong> Finance
+    records for costs, system or operational records for benefits, the same
+    definitions the case used. A benefit measured differently from how it was
+    forecast produces a fake variance.</li>
+    <li><strong>Build the forecast-vs-actual table</strong> (next section) and
+    compute every variance in both money and percentage terms.</li>
+    <li><strong>Explain each material variance by cause</strong>, set a materiality
+ line in advance (10% is a workable default) and investigate everything beyond
+ it. Causes, not culprits.</li>
+    <li><strong>Recompute the decision figures</strong>, payback or return, on
+ actuals, and state plainly whether the project still clears the bar it was
+ approved against.</li>
+    <li><strong>Write the lessons log</strong> (below) and route it: to the
+    template, the assumptions library, and whoever appraises the next case.</li>
+    <li><strong>Close with actions</strong>. HRA Consulting's rule for lessons
+ work applies here too: the output is an action plan, specific things to be
+ done with names assigned and dates.</li>
+  </ol>
+
+  <h2>The forecast-vs-actual table: a worked example</h2>
+  <p>The example is hypothetical and illustrative. A case approved a workflow
+ system on these figures: implementation $48,000, running costs $9,600 a year,
+ time-saving benefits of $31,200 a year, a forecast net benefit of $21,600 a
+ year and a payback of about 2.2 years ($48,000 ÷ $21,600). Twelve months after
+ go-live, the review measures:</p>
+  <table><thead><tr><th>Line</th><th>Forecast (as approved)</th><th>Actual (measured)</th><th>Variance</th><th>Forecast error</th></tr></thead><tbody>
+  <tr><td>Implementation cost</td><td>$48,000</td><td>$57,500</td><td>+$9,500</td><td>+19.8%</td></tr>
+  <tr><td>Running cost, per year</td><td>$9,600</td><td>$11,300</td><td>+$1,700</td><td>+17.7%</td></tr>
+  <tr><td>Benefit (time saved), per year</td><td>$31,200</td><td>$23,400</td><td>−$7,800</td><td>−25.0%</td></tr>
+  <tr><td>Net benefit, per year</td><td>$21,600</td><td>$12,100</td><td>−$9,500</td><td>−44.0%</td></tr>
+  </tbody></table>
+  <p>Every percentage is the same formula, forecast error = (actual − forecast)
+ ÷ forecast, so implementation error is $9,500 ÷ $48,000 = 19.8%, and the
+ benefit shortfall is $7,800 ÷ $31,200 = 25.0%. Recomputing the decision figure
+ on actuals: net annual benefit is $23,400 − $11,300 = $12,100, so payback is
+ now $57,500 ÷ $12,100 ≈ 4.8 years, against the 2.2 years the approver signed.
+ The project may still be worth having, but it is a different project from the
+ one that was approved, and the review's first job is to say exactly that, in
+ numbers.</p>
+
+  <h2>Explaining variance by cause, not by blame</h2>
+  <p>A variance is a question, not a verdict. Work each material line down to a
+  cause category, because the category decides what the lesson is:</p>
+  <ul>
+    <li><strong>Missing line.</strong> A cost that was never in the case. HRA
+ Consulting's classic example: organisations omit user time from IT project
+ costs and discover the true cost, disruption, backfills, workarounds, only
+ at the review. In the example above, most of the $9,500 implementation
+ overrun was trainer and trainee time the case never carried.</li>
+    <li><strong>Optimistic assumption.</strong> A line that existed but was
+ estimated hopefully: benefits assumed at full strength from month one,
+ when adoption in fact ramped over two quarters, the main cause of the
+ 25% benefit shortfall in the example.</li>
+    <li><strong>Price or scope movement.</strong> The thing bought genuinely cost
+ more, or more of it was bought, than the case described, the licence tier
+ that pushed running costs 17.7% over forecast.</li>
+    <li><strong>External change.</strong> Volume, regulation or market moved
+ after approval. Not an estimating failure, but the review should still
+ record it, because it changes what the next forecast should assume.</li>
+  </ul>
+  <p>PM-Partners warns that one of the biggest mistakes with a PIR is treating it
+  as the end of the project rather than a tool to embed lessons into the next
+  one. Cause categories are how that embedding starts: each category points at a
+  different fix, from a template line that must never be blank again, to a
+  standing rule that benefits are always forecast with a ramp.</p>
+
+  <h2>The lessons log: fields that make the next case better</h2>
+  <p>A lesson that lives in a meeting note is a lesson that will be re-learned at
+  full price. Log each one with the fields that make it findable and usable when
+  the next case is being written:</p>
+  <table><thead><tr><th>Field</th><th>What goes in it</th></tr></thead><tbody>
+  <tr><td>Case and date</td><td>Which business case, which review, so the lesson can be traced back to its evidence</td></tr>
+  <tr><td>Forecast line affected</td><td>The specific line or assumption (e.g. "implementation, staff time"), not "estimating" in general</td></tr>
+  <tr><td>Forecast error</td><td>The computed percentage from the table, so patterns across cases can be aggregated</td></tr>
+  <tr><td>Cause category</td><td>Missing line / optimistic assumption / price or scope movement / external change</td></tr>
+  <tr><td>Rule for next time</td><td>The change stated as an instruction a case writer can follow ("always carry trainee time at the loaded rate")</td></tr>
+  <tr><td>Where it now lives</td><td>Template, checklist or assumptions library, the place the next writer will actually meet it</td></tr>
+  <tr><td>Owner and check date</td><td>Who confirmed the rule was applied in the next case, and when</td></tr>
+  </tbody></table>
+  <p>Aggregated across cases, the log becomes the organisation's own evidence
+ about its forecasting: if implementation costs run a consistent 15 to 20% over
+ across several reviews, that is no longer bad luck, it is the measured bias
+ the next case's contingency should be sized from.</p>
+
+  <h2>What to do with a case that missed badly</h2>
+  <p>Sometimes the recomputed figures say the approved project would not have
+ been approved on its actual numbers. The review should say so plainly, and
+ then do three useful things rather than one theatrical one: record the finding
+ in the log with its causes; feed the causes into the appraisal process (an
+ extra challenge step for the category that failed); and decide, on current
+ numbers rather than sunk ones, whether the project should continue, be fixed,
+ or be stopped. What it should not do is quietly re-baseline the forecast so
+ the variance disappears, a review that can be edited into success will never
+ catch the next bad case.</p>
+  <p>What success looks like for the review itself: every forecast line has an
+  actual beside it measured the same way, every material variance has a cause,
+  the decision figures are recomputed and stated, and every lesson sits in the
+  log with a rule, a home, and an owner. An organisation that does this on every
+  case is, case by case, replacing opinion about its own forecasting with
+  evidence.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>What is the difference between a post-implementation review and a
+  lessons-learnt session?</strong> A lessons-learnt review examines how well the
+ project was delivered, best held at each stage end. A PIR happens after
+ completion and examines the business case itself, whether the benefits and
+ running costs match what was forecast.</p>
+  <p><strong>Who should run the review?</strong> Someone who did not write the
+ original case, at whatever scale the organisation has, a finance colleague, a
+ manager from another team, or the approver's office. Independence matters more
+ than seniority; the writer marking their own forecast is the arrangement to
+ avoid.</p>
+  <p><strong>How long should a PIR take?</strong> Proportionate to the case: for
+  a small internal project, the table, the variance explanations, and the log
+  can be a few days of elapsed work spread across the measurement period. The
+  expensive version is the one never held.</p>
+  <p><strong>What if the actuals cannot be measured?</strong> Say which lines
+ cannot be measured and why, that is itself a finding, and usually means the
+ next case must name its measurement method at approval time, while it can
+ still be built into the project.</p>
+
+  <p><em>All figures in the worked example are hypothetical illustrations created
+  for this guide. This article is general information about preparing and
+  reviewing business cases, not advice for a specific decision.</em></p>
+
+  <p><a href="/posts/benefits-realisation-plan-explained.html">Next: benefits realisation plans, promising only what you can track &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Made mostly by AI with human oversight. Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>How to Write a Business Case, practical guidance on building proposals. Content is for information only, not business, legal, or financial advice. Consult a qualified professional for decisions affecting your organization.</p>
+    <p class="disclaimer">Disclaimer: The guides on this site are general information about writing business cases and appraising business decisions. They are not business, financial, legal, or professional advice. Figures, examples, and prices change and every organisation is different, so verify the numbers for your own situation and consult a qualified professional before acting on a decision that carries cost or risk.</p>
+  <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+</div>
+</footer>
+</body>
+</html>

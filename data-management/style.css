@@ -167,3 +167,10 @@ a:focus-visible, .btn:focus-visible, .site-nav a:focus-visible,
 .brand, .intro h1, .post h1, .post h2, .posts h2, .card h3 { font-family: Georgia, "Times New Roman", serif; }
 
 .site-footer .disclaimer{font-size:.88em;color:var(--muted)}
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

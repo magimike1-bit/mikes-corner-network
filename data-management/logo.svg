@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Data Management Basics logo: a database cylinder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b6e8f"/>
+      <stop offset="1" stop-color="#104256"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M126 168 L126 340 Q126 386 256 386 Q386 386 386 340 L386 168 Q386 214 256 214 Q126 214 126 168 Z" fill="#fdf6ec"/>
+  <path d="M126 254 Q256 298 386 254" fill="none" stroke="#155a75" stroke-width="15" opacity="0.4"/>
+  <path d="M126 312 Q256 356 386 312" fill="none" stroke="#155a75" stroke-width="15" opacity="0.4"/>
+  <ellipse cx="256" cy="168" rx="130" ry="46" fill="#dceefb"/>
+</svg>

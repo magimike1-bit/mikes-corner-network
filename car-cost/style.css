@@ -93,3 +93,10 @@ main { padding: 32px 0 48px; }
 .card > img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px 8px 0 0; display: block; }
 .post .post-image { width: 100%; border-radius: 10px; margin: 8px 0 24px; display: block; }
 @media (max-width: 640px) { .hero-image { height: 150px; max-height: 150px; } }
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

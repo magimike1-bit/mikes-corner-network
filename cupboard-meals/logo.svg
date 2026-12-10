@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cupboard Meals logo: a cooking pot with steam">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset="1" stop-color="#6c3205"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M202 158 q18-28 0-54 q-18-26 0-52" fill="none" stroke="#fdf6ec" stroke-width="17" stroke-linecap="round" opacity="0.85"/>
+  <path d="M292 158 q18-28 0-54 q-18-26 0-52" fill="none" stroke="#fdf6ec" stroke-width="17" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="256" cy="184" r="17" fill="#fdf6ec"/>
+  <rect x="138" y="198" width="236" height="27" rx="13" fill="#fdf6ec"/>
+  <path d="M126 225 L386 225 L364 372 Q361 396 336 396 L176 396 Q151 396 148 372 Z" fill="#fdf6ec"/>
+  <path d="M126 252 q-36 12-31 48" fill="none" stroke="#fdf6ec" stroke-width="17" stroke-linecap="round"/>
+  <path d="M386 252 q36 12 31 48" fill="none" stroke="#fdf6ec" stroke-width="17" stroke-linecap="round"/>
+  <rect x="176" y="292" width="160" height="19" rx="9" fill="#92400e" opacity="0.35"/>
+</svg>

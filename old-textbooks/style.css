@@ -263,3 +263,29 @@ a:focus-visible, .cta:focus-visible, .card h3 a:focus-visible {
 @media (max-width: 640px) {
   .intro { padding: 22px 20px 24px; }
 }
+
+/* ---------- design-review polish (2026-12-10) ---------- */
+/* The intro hero was a pale wash panel while every sibling humour site
+   leads with a rich, dark hero. Deepen it to a book-cloth rust gradient
+   with a page-edge stripe pattern; text and CTA colours are set on the
+   panel itself so nothing inherits the light-page palette. */
+.intro {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 18px),
+    linear-gradient(150deg, var(--accent) 0%, var(--accent-deep) 100%);
+  border: 1px solid var(--accent-deep);
+  border-left: 8px solid #e8b48f;
+  color: #fdf3ec;
+  box-shadow: 0 14px 30px rgba(107, 39, 18, 0.28);
+}
+.intro p { color: #f3d9c8; }
+.intro .cta {
+  background: #fdf3ec;
+  color: var(--accent-deep);
+}
+.intro .cta:hover {
+  background: #ffffff;
+  color: var(--accent-deep);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+}
+.intro .cta:focus-visible { outline-color: #fdf3ec; }

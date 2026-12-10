@@ -49,17 +49,6 @@ body {
   gap: 10px;
   letter-spacing: -0.01em;
 }
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-  color: #fff;
-  font-size: 1.1rem;
-}
 .main-nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .main-nav a {
   color: var(--muted);

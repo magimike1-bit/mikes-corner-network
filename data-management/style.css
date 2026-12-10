@@ -88,7 +88,6 @@ main { padding: 32px 0 48px; }
 /* ===== Design refresh 2026-10-01: hero, cards, badges, mobile ===== */
 .site-header{background:linear-gradient(180deg,var(--bg),var(--wash) 160%);padding:22px 0 18px}
 .brand{color:var(--ink);letter-spacing:-.01em}
-.brand-mark{margin-right:.35em}
 .tagline{font-size:.95rem}
 .intro{
   background:linear-gradient(135deg,#0b2530 0%,#1b6e8f 100%);

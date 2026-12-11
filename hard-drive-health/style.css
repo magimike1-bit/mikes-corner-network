@@ -318,3 +318,10 @@ a:focus-visible, .btn:focus-visible, .brand:focus-visible,
 .posts:has(> .card) > h2 { grid-column: 1 / -1; }
 .posts:has(> .card) > .posts { grid-column: 1 / -1; }
 @media (max-width: 640px) { .posts:has(> .card) { grid-template-columns: 1fr; } }
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

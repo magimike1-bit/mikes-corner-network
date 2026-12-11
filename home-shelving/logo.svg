@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Home Shelving logo: shelves holding books and a box">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c4a1e"/>
+      <stop offset="1" stop-color="#4a2c12"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <rect x="108" y="238" width="296" height="24" rx="8" fill="#fdf6ec"/>
+  <rect x="108" y="368" width="296" height="24" rx="8" fill="#fdf6ec"/>
+  <rect x="140" y="146" width="34" height="92" rx="6" fill="#ffd166"/>
+  <rect x="184" y="162" width="30" height="76" rx="6" fill="#fdf6ec" opacity="0.85"/>
+  <rect x="224" y="138" width="36" height="100" rx="6" fill="#ffd166" opacity="0.75"/>
+  <rect x="292" y="176" width="84" height="62" rx="8" fill="#fdf6ec"/>
+  <path d="M292 196 L376 196" stroke="#7c4a1e" stroke-width="10" opacity="0.5"/>
+  <rect x="150" y="292" width="70" height="76" rx="8" fill="#ffd166" opacity="0.9"/>
+  <circle cx="316" cy="330" r="34" fill="none" stroke="#fdf6ec" stroke-width="14"/>
+  <path d="M316 306 L316 330 L334 344" fill="none" stroke="#fdf6ec" stroke-width="12" stroke-linecap="round"/>
+</svg>

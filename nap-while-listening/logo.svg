@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nap While Listening logo: a crescent moon wearing headphones">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b7bc7"/>
+      <stop offset="1" stop-color="#534a77"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M342 96 Q214 130 200 256 Q214 382 342 416 Q252 340 252 256 Q252 172 342 96 Z" fill="#ffd166"/>
+  <path d="M128 236 Q128 120 256 108 Q384 120 384 236" fill="none" stroke="#fdf6ec" stroke-width="28" stroke-linecap="round"/>
+  <rect x="100" y="226" width="58" height="104" rx="26" fill="#fdf6ec"/>
+  <rect x="354" y="226" width="58" height="104" rx="26" fill="#fdf6ec"/>
+  <text x="330" y="180" font-size="72" font-weight="800" fill="#fdf6ec" font-family="Arial, Helvetica, sans-serif">z</text>
+  <text x="372" y="140" font-size="52" font-weight="800" fill="#fdf6ec" font-family="Arial, Helvetica, sans-serif" opacity="0.75">z</text>
+</svg>

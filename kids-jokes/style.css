@@ -324,3 +324,10 @@ a:focus-visible, .btn:focus-visible, .brand:focus-visible,
 .card h3 a:focus-visible {
   outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px;
 }
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

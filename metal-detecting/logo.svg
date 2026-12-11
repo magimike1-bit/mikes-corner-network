@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Metal Detecting logo: a detector coil over a found coin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a5b13"/>
+      <stop offset="1" stop-color="#5c370b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M352 84 L226 268" stroke="#fdf6ec" stroke-width="28" stroke-linecap="round"/>
+  <path d="M330 66 L392 128" stroke="#ffd166" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="196" cy="318" rx="104" ry="40" fill="none" stroke="#fdf6ec" stroke-width="26"/>
+  <circle cx="330" cy="382" r="52" fill="#ffd166" stroke="#6f420d" stroke-width="8"/>
+  <text x="330" y="404" font-size="62" font-weight="800" text-anchor="middle" fill="#6f420d" font-family="Arial, Helvetica, sans-serif">$</text>
+  <path d="M110 150 Q150 118 196 138 M96 196 Q146 158 208 182" fill="none" stroke="#ffd166" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
+</svg>

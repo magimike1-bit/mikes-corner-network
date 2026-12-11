@@ -216,3 +216,10 @@ body {
 .post-figure { margin: 1.75rem auto; max-width: 100%; }
 .post-figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .post-figure figcaption { margin-top: 0.5rem; font-size: 0.85em; color: #666; }
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

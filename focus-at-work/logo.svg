@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Focus at Work logo: focus corner brackets around a centre dot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset="1" stop-color="#6c3205"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M128 208 L128 148 Q128 128 148 128 L208 128" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round"/>
+  <path d="M304 128 L364 128 Q384 128 384 148 L384 208" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round"/>
+  <path d="M384 304 L384 364 Q384 384 364 384 L304 384" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round"/>
+  <path d="M208 384 L148 384 Q128 384 128 364 L128 304" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="46" fill="#ffd166"/>
+  <circle cx="256" cy="256" r="18" fill="#92400e"/>
+</svg>

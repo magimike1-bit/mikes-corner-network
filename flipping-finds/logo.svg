@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Flipping Finds logo: a price tag with an upward arrow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b5cad"/>
+      <stop offset="1" stop-color="#073768"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M118 108 L304 108 L404 208 L404 394 L218 394 L118 294 Z" fill="#fdf6ec" transform="rotate(0 256 256)"/>
+  <circle cx="182" cy="172" r="24" fill="#0b5cad"/>
+  <polyline points="176,330 248,258 282,288 344,214" fill="none" stroke="#d97706" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M344 214 L308 212 M344 214 L342 178" stroke="#d97706" stroke-width="24" stroke-linecap="round" fill="none"/>
+</svg>

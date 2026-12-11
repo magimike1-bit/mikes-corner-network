@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Garage Organization logo: a garage door with tidy shelves">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b3541e"/>
+      <stop offset="1" stop-color="#6b3212"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M96 210 L256 104 L416 210" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="136" y="216" width="240" height="188" rx="10" fill="#fdf6ec"/>
+  <rect x="156" y="236" width="200" height="34" fill="#8a3f14" opacity="0.35"/>
+  <rect x="156" y="288" width="200" height="34" fill="#8a3f14" opacity="0.35"/>
+  <rect x="156" y="340" width="200" height="34" fill="#8a3f14" opacity="0.35"/>
+  <rect x="176" y="200" width="52" height="36" rx="6" fill="#ffd166"/>
+  <rect x="292" y="200" width="52" height="36" rx="6" fill="#ffd166" opacity="0.85"/>
+</svg>

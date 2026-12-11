@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Family Game Nights logo: two dice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c2522e"/>
+      <stop offset="1" stop-color="#74311c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <g transform="rotate(-10 190 210)">
+    <rect x="100" y="120" width="180" height="180" rx="34" fill="#fdf6ec"/>
+    <circle cx="155" cy="175" r="21" fill="#9a3412"/>
+    <circle cx="225" cy="245" r="21" fill="#9a3412"/>
+    <circle cx="225" cy="175" r="21" fill="#9a3412" opacity="0.55"/>
+    <circle cx="155" cy="245" r="21" fill="#9a3412" opacity="0.55"/>
+  </g>
+  <g transform="rotate(12 330 330)">
+    <rect x="240" y="240" width="180" height="180" rx="34" fill="#ffd166"/>
+    <circle cx="330" cy="330" r="23" fill="#7c2d12"/>
+    <circle cx="272" cy="272" r="19" fill="#7c2d12" opacity="0.7"/>
+    <circle cx="388" cy="388" r="19" fill="#7c2d12" opacity="0.7"/>
+  </g>
+</svg>

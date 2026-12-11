@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fall Yard Cleanup logo: an autumn leaf over a rake">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset="1" stop-color="#6c3205"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M150 380 L330 140" stroke="#6b3410" stroke-width="26" stroke-linecap="round"/>
+  <path d="M300 118 L306 168 M330 128 L322 176 M358 146 L342 190" stroke="#6b3410" stroke-width="15" stroke-linecap="round"/>
+  <path d="M196 330 Q110 300 128 196 Q132 168 150 140 Q176 196 238 202 Q196 224 204 268 Q244 240 268 262 Q224 342 196 330 Z" fill="#ffd166"/>
+  <path d="M178 306 Q196 240 236 196" fill="none" stroke="#92400e" stroke-width="11" stroke-linecap="round"/>
+</svg>

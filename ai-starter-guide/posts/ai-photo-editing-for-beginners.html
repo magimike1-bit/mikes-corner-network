@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Photo Editing for Beginners: Remove the Distraction, Keep the Photo Honest | AI Starter Guide</title>
+<meta name="description" content="Your phone photo app probably has an AI eraser already. What Clean Up and Magic Eraser need, the steps for each, why the fill is invented pixels, and the zoom check before you share.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">AI Starter Guide</a>
+    <p class="tagline">Plain-English introductions to using AI chatbots</p>
+  </div>
+</header>
+<main class="wrap post">
+  <p class="kicker">Guides</p>
+
+  <h1>AI Photo Editing for Beginners: Remove the Distraction, Keep the Photo Honest</h1>
+  <p class="lede">The direct answer: you do not need a new app to remove a stranger, a bin, or a power line from a photo. If your phone is recent enough, the eraser is already sitting inside the photo app you use every day, under a name like Clean Up or Magic Eraser. What decides whether you can use it is a short list of device and software requirements, and what decides whether the result is any good is a thirty second inspection most guides skip. Both are covered here, in that order.</p>
+  <p class="meta">Published 2026-12-12 &middot; Last updated 2026-12-12</p>
+
+<h2>Two different tricks: erasing inside the scene, cutting out the subject</h2>
+<p>AI photo tools get lumped together, but object removal and background removal are different jobs with different machinery. Removing one thing inside a photo while keeping the scene is called inpainting. A model erases the area you mark and fills it with new pixels that match the surroundings, so the photo looks as if the object was never there. Keeping the subject and discarding everything behind it is the opposite job, called segmentation, and a background remover is the right tool for that one.</p>
+<p>Hold on to one word in that definition: new pixels. The fill is a prediction of what should plausibly sit behind the object, built from patterns the model learned from large numbers of images. On sand, sky, grass, and plain walls the prediction is usually invisible. Where the removed object hid part of a patterned fence, a sign, or another person, the prediction has to invent detail, and invented detail is where these tools fail. That single fact explains both the technique section below and the honesty rule at the end.</p>
+
+<h2>What your phone needs: the requirements, checked</h2>
+<p>Before any steps, check whether your device qualifies. This is the spec verification most roundups skip, and it is the reason the tool seems to be missing for many readers.</p>
+<table><caption>Built in AI erasers, compared</caption><thead><tr><th>Tool</th><th>Where it lives</th><th>Requirements</th><th>Watch for</th></tr></thead><tbody>
+<tr><td>Apple Clean Up</td><td>Photos app, Edit, then Clean Up</td><td>iPhone 16 models, iPhone 15 Pro, or iPhone 15 Pro Max; iPad with A17 Pro or M1 and later; Mac with M1 or later; iOS 18.1, iPadOS 18.1, or macOS Sequoia 15.1</td><td>European Union residents need iOS 18.4 or iPadOS 18.4 or later; Clean Up will not currently work on devices purchased in China mainland</td></tr>
+<tr><td>Google Magic Eraser</td><td>Google Photos app, under Actions, or found through the editor's Search</td><td>The Google Photos app on your phone; some editing tools must be downloaded first through an Install prompt</td><td>Menu placement varies by app version, so searching the editor for the tool name is the reliable route</td></tr>
+<tr><td>Samsung Object Eraser</td><td>Gallery app on Galaxy phones</td><td>A Galaxy phone with the feature in its Gallery editor</td><td>Named here for completeness; the procedures below cover the Apple and Google routes in full</td></tr>
+</tbody></table>
+<p>If your phone is older than the Apple list, the Google Photos route is the practical fallback, since Magic Eraser lives in the Google Photos app rather than in one maker's camera hardware. Either way, work on a copy or keep the original untouched until you have judged the result. An edit you cannot undo is an edit you cannot correct.</p>
+
+<h2>Remove a distraction in Google Photos, step by step</h2>
+<p>These steps follow Google's own Photos help for Android. On an iPhone running Google Photos, the editor layout differs slightly, but the tool name and the sequence are the same.</p>
+<ol>
+<li><strong>Open the photo and start the editor.</strong> In the Google Photos app, open the photo you want to edit and tap Edit at the bottom.</li>
+<li><strong>Find Magic Eraser.</strong> Tap Search in the editor and type Magic Eraser, or open the Actions tab and tap Magic Eraser there. If an Install prompt appears on the tool, tap it and let the download finish before continuing.</li>
+<li><strong>Mark what goes.</strong> Tap the object, draw a circle around it, or brush over it. Include its shadow and any reflection, because the tool fills only what you mark, and a leftover shadow reads as a mistake instantly.</li>
+<li><strong>Refine the selection.</strong> Use Add to extend the selection over a part you missed, and Subtract to pull it back off detail you want to keep. If the selection goes badly wrong, Deselect starts it over.</li>
+<li><strong>Tap Erase, then judge before you save.</strong> Run the inspection in the final section below. If the fill looks wrong, undo and repeat with a smaller area rather than accepting a smudge. Tap Done when the result passes.</li>
+</ol>
+<p><strong>What success looks like:</strong> at normal viewing size, nothing draws your eye to the edited area, and at full zoom the filled patch has no melted edges, repeated textures, or bent straight lines. The photo still shows the scene you actually photographed, minus one distraction.</p>
+
+<h2>Remove a distraction with Clean Up on an iPhone</h2>
+<p>On a supported iPhone, iPad, or Mac, the route is shorter, and Photos does part of the finding for you.</p>
+<ol>
+<li><strong>Open Photos, open the photo, tap Edit, then tap Clean Up.</strong> The first time, the tool may need a moment to prepare.</li>
+<li><strong>Accept a suggestion or mark the object yourself.</strong> Some items are highlighted automatically when the tool opens, and a single tap removes one. For anything else, tap, brush, or circle what you want to remove.</li>
+<li><strong>Zoom in for the edges.</strong> Pinch with two fingers to zoom in and pan around the photo, so you can brush a precise outline on a small object instead of a rough blob at full view.</li>
+<li><strong>Mind faces.</strong> Brushing over a person's face can blur it with a pixelated effect rather than removing it. That is the tool protecting identity, not failing, and it is a sign to choose a different photo for the job.</li>
+<li><strong>Tap Done, then inspect.</strong> Same rule as the Google route: the inspection comes before the photo leaves your library.</li>
+</ol>
+<p>Technique, from the inpainting guides, transfers between both tools. Brush slightly beyond the object's edges, so no halo of the original outline survives. Work on complex areas in small passes, one modest removal at a time, checking each fill before the next. A large object removed in one pass gives the model the largest area to invent, and the invention is what you end up seeing.</p>
+
+<h2>Check the fill, and keep the edit honest</h2>
+<p>Zoom to full size and look at three things: straight lines that cross the filled area, such as fences, shelves, and horizon lines; repeated patterns, such as brick, tiles, or crowd faces, where the eye spots a duplicated patch fast; and the border of the fill, where a faint outline of the removed object often survives. Any one of the three failing means another pass, a smaller selection, or a different photo.</p>
+<p>Then apply the honesty line, which is a decision, not a technique. Removing a photobomber, a litter bin, or a stranger's elbow from a family photo is cleanup, and it is what these tools are for. Removing a person who was part of the event, moving a product flaw out of a photo you are selling from, or presenting a filled in scene as documentary evidence crosses into misrepresentation, because the fill is invented pixels standing where real ones were photographed. The rule is short: an edit may remove a distraction, but it may not change what the photo claims happened. Keep the original whenever the photo might ever matter as a record. Storage is cheap, and the unedited file is the only version that can settle an argument later.</p>
+<p>— Dex Carter, Tech Writer</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>AI Starter Guide, plain-English introductions to AI chatbots. General information only, not professional advice. AI tools change quickly, verify current features on each provider's own site.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

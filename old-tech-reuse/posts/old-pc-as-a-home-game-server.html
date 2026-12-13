@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn an Old PC Into a Home Game Server | Old Tech, New Life</title>
+<meta name="description" content="Turn a retired PC into an always on home Minecraft server. Gate the machine on single core speed and spare RAM, pair the Minecraft and Java versions, start LAN only.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Old Tech, New Life</a>
+    <p class="tagline">Second jobs for retired gadgets</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Turn an old PC into a home game server: one Minecraft world that is always on</h1>
+  <p class="meta">Repurpose &middot; 8 min read &middot; Published December 13, 2026 &middot; By Dex Carter</p><figure class="post-figure">
+  <img class="post-image" src="../images/old-pc-as-a-home-game-server.jpg" alt="Bold duotone illustration of a retired desktop wired to a router, a blocky game world above it and a controller in front" loading="lazy" width="1200" height="600">
+</figure>
+
+
+  <!-- AdSense: ad code goes here -->
+
+<p>2 GB of RAM is the Minecraft Wiki's own figure for a small server, and that number is why the desktop you retired for being slow is probably fine at this job. A game server does not render anything. It tracks the world, the players, and the creatures, and it does most of that work on a single processor core. The machine that stuttered through modern Windows can still hold a household world, provided it passes two checks that have nothing to do with its age.</p>
+<h2>The gate: one fast core, and RAM the system does not need</h2>
+<p>The Wiki's server tutorial is direct about the shape of the workload: Minecraft servers mostly utilize one core, so one to two cores are enough for a small server, and core speed matters more than core count. An old quad core with slow individual cores can lose to a newer dual core here. How-To Geek's minimum list for a basic unmodded server says the same thing in spec form: a dual core CPU at 2 GHz or higher, 2 GB of free RAM, and 10 GB of free storage, with a solid state drive ideal.</p>
+<p>Free RAM is the word to underline. The Wiki recommends at least 2 GB of RAM available for a small server and 4 to 8 GB for a medium sized one, and the operating system takes its share first. A desktop with 4 GB total that gives the server 2 GB and keeps the rest for the system is a workable small server. A desktop with 4 GB total that gives the server all 4 GB is a crash looking for a time to happen. Reserve at least 5 GB of disk space for the world itself, per the Wiki, and more as the world grows, because explored terrain is stored permanently.</p>
+<p>One confusion to clear before spending anything: the system requirements Mojang publishes for playing Minecraft describe the machine that renders the game, not the box that hosts the world. A 2026 self hosting guide makes the point explicitly, noting that readers who shop from the client requirement table overbuy for a server. Your players still need machines that can play the game. The host only needs the gate above.</p>
+<h2>Pick the Minecraft version and the Java version together</h2>
+<p>The server is a Java program, and each Minecraft release demands a specific Java. The Wiki's mapping is the whole decision:</p>
+<table><tr><th>Minecraft version</th><th>Java it needs</th><th>What it means for an old PC</th></tr>
+<tr><td>1.20.5 to 1.21</td><td>Java 21</td><td>The current practical target for most households</td></tr>
+<tr><td>1.18 to 1.20.4</td><td>Java 17</td><td>A lighter pin if the machine struggles</td></tr>
+<tr><td>1.17 and older</td><td>Java 8 for the oldest lines</td><td>The fallback for genuinely old hardware and old worlds</td></tr>
+<tr><td>26.x (2026 line)</td><td>Java 25</td><td>Newest releases refuse older Java entirely</td></tr></table>
+<p>That last row is checked against a current hosting guide: for Minecraft Java Edition 26.3, the server needs Java 25, and older Java will not run it. So the old PC owner has a real choice, not a failure. Run the current release with its current Java, or pin the household to a slightly older Minecraft version the machine handles comfortably. Everyone playing must run the same version as the server either way, so pinning is a group decision, announced once, not a downgrade snuck in.</p>
+<h2>Vanilla, Paper, Bedrock, or just open to LAN</h2>
+<table><tr><th>Route</th><th>What it is</th><th>Pick it when</th></tr>
+<tr><td>Mojang vanilla server</td><td>The free official server.jar from minecraft.net</td><td>You want the plain game, set up in an afternoon</td></tr>
+<tr><td>Paper</td><td>A community server build that accepts plugins</td><td>You want plugins or a busier world on the same hardware</td></tr>
+<tr><td>Open to LAN</td><td>A single player world opened to the home network from the pause menu</td><td>Everyone playing is in the house and the host PC is the playing PC</td></tr>
+<tr><td>Bedrock dedicated server</td><td>The separate server for console, mobile, and Windows Bedrock players</td><td>Your players are on Bedrock editions, not Java Edition</td></tr></table>
+<p>The LAN row matters more than it looks. For a household where everyone is under one roof, opening a world to LAN needs no server at all, no port work, and no always on machine. The dedicated server earns its place when the world should exist while the playing PC is off, or when friends outside the house join.</p>
+<h2>The setup, in order, LAN first</h2>
+<ol>
+<li>Wire the PC to the router with a cable. Current hosting guidance and the Wiki both advise against running the server on Wi-Fi.</li>
+<li>Install the Java version that matches your chosen Minecraft version from the table above, then confirm it from a command line with java -version.</li>
+<li>Download server.jar from Mojang's own download page at minecraft.net and put it in its own empty folder.</li>
+<li>Run it once. It will stop and generate its files, including eula.txt.</li>
+<li>Open eula.txt and change eula=false to eula=true. Downloading and running the server means agreeing to the Minecraft end user license agreement, so read it as the step it is, not a formality.</li>
+<li>Run it again with memory flags sized to your gate, for example java -Xmx2G -Xms1G -jar server.jar nogui on a machine that passed with 2 GB to spare.</li>
+<li>Connect from a second computer on the same network using the server PC's local address, and play for twenty minutes, including the most built up area of the world.</li>
+<li>Set up a scheduled copy of the world folder to a different drive or machine. The server folder is the world; there is no other copy unless you make one.</li>
+</ol>
+<p>Success looks like this: the server starts cleanly on the Java version you installed, a player on another machine in the house joins without port settings anywhere, and the busiest part of the world holds its pace with everyone online. Mojang's own position, worth knowing before you troubleshoot at midnight, is that it does not offer support for home networks or privately run servers, and it describes running one at home as something to do only if you know what you are doing. The community documentation is the support channel for this project.</p>
+<h2>Opening the door to friends outside the house</h2>
+<p>Outside players change the risk, so this step is deliberately last and deliberately optional. It means forwarding TCP port 25565 on the router to the server PC, which makes that one service reachable from the internet, and it means your players connect using your home IP address. Two controls make it reasonable: turn on the whitelist in server.properties and add each friend by name with the whitelist command, so an unknown visitor who finds the port still cannot join; and keep the server software updated, because it is now an internet facing program. If your router settings show the household is behind carrier grade NAT, forwarding will not work at all, and a hosted server or a tunnel service is the honest answer rather than an evening of router archaeology.</p>
+<h2>When the old PC should not be the server</h2>
+<p>Skip the conversion if the machine fails the gate and the plan involves buying most of a new computer to fix that; at that point a small hosted server is the cheaper tool. Skip it if the plan is a heavy modpack, since modded servers sit in a different class entirely, with How-To Geek listing 10 GB or more of free RAM and 50 GB of solid state storage for that workload. And skip it if nobody will own the boring parts: the world backups, the Java and server updates, and turning it off during a heat wave in a closed room. A household server is a small appliance. The right old PC runs it quietly for years; the wrong one becomes a drawer item with a world trapped on it.</p>
+<p>— Dex Carter, Tech Writer</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Tech, New Life. DIY project notes for personal use. Content is for information only. Before repurposing, donating, or recycling any device: back up anything you want to keep, wipe your personal data, and unplug equipment before opening or rearranging it. Check local rules for e-waste disposal.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

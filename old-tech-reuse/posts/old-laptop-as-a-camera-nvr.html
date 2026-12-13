@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turn an Old Laptop Into a Camera NVR | Old Tech, New Life</title>
+<meta name="description" content="An old laptop is a small local camera recorder with a built in battery. Frigate vs ZoneMinder on old hardware, the retention math on a real drive, and the setup in order.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Old Tech, New Life</a>
+    <p class="tagline">Second jobs for retired gadgets</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Turn an old laptop into a camera NVR: local recording without a subscription</h1>
+  <p class="meta">Repurpose &middot; 8 min read &middot; Published December 13, 2026 &middot; By Dex Carter</p><figure class="post-figure">
+  <img class="post-image" src="../images/old-laptop-as-a-camera-nvr.jpg" alt="Bold duotone illustration of an old laptop on a shelf cabled to two wall mounted security cameras with view cones" loading="lazy" width="1200" height="675">
+</figure>
+
+
+  <!-- AdSense: ad code goes here -->
+
+<p>The standard advice says an NVR is a box you buy, ideally a new mini PC, and that advice skips the machine already in the drawer. A laptop is a small computer with a screen, a keyboard, and a battery already attached, which makes it a quietly good camera recorder: the battery rides through short power cuts that stop a desktop mid recording, and the built in screen makes setup a local job instead of a network puzzle. Its real limits are different from a desktop's, and they decide the software, the settings, and the camera count.</p>
+<h2>Frigate: the case for it on a laptop</h2>
+<p>Frigate's own hardware documentation sets a low formal bar: anything with an Intel CPU carrying the AVX and AVX2 instruction sets and capable of running Debian should work fine. The catch sits one layer down. Frigate is designed around the expectation that a detector is used, and its docs state that offloading detection to a detector is an order of magnitude faster than CPU detection and reduces CPU load dramatically. On a laptop, the detector you already own is the Intel integrated graphics: the OpenVINO detector runs on 6th generation Intel platforms and newer with an iGPU, with the docs listing Intel HD 620 inference at 15 to 25 ms. A laptop from that era or later has a workable Frigate path. The same docs add that the Google Coral accelerator is no longer recommended for new Frigate installations, so buying one to rescue an older laptop is solving the wrong problem.</p>
+<h2>ZoneMinder: the case for it on a laptop</h2>
+<p>ZoneMinder is the veteran, in production use since 2002 according to a current comparison of the open source options, and it asks nothing about detectors or instruction sets. Its cost is paid in plain CPU instead: a current setup guide notes that ZoneMinder relies heavily on CPU decoding, with GPU acceleration optional and limited, so CPU load must be planned for. The same guide's specification for a smaller setup of 1 to 4 cameras is a quad core CPU of Intel i5 or Ryzen 5 class, 8 GB of RAM minimum, and a gigabit network connection, on Ubuntu 24.04 LTS. An older laptop under that class can still run it, by spending less per camera: lower analysis frame rates and a low resolution substream for motion detection, with the full resolution stream recorded. Both systems, along with Shinobi, the third open source option in the comparisons, accept any camera that exposes an RTSP stream, and Frigate's docs add that cameras outputting H.264 video offer the most compatibility.</p>
+<table><tr><th>Question</th><th>Frigate</th><th>ZoneMinder</th></tr>
+<tr><td>What does it spend?</td><td>Detector capacity; wants AVX and AVX2 plus an iGPU or accelerator</td><td>Plain CPU on decoding and motion analysis</td></tr>
+<tr><td>Best laptop match</td><td>6th generation Intel or newer, for OpenVINO on the iGPU</td><td>Quad core with 8 GB RAM, camera count kept small</td></tr>
+<tr><td>Object detection</td><td>Built around it; people, cars, and animals as events</td><td>Motion zones first; object detection is an add on</td></tr>
+<tr><td>Storage habit</td><td>Detection runs continuously, recording is event based</td><td>Configurable; continuous recording will fill a laptop drive fast</td></tr>
+<tr><td>Skip it when</td><td>The CPU predates AVX and no detector is available</td><td>The plan is many cameras at full frame rate analysis</td></tr></table>
+<h2>The retention math on the drive you actually have</h2>
+<p>Storage is where laptop projects quietly fail, so run the numbers before installing anything. A current self hosting guide's planning table puts 1080p video at a typical 4 Mbps at about 43 GB per camera per day, and about 1.3 TB per camera per month. A four camera system recording continuously at 1080p consumes 1 to 2 TB per week, per a current open source NVR comparison. Now place a typical retired laptop drive next to those figures:</p>
+<table><tr><th>Setup on a 500 GB drive</th><th>Daily use</th><th>Retention you actually get</th></tr>
+<tr><td>2 cameras, continuous 1080p</td><td>About 86 GB</td><td>Under 6 days</td></tr>
+<tr><td>4 cameras, continuous 1080p</td><td>About 172 GB</td><td>Under 3 days</td></tr>
+<tr><td>4 cameras, event only recording</td><td>A small fraction of continuous, set by how busy the cameras are</td><td>Weeks, which is the point of the setting</td></tr></table>
+<p>The conclusion the math forces is the setup this article recommends: on a laptop drive, continuous recording is a demo, not a system. Event only recording, which the self hosting guide identifies as the most storage efficient strategy in Frigate's approach of continuous detection with recording only when something of interest appears, is what turns three days into a useful archive. A USB external drive is the honest upgrade path when the household wants longer retention, bought after the system proves itself, not before.</p>
+<h2>The setup, in order</h2>
+<ol>
+<li>Check the processor first. Confirm the laptop CPU carries AVX and AVX2 if Frigate is the plan, and confirm it is 6th generation Intel or newer if OpenVINO will do the detecting. Otherwise route to ZoneMinder and a small camera count.</li>
+<li>Wipe the laptop and install a current Linux, Debian for the Frigate route or Ubuntu 24.04 LTS for the ZoneMinder route, per each project's own guidance.</li>
+<li>Put the laptop on a wired network connection where it will live, on a hard surface with its vents clear, and set it to stay awake with the lid closed or open, never asleep.</li>
+<li>Install the chosen software and open its web interface from another device on the home network. That page loading is the first success check.</li>
+<li>Add one camera only. Confirm it exposes an RTSP stream, set its substream for detection and its main stream for recording, and watch CPU load for an hour.</li>
+<li>Set recording to events, set the retention limit to fit the drive math above, and confirm old footage is pruned rather than the disk filling silently.</li>
+<li>Add the remaining cameras one at a time, rechecking CPU and the daily storage figure after each.</li>
+<li>Keep access on the home network. Remote viewing, if it is ever needed, belongs behind a VPN on the router, never a port forwarded straight to the recorder.</li>
+</ol>
+<p>Success looks like this: every camera shows in the web interface, an event walked through a camera's view is recorded and playable the next morning, the storage graph is growing at the rate the math predicted, and the laptop is warm, not hot, with its fan at a steady level rather than a constant maximum. Frigate's documentation carries one more camera note worth acting on: WiFi cameras are not recommended for this work because their streams are less reliable and lose video data, especially as camera counts rise. Wired cameras, or at least the busiest camera wired, keep the recorder honest.</p>
+<h2>The decision, by laptop</h2>
+<p>A 6th generation Intel laptop or newer with 8 GB of RAM is a Frigate machine: run OpenVINO on the iGPU, record events, and expect a tidy two to four camera household system. A quad core laptop that predates that graphics generation is a ZoneMinder machine with modest settings and the same event discipline. A dual core laptop with 4 GB of RAM is a one or two camera machine at most, whichever software it runs, and a household wanting more cameras than that is shopping for different hardware, which is a legitimate answer. What none of them should be is a cloud subscription replacement that phones footage to a third party by default: the local drive, the local network, and the retention math you did yourself are the whole point of the conversion.</p>
+<p>— Dex Carter, Tech Writer</p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Tech, New Life. DIY project notes for personal use. Content is for information only. Before repurposing, donating, or recycling any device: back up anything you want to keep, wipe your personal data, and unplug equipment before opening or rearranging it. Check local rules for e-waste disposal.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

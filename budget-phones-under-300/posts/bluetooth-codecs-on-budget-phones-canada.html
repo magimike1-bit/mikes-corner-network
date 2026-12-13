@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluetooth Codecs on a Budget Phone: Check aptX and LDAC Before You Buy Earbuds | Budget Phones Under $300</title>
+<meta name="description" content="Bluetooth 5.3 on the box does not tell you the codec. Compare SBC, AAC, aptX and LDAC on sourced bitrates, see why the chip matters, and run the Developer Options check before buying earbuds.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html">Budget Phones Under $300</a>
+    <p class="tagline">Smart buying advice for the affordable phone segment</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/index.html">&larr; All guides</a>
+
+  <h1>Bluetooth codecs on a budget phone: check aptX and LDAC before you buy earbuds</h1>
+  <p class="meta">Audio specs &middot; 6 min read &middot; Published 2026-12-13 &middot; Last updated 2026-12-13</p><figure class="post-figure">
+  <img class="post-image" src="../images/bluetooth-codecs-on-budget-phones-canada.jpg" alt="Smartphone and wireless earbuds linked by glowing cyan sound waves on a dark background" loading="lazy" width="1200" height="600">
+  <figcaption>The codec is chosen by both ends of the chain, phone and earbuds together.</figcaption>
+</figure>
+
+
+
+  <p>Your earbuds list LDAC on the box, your phone lists Bluetooth 5.3 on its box, so the pair should connect at LDAC quality, right? Not necessarily. The Bluetooth version number and the audio codec are two different specs. A phone and a pair of earbuds can only use a codec that both ends support, and if they share nothing better, the connection falls back to SBC, the universal baseline. On a budget phone, that fallback is the outcome buyers pay to avoid without ever checking.</p>
+
+  <h2>The four codecs, on numbers</h2>
+  <p>A codec is the compression method that squeezes music into the Bluetooth stream. Bitrate sets the ceiling for detail, and latency sets the delay before you hear it. The table below uses the figures published in the codec comparison in the research packet for this guide, checked December 13, 2026.</p>
+  <table>
+    <tr><th>Codec</th><th>Maximum bitrate</th><th>Latency</th><th>What decides support</th></tr>
+    <tr><td>SBC</td><td>About 328 kbps</td><td>About 220 ms</td><td>Mandatory in the Bluetooth A2DP standard, so every device supports it</td></tr>
+    <tr><td>AAC</td><td>256 to 320 kbps</td><td>About 120 ms</td><td>Reliable on iPhone, variable on Android because encoder quality differs by maker</td></tr>
+    <tr><td>aptX</td><td>352 kbps</td><td>About 70 ms</td><td>Qualcomm codec, common on Snapdragon phones, absent from iPhones</td></tr>
+    <tr><td>LDAC</td><td>Up to 990 kbps</td><td>About 200 ms</td><td>Sony codec built into Android since version 8.0, with 330, 660 and 990 kbps modes</td></tr>
+  </table>
+  <p>Read the table with one caution. A higher bitrate is a higher ceiling, not a promise. LDAC at its 990 kbps mode can carry 24 bit, 96 kHz audio, but many devices default to a lower LDAC mode to protect the connection, and the comparison source notes that fit and driver quality matter more than codec for most listeners, followed by noise cancelling, with codec after those. Codec shopping makes sense after fit. It makes no sense before the support check.</p>
+  <p>Latency cuts the other way. Standard aptX, at about 70 ms in the same comparison, suits video and casual gaming better than LDAC at about 200 ms. A buyer who watches a lot of video on a phone may prefer a confirmed aptX pairing over an unconfirmed LDAC headline, even though LDAC wins the bitrate column by a wide margin.</p>
+
+  <h2>Why the chip decides more than the Bluetooth version</h2>
+  <p>Two current budget phones show the pattern. The Samsung Galaxy A17 5G lists Bluetooth 5.3 and an Exynos 1330 processor in its Canadian retailer spec listing, with 4 GB of RAM, 128 GB of storage and a 5,000 mAh battery. The Motorola Moto G (2025) also lists Bluetooth 5.3, but its processor is a MediaTek Dimensity 6300, with Android 15 in the review spec table. Same Bluetooth version, different chip families, and the codec question follows the chip, not the version number.</p>
+  <p>aptX is the clearest case. Codec references agree that aptX support depends on a Qualcomm processor with aptX licensing, and that MediaTek powered budget phones often omit it. Neither budget phone named above uses a Snapdragon chip, so a buyer should not assume aptX from the Bluetooth line alone. The honest status for both phones is unverified until the codec menu on the actual handset is opened. That is a gap in published specifications, not a verdict against either phone.</p>
+  <p>LDAC follows a different path. Sony contributed LDAC to the Android Open Source Project in 2017, and it has been part of Android since version 8.0. That makes LDAC the more likely upgrade codec on a recent budget Android phone. Likelihood is still not confirmation, because codec references also note that makers implement LDAC and AAC unevenly, and some budget phones handle AAC poorly enough that SBC can be the safer result. Published spec sheets rarely print a full codec list for this price class, which is exactly why the check below exists.</p>
+  <p>Price does not settle it either. The Galaxy A17 5G was listed at CA$309.99 in a Best Buy Canada marketplace listing checked December 13, 2026, just above this site's nameplate band, and price has never been a codec guarantee at any level. Spend the earbud money only after the phone side of the chain is confirmed.</p>
+
+  <h2>Check the codec before you pay for earbuds</h2>
+  <p>This procedure follows the method described by Android Authority for the hidden codec menu. It takes a few minutes and works best with the earbuds you plan to buy, or a borrowed pair with the codec you care about.</p>
+  <ol>
+    <li><strong>Pair the headphones first.</strong> Connect the earbuds or headphones to the phone by Bluetooth and play a short piece of music, so the phone has an active audio connection to report on.</li>
+    <li><strong>Unlock Developer Options.</strong> Open Settings, then About Phone, find Build Number, and tap it repeatedly until the phone confirms developer access. The phone may ask for your lock screen code.</li>
+    <li><strong>Open the codec menu.</strong> Return to Settings, open Developer Options, scroll to the networking or Bluetooth section, and open Bluetooth Audio Codec. Record the codec shown as selected before changing anything.</li>
+    <li><strong>Read the list, not the headline.</strong> The menu can show SBC, AAC, aptX, aptX HD, aptX Adaptive, LDAC and other options depending on the phone and the connected headphones. An option that is greyed out is not supported for that pairing.</li>
+    <li><strong>Match both ends.</strong> Compare the phone list with the codec list printed by the earbud maker. Buy for a codec that appears on both lists. If the only shared codec is SBC, price the earbuds as SBC earbuds, however the box is decorated.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the Bluetooth Audio Codec menu names the codec you intend to buy for, with your headphones connected, and that same codec appears in the earbud maker's own specifications. Anything less is a guess, and guesses fall back to SBC.</p>
+
+  <h2>Buy the earbuds your phone can actually feed</h2>
+  <p>The decision rule is short. If the menu confirms LDAC and music quality is the priority, LDAC earbuds are a rational buy, with the understanding that the phone may choose a lower LDAC mode in a crowded radio environment. If the menu confirms aptX and video or gaming matters more, aptX earbuds fit the lower latency figure. If the menu shows only SBC and AAC, spend on fit, driver quality and noise cancelling instead of a codec badge, because those are the factors the comparison source ranks ahead of codec for everyday listening. And if a seller cannot show you the codec menu on the phone you are buying, treat the codec as unknown and price the whole purchase accordingly.</p>
+
+  <div class="take">
+    <p><strong class="take-label">Our take:</strong> Bluetooth 5.3 appears on both the Galaxy A17 5G and the Moto G (2025), and it answers none of the codec questions. SBC at about 328 kbps is the guaranteed floor, LDAC up to 990 kbps is the likely Android upgrade, and aptX at 352 kbps depends on Qualcomm licensing that budget Exynos and MediaTek phones often lack. Open the codec menu, match both lists, then buy.</p>
+  </div>
+
+  <p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="disclaimer">Buying advice reflects the author's opinion and general guidance. Specs and prices change fast, always check current details with the retailer before you buy.</p>
+    <p>Budget Phones Under $300, buying advice for the affordable phone segment.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/index.html">Home</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -44,7 +44,6 @@ a:hover{color:var(--accent-dark);text-decoration:underline}
   font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--ink);
 }
 .brand:hover{color:var(--accent);text-decoration:none}
-.brand .logo{width:42px;height:42px;border-radius:10px;object-fit:cover}
 .site-nav{display:flex;gap:4px;flex-wrap:wrap}
 .site-nav a{
   color:var(--ink-soft);font-weight:600;font-size:.92rem;

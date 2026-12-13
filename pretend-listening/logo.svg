@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pretending to Listen logo: headphones with a winking face and music note">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#73177f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M128 250 Q128 118 256 106 Q384 118 384 250" fill="none" stroke="#fdf6ec" stroke-width="30" stroke-linecap="round"/>
+  <rect x="98" y="238" width="62" height="116" rx="28" fill="#fdf6ec"/>
+  <rect x="352" y="238" width="62" height="116" rx="28" fill="#fdf6ec"/>
+  <circle cx="212" cy="268" r="14" fill="#701a75"/>
+  <path d="M282 268 Q300 254 318 268" fill="none" stroke="#701a75" stroke-width="13" stroke-linecap="round"/>
+  <path d="M206 336 Q256 372 306 336" fill="none" stroke="#701a75" stroke-width="15" stroke-linecap="round"/>
+  <path d="M356 150 L356 104 L404 116 L404 162" fill="none" stroke="#ffd166" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="338" cy="164" r="17" fill="#ffd166"/>
+  <circle cx="386" cy="176" r="17" fill="#ffd166"/>
+</svg>

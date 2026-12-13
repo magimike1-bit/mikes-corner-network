@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pet Insurance 101 logo: a paw print inside a shield">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7490"/>
+      <stop offset="1" stop-color="#084656"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M256 76 L396 128 L396 262 Q396 372 256 436 Q116 372 116 262 L116 128 Z" fill="#fdf6ec"/>
+  <ellipse cx="256" cy="290" rx="58" ry="46" fill="#155e75"/>
+  <circle cx="182" cy="226" r="24" fill="#155e75"/>
+  <circle cx="226" cy="192" r="26" fill="#155e75"/>
+  <circle cx="286" cy="192" r="26" fill="#155e75"/>
+  <circle cx="330" cy="226" r="24" fill="#155e75"/>
+  <path d="M256 96 L256 130 M196 116 L214 142 M316 116 L298 142" stroke="#ffd166" stroke-width="10" stroke-linecap="round" opacity="0.0"/>
+</svg>

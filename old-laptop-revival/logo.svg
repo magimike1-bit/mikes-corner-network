@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Old Laptop Revival logo: a laptop with a circular revival arrow">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c2410c"/>
+      <stop offset="1" stop-color="#742707"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <rect x="116" y="140" width="280" height="196" rx="16" fill="#fdf6ec"/>
+  <rect x="140" y="164" width="232" height="148" rx="8" fill="#7c2d12" opacity="0.30"/>
+  <path d="M92 372 L420 372 L448 420 L64 420 Z" fill="#fdf6ec"/>
+  <path d="M300 208 A52 52 0 1 0 308 262" fill="none" stroke="#ffd166" stroke-width="22" stroke-linecap="round"/>
+  <path d="M316 178 L312 216 L276 200 Z" fill="#ffd166"/>
+  <circle cx="256" cy="238" r="10" fill="#fdf6ec"/>
+</svg>

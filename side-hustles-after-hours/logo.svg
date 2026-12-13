@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Side Hustles After Hours logo: a crescent moon over a coin with a dollar sign">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#047857"/>
+      <stop offset="1" stop-color="#024834"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M330 96 A120 120 0 1 0 416 208 A96 96 0 0 1 330 96 Z" fill="#ffd166"/>
+  <circle cx="168" cy="150" r="10" fill="#fdf6ec"/>
+  <circle cx="120" cy="230" r="7" fill="#fdf6ec" opacity="0.8"/>
+  <circle cx="216" cy="96" r="7" fill="#fdf6ec" opacity="0.8"/>
+  <circle cx="256" cy="330" r="86" fill="#fdf6ec"/>
+  <circle cx="256" cy="330" r="66" fill="none" stroke="#047857" stroke-width="8" opacity="0.55"/>
+  <text x="256" y="362" font-size="88" font-weight="800" text-anchor="middle" fill="#047857" font-family="Arial, Helvetica, sans-serif">$</text>
+</svg>

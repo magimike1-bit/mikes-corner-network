@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Winter Car Care Basics logo: a car under a large snowflake">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#014f77"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <g stroke="#fdf6ec" stroke-width="13" stroke-linecap="round">
+    <path d="M256 66 L256 150 M218 88 L256 112 L294 88 M218 128 L256 104 L294 128"/>
+  </g>
+  <path d="M104 330 L126 268 Q132 248 158 244 L196 190 Q204 178 222 178 L306 178 Q324 178 334 192 L366 242 Q398 248 404 272 L408 330 Q408 348 390 348 L372 348 A40 40 0 0 0 296 348 L216 348 A40 40 0 0 0 140 348 L122 348 Q104 348 104 330 Z" fill="#fdf6ec"/>
+  <path d="M212 196 L226 240 L286 240 L300 196 Z" fill="#0284c7" opacity="0.65"/>
+  <path d="M156 244 L196 244 L196 240 M316 240 L356 244" fill="#0284c7" opacity="0.65"/>
+  <circle cx="178" cy="348" r="30" fill="#12222e"/><circle cx="178" cy="348" r="13" fill="#fdf6ec"/>
+  <circle cx="334" cy="348" r="30" fill="#12222e"/><circle cx="334" cy="348" r="13" fill="#fdf6ec"/>
+  <path d="M120 402 L392 402" stroke="#ffd166" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+</svg>

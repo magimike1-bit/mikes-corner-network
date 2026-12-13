@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Toast Creations logo: a slice of toast with a smiling spread swirl">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b45309"/>
+      <stop offset="1" stop-color="#6c3205"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M148 170 Q110 170 110 128 Q110 84 176 78 L336 78 Q402 84 402 128 Q402 170 364 170 L364 396 Q364 420 340 420 L172 420 Q148 420 148 396 Z" fill="#fdf6ec"/>
+  <path d="M172 186 Q148 186 148 152 Q148 112 190 106 L322 106 Q364 112 364 152 Q364 186 340 186 L340 392 L172 392 Z" fill="#ffd166" opacity="0.85"/>
+  <circle cx="216" cy="248" r="13" fill="#7a3804"/>
+  <circle cx="296" cy="248" r="13" fill="#7a3804"/>
+  <path d="M222 306 Q256 336 290 306" fill="none" stroke="#7a3804" stroke-width="13" stroke-linecap="round"/>
+  <circle cx="188" cy="282" r="14" fill="#e0651f" opacity="0.55"/>
+  <circle cx="324" cy="282" r="14" fill="#e0651f" opacity="0.55"/>
+</svg>

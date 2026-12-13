@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mike's Corner Site Hub logo: a central hub node with spokes to satellite sites">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a3412"/>
+      <stop offset="1" stop-color="#5c1f0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M256 256 L140 140 M256 256 L372 140 M256 256 L140 372 M256 256 L372 372 M256 256 L256 116 M256 256 L256 396" stroke="#fdf6ec" stroke-width="17" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="140" cy="140" r="30" fill="#ffd166"/>
+  <circle cx="372" cy="140" r="30" fill="#fdf6ec"/>
+  <circle cx="140" cy="372" r="30" fill="#fdf6ec"/>
+  <circle cx="372" cy="372" r="30" fill="#ffd166"/>
+  <circle cx="256" cy="116" r="26" fill="#fdf6ec"/>
+  <circle cx="256" cy="396" r="26" fill="#fdf6ec"/>
+  <circle cx="256" cy="256" r="52" fill="#fdf6ec"/>
+  <circle cx="256" cy="256" r="26" fill="#9a3412"/>
+</svg>

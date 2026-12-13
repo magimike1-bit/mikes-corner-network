@@ -298,3 +298,10 @@ main { padding: 8px 0 56px; }
 .site-nav a{color:var(--muted,#666);text-decoration:none;margin-right:18px;padding:2px 0}
 .site-nav a:hover{color:var(--accent,#c2410c)}
 .site-nav a.active{color:var(--accent,#c2410c);font-weight:700;border-bottom:2px solid var(--accent,#c2410c)}
+
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  vertical-align: -10px;
+  margin-right: .5rem;
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Teen Money Lessons logo: a piggy bank with a coin dropping in">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#177245"/>
+      <stop offset="1" stop-color="#0e4429"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <circle cx="330" cy="118" r="42" fill="#ffd166" stroke="#0a2c1a" stroke-width="6"/>
+  <text x="330" y="140" font-size="52" font-weight="800" text-anchor="middle" fill="#0a2c1a" font-family="Arial, Helvetica, sans-serif">$</text>
+  <path d="M118 262 Q118 182 226 172 L286 172 Q394 182 394 262 Q394 322 344 348 L350 386 L306 386 L296 360 L216 360 L206 386 L162 386 L168 348 Q118 322 118 262 Z" fill="#fdf6ec"/>
+  <circle cx="330" cy="252" r="15" fill="#177245"/>
+  <path d="M132 224 Q110 200 132 182" fill="none" stroke="#fdf6ec" stroke-width="13" stroke-linecap="round"/>
+  <ellipse cx="392" cy="256" rx="18" ry="24" fill="#fdf6ec"/>
+  <path d="M226 172 L286 172" stroke="#177245" stroke-width="12" stroke-linecap="round"/>
+</svg>

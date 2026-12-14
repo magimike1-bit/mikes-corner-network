@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Year-End Money Moves logo: a calendar page with a dollar coin">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b5bdb"/>
+      <stop offset="1" stop-color="#233783"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <rect x="106" y="128" width="300" height="280" rx="24" fill="#fdf6ec"/>
+  <path d="M106 152 Q106 128 130 128 L382 128 Q406 128 406 152 L406 208 L106 208 Z" fill="#ffd166"/>
+  <rect x="166" y="94" width="26" height="62" rx="13" fill="#fdf6ec"/>
+  <rect x="320" y="94" width="26" height="62" rx="13" fill="#fdf6ec"/>
+  <circle cx="330" cy="318" r="58" fill="#3b5bdb"/>
+  <text x="330" y="340" font-size="66" font-weight="800" text-anchor="middle" fill="#fdf6ec" font-family="Arial, Helvetica, sans-serif">$</text>
+  <path d="M150 262 L232 262 M150 312 L238 312" stroke="#3b5bdb" stroke-width="17" stroke-linecap="round" opacity="0.5"/>
+</svg>

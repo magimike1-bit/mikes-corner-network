@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Winter Home Heating Savings logo: a house with a flame in the doorway">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c05621"/>
+      <stop offset="1" stop-color="#733414"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <path d="M96 262 L256 118 L416 262 L376 262 L376 404 L136 404 L136 262 Z" fill="#fdf6ec"/>
+  <path d="M256 208 Q286 258 300 292 Q316 330 296 366 Q280 394 256 396 Q232 394 216 366 Q196 330 212 292 Q226 258 256 208 Z" fill="#c05621"/>
+  <path d="M256 292 Q272 322 272 346 Q272 368 256 372 Q240 368 240 346 Q240 322 256 292 Z" fill="#ffd166"/>
+  <rect x="330" y="150" width="34" height="70" fill="#fdf6ec"/>
+</svg>

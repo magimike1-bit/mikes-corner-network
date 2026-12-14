@@ -1504,7 +1504,16 @@
       "meta_description": "Google Workspace verified list pricing and current promotions. Gmail, Drive and Docs for business, priced in CAD. Checked 2026-11-15 by Mike, editor of PlanPrice.",
       "canadian_note": "Prices above are Google's published Canadian-dollar list, no conversion needed.",
       "batch_template": true,
-      "batch_checked_date": "2026-11-15"
+      "batch_checked_date": "2026-11-15",
+      "seat_reduction": {
+        "mid_term": "Licences can be added at any time on the Annual/Fixed-Term Plan, and the price goes up. Licences cannot be reduced mid term at all: there is no reduction window. Until renewal you pay for every licence purchased, and cancelling early charges the remaining balance of the contract, with no refunds issued.",
+        "window": "None. A reduction is possible only when renewing the plan at the end of the contract.",
+        "schedule_ahead": "Google documents the reduction as a change made when the plan renews, so the lower count takes effect at renewal. Switching from the Annual/Fixed-Term Plan to the Flexible Plan is likewise possible only during a free trial or at renewal.",
+        "flexibility_premium": "The Flexible Plan costs 20% more per user than the Annual/Fixed-Term Plan (Business Starter is C$11.00 against C$9.20 per user per month at Canadian list prices) and buys the right to add or remove user accounts at any time and to cancel without penalty.",
+        "worked_example": "Worked line: a team of 15 on Business Starter on the annual plan at C$9.20 per user per month loses 3 people in month two. Those 3 licences stay billed for the remaining 10 months: 3 licences at C$9.20 for 10 months is C$276.00 paid for licences nobody uses, until the count can be lowered at renewal.",
+        "checked": "2026-12-13",
+        "source": "Google Workspace Help, Compare Flexible and Annual/Fixed-Term payment plans, checked 2026-12-13"
+      }
     },
     {
       "slug": "microsoft-365",
@@ -1546,7 +1555,16 @@
       "meta_description": "Microsoft 365 verified list pricing and current promotions. Office apps, Teams and business email, priced in CAD. Checked 2026-11-15 by Mike, editor of PlanPrice.",
       "canadian_note": "Prices above are Microsoft's published Canadian-dollar list for annual commitment.",
       "batch_template": true,
-      "batch_checked_date": "2026-11-15"
+      "batch_checked_date": "2026-11-15",
+      "seat_reduction": {
+        "mid_term": "Seats can be added at any time, and added seats run to the end of the current term. Seats can be removed mid term only inside the window below. Once the window closes, the seat count stays billed until the term ends, even on an annual term paid monthly and even if nobody uses the seats.",
+        "window": "Seven days (168 hours) from purchase, from renewal, or from the day those seats were added. A reduction inside the window is refunded on a prorated basis, calculated daily. Each batch of added seats carries its own seven day window, and a mid term reduction cannot exceed the seats still inside a window.",
+        "schedule_ahead": "Yes. A reduction can be scheduled in advance to take effect on the renewal date, as long as the subscription is active and auto renew is on. Changing the seat count or turning auto renew off before renewal discards the scheduled change, so audit seats before renewal and again inside the seven days after it.",
+        "flexibility_premium": "A month to month term costs 20% more than the annual rate and can be reduced at each monthly renewal. An annual term billed monthly costs 5% more than the same term paid upfront, and the 5% buys cash flow only: the seat count is still locked outside the seven day window.",
+        "worked_example": "Worked line: a team of 15 on Business Basic at C$9.50 per seat per month loses 3 people in month two, after the window has closed. Those 3 seats stay billed for the remaining 10 months: 3 seats at C$9.50 for 10 months is C$285.00 paid for seats nobody uses, until a scheduled reduction takes effect at renewal. If the same team adds 2 seats in month five, only those 2 seats can be removed, and only in their own first seven days.",
+        "checked": "2026-12-13",
+        "source": "Microsoft New Commerce Experience cancellation policy on Microsoft Learn, as summarised by CSP partners Noventiq, Sovaro and MirageInfo (a Canadian CSP), checked 2026-12-13"
+      }
     },
     {
       "slug": "salesforce",

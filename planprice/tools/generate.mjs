@@ -1313,6 +1313,17 @@ ${rows.join("\n")}
         <p class="section-sub">Bucket rule checked ${esc(p.seat_buckets.checked)} against the vendor's published support pages.</p>
       </section>`);
   }
+  if (p.seat_reduction) {
+    blocks.push(`      <section class="section meter">
+        <h2>Seat reductions: when the count can go down</h2>
+        <p><strong>Mid term:</strong> ${esc(p.seat_reduction.mid_term)}</p>
+        <p><strong>Reduction window:</strong> ${esc(p.seat_reduction.window)}</p>
+        <p><strong>Scheduled for renewal:</strong> ${esc(p.seat_reduction.schedule_ahead)}</p>
+        <p><strong>What flexibility costs:</strong> ${esc(p.seat_reduction.flexibility_premium)}</p>
+        <p>${esc(p.seat_reduction.worked_example)}</p>
+        <p class="section-sub">Seat reduction rules checked ${esc(p.seat_reduction.checked)} against the vendor's published terms and CSP partner guides. Source: ${esc(p.seat_reduction.source)}.</p>
+      </section>`);
+  }
   return blocks.join("\n");
 }
 
@@ -1326,6 +1337,7 @@ function compareMeterLines(set) {
     if (p.entry_cap) lines.push(`<li><strong>${esc(p.name)}:</strong> ${esc(p.entry_cap.cap)} ${esc(p.entry_cap.counting)}</li>`);
     if (p.guest_billing) lines.push(`<li><strong>${esc(p.name)}:</strong> ${esc(p.guest_billing.autocharge)}</li>`);
     if (p.seat_buckets) lines.push(`<li><strong>${esc(p.name)}:</strong> ${esc(p.seat_buckets.rule)}</li>`);
+    if (p.seat_reduction) lines.push(`<li><strong>${esc(p.name)}:</strong> seat reductions: ${esc(p.seat_reduction.window)}</li>`);
   }
   if (!lines.length) return "";
   return `

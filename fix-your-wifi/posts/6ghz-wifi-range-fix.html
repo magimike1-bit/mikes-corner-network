@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6 GHz Wi-Fi Drops in the Next Room? Fix the Short Range on Wi-Fi 6E and 7 | Fix Your Wi-Fi</title>
+<meta name="description" content="6 GHz is fast beside the router and gone one room over. Work the adjustable settings: WPA3, scanning channels, channel width, placement, and per room band choice, proven by a same spot comparison.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="" width="36" height="36"> Fix Your Wi-Fi</a>
+    <p class="tagline">Plain-English fixes for slow, spotty home Wi-Fi</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="../index.html">&larr; All guides</a>
+  <h1>6 GHz Wi-Fi drops in the next room: fixing short range on the 6 GHz band</h1>
+  <p class="meta">Fixes &middot; 9 min read</p>
+
+  <p>The marketing version says 6 GHz is the fast lane, so a connection that
+  dies one room away feels like a defect. It is not a defect, and it is
+  rarely a fault. The 6 GHz band generally loses more signal over distance
+  and through building materials than 5 GHz or 2.4 GHz, by design of the
+  physics: higher frequency, greater loss, less margin at the wall. In the
+  same room, or across an open path, the band is excellent. One room over,
+  behind a partition and a bookcase, the margin can be gone. The fix is not
+  to argue with the physics. The fix is to work the short list of things
+  that are adjustable, prove which rooms 6 GHz can honestly serve, and stop
+  asking it to serve the others.</p>
+
+  <h2>What the band comparison proves</h2>
+  <p>No universal per wall number exists, and any guide that quotes one is
+  inventing it. Material, thickness, the angle the signal crosses at,
+  placement, transmit power, antenna design, and the client device all move
+  the result. The client half matters more than most owners expect: a
+  router can show a strong 6 GHz signal nearby while a low power phone or
+  laptop fails in the next room, because the weaker direction of a two way
+  link decides whether the connection holds. Downloads can look fine while
+  uploads, calls, and backups fail on that thin uplink margin.</p>
+  <p>So the diagnosis is a comparison, run at the exact spot that fails,
+  with the same device: signal level, link rate, and stability on 6 GHz
+  against the same readings on 5 GHz. The comparison, not the band label,
+  assigns each room its band.</p>
+  <table>
+    <thead>
+      <tr><th>Comparison result in the problem room</th><th>Verdict</th><th>Fix that follows</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>6 GHz never appears, or appears and refuses to join</td><td>A discovery or security trap, not range</td><td>Steps 2 and 3 of the procedure: security mode and channel checks</td></tr>
+      <tr><td>6 GHz joins, speed is high, then drops during calls or uploads</td><td>Uplink margin too thin at that path</td><td>Narrow the channel width, then move the access point for a straighter path</td></tr>
+      <tr><td>6 GHz weak and unstable, 5 GHz steady at the same spot</td><td>The room is past honest 6 GHz range</td><td>Serve the room on 5 GHz; reserve 6 GHz for rooms with an open path</td></tr>
+      <tr><td>Both bands weak at the same spot</td><td>A coverage hole, not a band problem</td><td>Add an access point or node in or near the room, wired if at all possible</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The fix procedure: settings, width, and placement</h2>
+  <ol>
+    <li><strong>Confirm both ends support 6 GHz.</strong> The router must
+    offer Wi-Fi 6E or Wi-Fi 7, and the device must list 6 GHz support. A
+    product labelled only Wi-Fi 6 may cover 2.4 and 5 GHz with no 6 GHz
+    radio at all, and no router setting adds one.</li>
+    <li><strong>Set the security the band requires.</strong> In the router
+    admin page or app, open the wireless security settings for the 6 GHz
+    band and set WPA3 Personal. WPA3 is mandatory on 6 GHz: NETGEAR states
+    that with a different WPA version, devices cannot connect to the
+    6 GHz band at all. On the 2.4 and 5 GHz bands, Apple recommends
+    WPA3 Personal, or WPA2/WPA3 Transitional where older devices must
+    join.</li>
+    <li><strong>Check the name and the control channel.</strong> Apple
+    recommends a single, unique name for all bands, and warns that a
+    6 GHz network under a different name is flagged by its devices as
+    having limited compatibility. Keep one name as the default. Then, in
+    the 6 GHz channel settings, leave the channel on Auto, as Apple
+    recommends, or set the primary control channel to a Preferred Scanning
+    Channel such as 37, 69, or 101: clients scan those channels first, and
+    a control channel outside the set can leave a device slow to find, or
+    unable to find, the band.</li>
+    <li><strong>Run the same spot comparison.</strong> Stand in the problem
+    room with the problem device. Record the signal and run a short speed
+    and call test on 6 GHz, then force the device onto 5 GHz, by joining a
+    separate 5 GHz name if one exists or by moving the test to a device
+    setting that prefers 5 GHz, and record the same readings. Include an
+    upload or a video call, not only a download.</li>
+    <li><strong>Narrow the 6 GHz channel width.</strong> In the 6 GHz
+    wireless settings, change the channel width from 160 MHz to 80 MHz and
+    retest the room. A wider channel needs more usable spectrum and signal
+    margin; an 80 MHz channel can remain usable where a 160 MHz channel
+    has too little margin to hold.</li>
+    <li><strong>Move the access point for a straighter path.</strong>
+    Central, high, and out in the open, with the path to the problem room
+    crossing fewer dense barriers, ideally through a doorway or hallway
+    rather than diagonally through a tiled bathroom or a foil backed wall.
+    A move of a few metres that avoids one dense barrier can help more
+    than any setting on this page. Retest after the move.</li>
+    <li><strong>Assign bands per room, on purpose.</strong> Where 6 GHz
+    still fails the comparison, let that room live on 5 GHz. With smart
+    steering or band steering turned on in the router wireless settings,
+    the router chooses; where a specific device keeps getting pushed back
+    onto a failing 6 GHz link, create a separate 5 GHz only name for that
+    room or device and join it there. A separate name is also the
+    documented way to force the opposite case, a capable device that must
+    prefer 6 GHz in a room where 6 GHz wins.</li>
+    <li><strong>If both bands fail the room, shorten the path.</strong>
+    Add an access point or mesh node in or near the room, wired back to
+    the main unit wherever a cable can reach. A wired backhaul serves the
+    room locally; a wireless backhaul crosses the same walls that defeated
+    the client link, and inherits the same problem.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> in each room, the device
+  holds its assigned band through a full evening, calls and uploads stay
+  stable in the problem room on whichever band the comparison chose, and
+  6 GHz devices in the open rooms keep their high link rates. Success is a
+  house where every room is on a band that can hold it, not a house where
+  every device reports 6 GHz.</p>
+
+  <h2>Which rooms get which band</h2>
+  <p>The decision framework is the comparison table, applied room by room.
+  Same room or open plan, with a compatible device: 6 GHz, at 80 or
+  160 MHz, verified with a sustained test rather than a peak. One ordinary
+  drywall partition: test both bands, and let the readings decide, since
+  placement and the client radio move the answer. Several walls, masonry,
+  concrete, or a floor in the path: expect thin 6 GHz margin, plan on
+  5 GHz, and treat a wired access point as the real upgrade for that room.
+  Low power indoor rules cap what a home 6 GHz radio may transmit, so no
+  firmware update repeals the range limit. What changes is where the
+  access point sits, how wide its channel runs, and which rooms are asked
+  to use the band at all.</p>
+
+  <p class="disclaimer">General information about home networking, not professional IT advice. Router and app menus vary by model; check the manual for the exact paths on a specific device.</p>
+  <p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">This site provides general information about home networking. It is not professional IT advice. If you are unsure about changing your router's settings, check your router's manual or ask your internet provider.</p>
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

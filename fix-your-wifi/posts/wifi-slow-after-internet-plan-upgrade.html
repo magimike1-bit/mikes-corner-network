@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wi-Fi Still Slow After Upgrading Your Internet Plan? Hunt the 100 Mbps Bottleneck | Fix Your Wi-Fi</title>
+<meta name="description" content="Paid for a faster plan and still stuck near 95 Mbps? One link in the wired path is negotiating at 100 Mbps. Audit each link by its link speed, cable category, and port class.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="" width="36" height="36"> Fix Your Wi-Fi</a>
+    <p class="tagline">Plain-English fixes for slow, spotty home Wi-Fi</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="../index.html">&larr; All guides</a>
+  <h1>Wi-Fi still slow after upgrading your internet plan: hunting the bottleneck</h1>
+  <p class="meta">Fixes &middot; 9 min read</p>
+
+  <p>95 Mbps. That is the number that gives this fault away. A household pays for
+  500 Mbps or 1,000 Mbps, runs a speed test, and lands within a few points of
+  95 Mbps every single time, wired or wireless, morning or night. A result
+  pinned just under 100 is not a slow plan and not a weak signal. It is one
+  link in the wired path negotiating at 100 Mbps, and every faster plan in the
+  world queues behind it. The upgrade did arrive. Something in the house is
+  holding it at the door.</p>
+
+  <h2>The 100 Mbps fingerprint</h2>
+  <p>The cap has a mechanical cause. A router, gateway, or switch with Fast
+  Ethernet ports caps the wired network at 100 Mbps even when the plan is
+  300, 600, or 1,000 Mbps. Only Gigabit Ethernet ports allow speeds up to
+  1 Gbps, and a multi-gigabit plan needs 2.5G ports or higher. Cabling can
+  impose the same ceiling: an older Category 5 cable holds a link to Fast
+  Ethernet speeds, while 1 Gbps needs at least Cat 5e. NETGEAR publishes the
+  same table in its switch guides: Category 5 for 100 Mbps, Category 5e or
+  higher for 1 Gbps, up to 100 metres of cable run.</p>
+  <p>There is a subtler version of the same fault. A cable can work at
+  100 Mbps and still fail at Gigabit speed, because the 100 Mbps standard
+  uses two wire pairs while Gigabit Ethernet uses all four pairs. One damaged
+  pair, one badly crimped connector, or one wall jack wired with only two
+  pairs leaves a cable that looks fine and tests fine at the old speed, then
+  silently refuses the new one. That is why the symptom survives a cable
+  swap test done carelessly: the replacement has to be a known good, factory
+  made Cat 5e or better cable, not another cable from the same drawer.</p>
+
+  <h2>The wired path, link by link</h2>
+  <table>
+    <thead>
+      <tr><th>Link</th><th>The check</th><th>What convicts it</th><th>The fix</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Gateway or modem port</td><td>Read the port class in the model specifications, and run the direct test in the procedure</td><td>The port is a 100 Mbps class port, or the direct wired test stays near 95 Mbps</td><td>Ask the provider for a gateway with Gigabit ports, or bridge it and use a router that has them</td></tr>
+      <tr><td>Patch or in-wall cable</td><td>Read the category printed on the jacket, then swap in a known good Cat 5e or Cat 6 cable and retest</td><td>The jacket says Cat 5, or the link speed jumps to 1 Gbps with the swap cable</td><td>Replace the run or the patch lead with Cat 5e or Cat 6; re-terminate a two pair wall jack with all four pairs</td></tr>
+      <tr><td>Switch</td><td>Read the link LEDs, or the link speed at the computer end</td><td>The switch is a 10/100 model, or one port reports 100 Mbps while others report 1 Gbps</td><td>Replace a 10/100 switch with a Gigabit switch; move the cable to a port that negotiates at 1 Gbps</td></tr>
+      <tr><td>Test device adapter</td><td>Check the adapter specifications and its reported link speed</td><td>The adapter is a 10/100 USB adapter or an old port that cannot negotiate Gigabit</td><td>Test with a device that has a Gigabit port; treat the adapter as part of the path, not as a neutral witness</td></tr>
+    </tbody>
+  </table>
+  <p>The LED version of the check is worth knowing for switches that publish
+  it. On the NETGEAR GS116v2, both port LEDs solid green mean a 1,000 Mbps
+  link, the left LED alone means 100 Mbps, and the right LED alone means
+  10 Mbps. A wall of left only LEDs on a Gigabit plan is the audit result
+  before any software is opened.</p>
+
+  <h2>The fix procedure: audit each link in order</h2>
+  <ol>
+    <li><strong>Write down the plan speed and the stuck speed.</strong> Note
+    the advertised download speed from the provider account, and the result
+    of one wired speed test. A result within a few points of 95 Mbps is the
+    fingerprint this procedure hunts.</li>
+    <li><strong>Pause the household traffic.</strong> Stop large downloads,
+    cloud sync, and streaming for the test window, so the measurement is the
+    path and not the competition.</li>
+    <li><strong>Read the negotiated link speed on the test computer.</strong>
+    On Windows, open the network adapter status, or run Get-NetAdapter in
+    PowerShell and read LinkSpeed. 100 Mbps confirms a 100 Mbps link;
+    1 Gbps means that hop negotiated at 1,000 Mbps. On a switch, read the
+    port LEDs against the maker table instead.</li>
+    <li><strong>Swap the first cable for a known good Cat 5e or Cat 6 patch
+    lead</strong>, directly between the gateway and the test computer, with
+    no switch and no wall jack in between. Retest the link speed and the
+    speed test. If both jump, the removed cable, jack, or switch was the
+    cap; reintroduce one piece at a time until the 100 Mbps reading
+    returns, and replace that piece.</li>
+    <li><strong>Check every remaining port class.</strong> Confirm the
+    gateway port, each switch, and the test adapter are Gigabit class in
+    their specifications. Any single 10/100 device in the chain caps the
+    whole chain, wherever it sits.</li>
+    <li><strong>Run the direct modem or gateway test.</strong> Connect the
+    test computer straight to the modem or gateway by Ethernet, bypassing
+    the router and every switch, and run the speed test again. This is the
+    branch point: a healthy result here clears the provider and convicts
+    the home path; a slow result here goes to the next section.</li>
+    <li><strong>Once the wired path clears, test Wi-Fi beside the router,
+    then in the problem room.</strong> Enable every band the router
+    supports in its wireless settings, since Apple notes that more bands
+    provide more capacity, and confirm the test device is on 5 GHz or
+    6 GHz for the near test. A wired pass with a wireless fail is a
+    coverage or band problem, not a plan problem.</li>
+    <li><strong>Turn on automatic firmware updates</strong> in the router
+    admin page, under its system or administration section, so the stability
+    and performance fixes Apple describes arrive without a manual hunt.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the test computer reports a
+  link speed of 1 Gbps on every wired hop, and a wired speed test lands
+  within roughly a tenth of the plan speed on the direct connection. Wi-Fi
+  beside the router then beats the old 95 Mbps ceiling by a wide margin. If
+  one hop still reports 100 Mbps, that hop is named, and it is the shopping
+  list.</p>
+
+  <h2>If the direct modem test is slow too</h2>
+  <p>A slow direct test changes the owner of the problem. Restart the modem
+  and router once, wait for the connection to stabilise, and repeat the
+  direct test with the known good cable. Still slow, and the remaining
+  suspects sit on the provider side: provisioning at the old plan speed, a
+  line fault, or a modem that cannot carry the new tier. One modem limit is
+  published plainly: DOCSIS 3.0 modems with 8 downstream channels cap at
+  around 300 to 400 Mbps, so a 1 Gbps cable plan behind one of those modems
+  needs a newer modem no matter what the home wiring looks like. Send the
+  provider the dated wired numbers, the plan speed, the cable used, and the
+  link speed reading. That file ends the reboot suggestion loop, because it
+  removes the home network from the argument.</p>
+
+  <h2>What to replace, and in what order</h2>
+  <p>Replace in the order the audit convicts, cheapest first: a patch lead,
+  then a wall jack termination, then a 10/100 switch, then an adapter, and
+  only then a gateway or router whose ports are the proven ceiling. The
+  decision rule is one line: no purchase outruns its evidence. A new router
+  behind a two pair wall jack delivers exactly the same 95 Mbps, with better
+  packaging.</p>
+
+  <p class="disclaimer">General information about home networking, not professional IT advice. Router and app menus vary by model; check the manual for the exact paths on a specific device.</p>
+  <p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">This site provides general information about home networking. It is not professional IT advice. If you are unsure about changing your router's settings, check your router's manual or ask your internet provider.</p>
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

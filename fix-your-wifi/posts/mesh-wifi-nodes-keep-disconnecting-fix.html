@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesh Wi-Fi Nodes Keep Disconnecting? Fix the Backhaul, Placement, and Wiring | Fix Your Wi-Fi</title>
+<meta name="description" content="One mesh node drops while the rest stay up? Diagnose its backhaul link: the swap test that separates a bad unit from a bad location, maker placement distances, and wired backhaul wiring rules.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="" width="36" height="36"> Fix Your Wi-Fi</a>
+    <p class="tagline">Plain-English fixes for slow, spotty home Wi-Fi</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="../index.html">&larr; All guides</a>
+  <h1>Mesh Wi-Fi nodes keep disconnecting: fixing backhaul, placement, and the wired option</h1>
+  <p class="meta">Troubleshooting &middot; 10 min read</p>
+
+  <p>Why does the same mesh node drop every evening while the others stay
+  up? Because a satellite lives or dies on a link most owners never look at.
+  A node holds two connections at once: one to the devices in its room, and
+  one back to the main unit, called the backhaul. The room can show full
+  bars while the backhaul underneath is marginal, and a marginal backhaul
+  does not fail politely at noon. It fails under load, through a warm room,
+  or when a neighbour network wakes up. Fixing a disconnecting node means
+  diagnosing that second link, in an order that separates a bad location
+  from a bad unit before any money moves.</p>
+
+  <h2>Which node, and what pattern?</h2>
+  <p>Start with the pattern, because the pattern names the suspect list.
+  One node dropping points at that node, its power, or its backhaul path.
+  Every node dropping at once points upstream, at the modem and the main
+  unit, and no satellite fix touches it. A node that drops and restarts,
+  with its uptime resetting, points at power or heat. A node that stays
+  powered but loses its link points at the backhaul itself. Note which case
+  applies, with times, before changing anything. One change at a time is
+  what turns the next hour into evidence instead of folklore.</p>
+
+  <h2>Unit or location: the swap test</h2>
+  <table>
+    <thead>
+      <tr><th>Test result</th><th>What it means</th><th>Next move</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>The fault follows the unit to the new location</td><td>The unit, its adapter, or its firmware is the problem</td><td>Try the unit on its own adapter in a wall outlet; update firmware; if drops continue, contact the maker</td></tr>
+      <tr><td>The fault stays at the location, with a known good unit</td><td>The location is the problem: distance, barriers, or interference at that spot</td><td>Placement procedure below, then wired backhaul if no wireless spot works</td></tr>
+      <tr><td>The node is stable on a temporary Ethernet cable</td><td>The wireless backhaul cannot hold that path</td><td>Make the wired backhaul permanent under the wiring rules below</td></tr>
+      <tr><td>All nodes drop together</td><td>The fault is upstream of the satellites</td><td>Power cycle modem first, then main unit, then nodes; escalate to the provider if the main unit drops on a wired test</td></tr>
+    </tbody>
+  </table>
+  <p>The swap itself is simple: exchange the failing satellite with a
+  working one, each in the other location, on their own adapters, and run
+  both for a day. TP-Link states the same test in its troubleshooting
+  guidance: swap the problematic satellite with a working one, and if the
+  problem follows the unit, contact the maker. Skipping this test is how
+  households end up with a replacement node dropping in exactly the same
+  corner.</p>
+
+  <h2>Placement against the maker numbers</h2>
+  <p>Placement has published numbers, and they are tighter than most living
+  rooms assume. eero places its nodes 20 to 30 feet apart, no more than
+  50 feet, in centralised locations. The node belongs halfway between the
+  gateway and the dead zone, not inside the dead zone: a node placed where
+  the signal already died has nothing strong to relay. Height matters in
+  the same guidance: a hard, flat surface at about halfway between floor
+  and ceiling, out in the open rather than inside a media cabinet, and away
+  from microwave ovens, metal furniture, and aquariums. Brick, stone, and
+  metal walls are the hard cases, and the fewer barriers between nodes,
+  the better the backhaul holds.</p>
+  <p>Those distances are one maker published guidance, used here as the
+  starting test for any system: bring the failing node inside that spacing,
+  in the open, for a full day. Stability at the test spot and failure at
+  the old spot is a placement verdict, and the permanent choices are a
+  different old spot or a wire.</p>
+
+  <h2>The fix procedure: stabilise, then wire</h2>
+  <ol>
+    <li><strong>Record the pattern.</strong> Which node, wired or wireless,
+    what times, and whether it restarts or only loses its link. Check the
+    node rating in the system app while it is failing.</li>
+    <li><strong>Rule out power.</strong> Plug the node straight into a wall
+    outlet with its own supplied adapter, off any smart plug or switched
+    strip, and out of any cabinet. A restarting node is a power case until
+    proven otherwise.</li>
+    <li><strong>Run the swap test</strong> from the table above for a day,
+    and write down whether the fault followed the unit or stayed at the
+    location.</li>
+    <li><strong>Retest placement.</strong> Move the node to a spot 20 to
+    30 feet from the main unit or the nearest working node, halfway toward
+    the room it serves, at half room height and in the open. Run it there
+    through the hours it used to fail.</li>
+    <li><strong>Bring every unit to the same firmware.</strong> In the
+    system app, open its settings or network settings section, check for
+    updates, and apply them to the main unit first, then the satellites.
+    A node that began dropping right after an update, or one unit lagging
+    the others, is a firmware case before it is a hardware case.</li>
+    <li><strong>Wire the problem node, temporarily first.</strong> Run a
+    long patch cable from the main unit to the node for a few hours.
+    Stability on the cable convicts the wireless backhaul and justifies
+    the permanent run.</li>
+    <li><strong>Make wired backhaul permanent, under the wiring rules.</strong>
+    On TP-Link Deco, the documented order is specific: set up every unit
+    wirelessly in the Deco app first, place the satellite, then cable it,
+    and Ethernet backhaul takes effect automatically. In Router mode, the
+    satellite must connect to the LAN port of the main Deco, or to a switch
+    connected to that LAN port, to avoid a network loop. In Access Point
+    mode, a satellite may connect to any Deco unit or to the main modem or
+    router. Only the cabled units switch; the rest keep Wi-Fi backhaul,
+    which TP-Link confirms is a supported mix.</li>
+    <li><strong>Verify in the app.</strong> On Deco, open the network map,
+    tap the satellite, and confirm it shows the Ethernet backhaul rather
+    than Wi-Fi. Other systems show the same fact on the node detail page:
+    wired or wireless, with the link quality beside it.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the node stays online through
+  the hours and the days it used to fail, the app shows a good backhaul
+  rating, or Ethernet, for that node, and devices in its room hold their
+  connection through an evening of normal use. Seven quiet days is a fix.
+  One quiet hour is a coincidence.</p>
+
+  <h2>When wired backhaul will not take</h2>
+  <p>A wired node that refuses to switch, or turns unstable once cabled,
+  has its own short list, and TP-Link publishes most of it. Check that the
+  IPTV feature is not claiming the port, since a port assigned to IPTV
+  cannot carry Ethernet backhaul. Try a different port and a different
+  cable. Connect two units directly, with no switch between them: stability
+  on the direct cable convicts the switch. Two switch behaviours explain
+  most cases. The switchover itself can create a short loop for 1 to
+  2 seconds, and a switch with loop detection may respond by blocking the
+  port, so loop detection goes off and the switch reboots before a retest.
+  And Deco backhaul runs on the IEEE 1905.1 protocol, which some switches,
+  mainly D-Link models in TP-Link testing, do not forward, leaving every
+  unit unstable in a loop. That switch gets replaced, not configured
+  around. A factory reset belongs after all of this, as the last resort:
+  it erases the pattern evidence, so it never goes first.</p>
+
+  <p class="disclaimer">General information about home networking, not professional IT advice. Router and app menus vary by model; check the manual for the exact paths on a specific device.</p>
+  <p>— Dex Carter, Tech Writer</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">This site provides general information about home networking. It is not professional IT advice. If you are unsure about changing your router's settings, check your router's manual or ask your internet provider.</p>
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

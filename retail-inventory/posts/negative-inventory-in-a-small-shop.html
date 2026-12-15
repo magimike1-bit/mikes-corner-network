@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negative Inventory in a Small Shop: Why On Hand Goes Below Zero and How to Clean It Up by Cause | Retail Inventory Management</title>
+<meta name="description" content="A negative stock balance means a transaction went missing, not that stock vanished. Classify each negative by cause, correct the root transaction first, and adjust only what is left.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Retail Inventory Management</a>
+    <p class="tagline">Practical inventory habits for independent retailers</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Negative inventory in a small shop: why on hand goes below zero and how to clean it up by cause</h1>
+  <p class="meta">Stock control &amp; records &middot; 7 min read</p>
+
+  <p>A stock balance of negative 4 does not mean four products vanished from the
+  shelf. A shelf cannot hold fewer than zero of anything. The number is a report
+  about paperwork: somewhere between the delivery door, the till, and the back
+  office, a transaction was skipped, doubled, or posted against the wrong
+  product, and the balance is the mark it left behind. That distinction decides
+  the fix. Adjusting the count to zero deletes the evidence and keeps the cause.
+  Finding the missing transaction repairs the quantity and the cost at the same
+  time, and it usually takes minutes once the cause families are familiar.</p>
+
+  <h2>What the number actually says</h2>
+  <p>Negative inventory, also called negative on hand, means the system recorded
+  more units leaving a product than it ever recorded arriving. The recorded
+  stock and the physical stock have diverged in a specific direction, and the
+  divergence has a short list of explanations. Either the sale was real and the
+  receipt never posted, or the receipt was real and a transfer in was never
+  booked, or a look-alike item was rung up and the wrong line went down. Every
+  one of those is a document problem before it is a stock problem, which is why
+  the cleanup below works the documents first and the count second.</p>
+  <p>There is a second reason not to wave negatives through. When a system
+  allows a sale to post below zero, cost of goods sold gets calculated at the
+  last known average cost for units the system cannot account for, and the next
+  receipt lands on top of that history. Balances should be cleared before a
+  period close, not carried into it, because the distortion compounds quietly
+  while the list sits unreviewed.</p>
+
+  <h2>The cause families, and the signature each one leaves</h2>
+  <p>Almost every negative in a small shop falls into one of five families.
+  Naming the family first is what makes the cleanup fast, because each family
+  has a different correct fix, and the wrong fix leaves the error in place.</p>
+  <table>
+    <tr><th>Cause family</th><th>Signature in the records</th><th>Fix at the source</th></tr>
+    <tr><td>Sold before the receipt posted</td><td>Sales dated before the matching delivery was ever entered; the goods were on the shelf the whole time</td><td>Post the receipt. No adjustment is needed once the document lands</td></tr>
+    <tr><td>Unit or pack error</td><td>Balance drops in case-sized steps, or falls far faster than units actually sold</td><td>Correct the receipt and the pack conversion on the product record, then count</td></tr>
+    <tr><td>Wrong product at the till</td><td>One line goes negative while a similar line sits higher than the shelf shows</td><td>Correct the sale lines; tighten barcode discipline and gate manual code entry by permission</td></tr>
+    <tr><td>Transfer shipped, never received</td><td>One location negative while the item total across locations looks healthy</td><td>Receive the transfer the same day it arrives; review in-transit balances daily</td></tr>
+    <tr><td>Document recorded twice or as the wrong type</td><td>A return booked as a fresh sale, or stock written off and then returned to the vendor as a second deduction</td><td>Reverse the duplicate; process returns as their own document type, never as a negative sale</td></tr>
+  </table>
+  <p>Two of the five do most of the damage. Practitioner guidance on negative
+  balances is consistent on this point: missed receiving and unposted transfers
+  account for most cases, and the remaining families combined are comparatively
+  small. A shop that fixes receiving discipline first will see its negative
+  list shrink faster than a shop that spreads effort evenly across all five.</p>
+
+  <h2>One worked example: the case that was keyed as two</h2>
+  <p>The pack error is the easiest family to miss because the early numbers
+  look reasonable. Take the documented example of motor oil quarts. A delivery
+  of 2 cases of 12 quarts puts 24 quarts on the shelf. The receipt is keyed as
+  2 each instead of 2 cases. Over the next week the shop sells 10 quarts.</p>
+  <table>
+    <tr><th>What happened</th><th>System on hand</th><th>Actual shelf</th></tr>
+    <tr><td>Receipt posted as 2 each (should be 24)</td><td>2</td><td>24</td></tr>
+    <tr><td>10 quarts sold</td><td>negative 8</td><td>14</td></tr>
+  </table>
+  <p>The screen now reports negative 8 while 14 quarts sit in front of anyone
+  who walks to the shelf. The repair has two parts, and the order matters.
+  First, correct the receipt so it records 24 quarts, which repairs the
+  quantity and the cost on that transaction together. Second, check the
+  case conversion on the product record itself. If the conversion is wrong
+  there, the next delivery repeats the error and the same product is back on
+  the negative list within a month.</p>
+
+  <h2>What a negative balance quietly costs</h2>
+  <ul>
+    <li><strong>Reorders inflate.</strong> Reorder suggestions compare on hand
+    plus on order against a minimum and a maximum. A balance of negative 8 reads
+    as an 8 unit hole that does not exist, so the system asks for stock the shop
+    does not need, and cash goes onto the shelf in the wrong place.</li>
+    <li><strong>The books understate stock.</strong> Inventory value is on hand
+    multiplied by cost. Negative rows pull the total down, so the inventory
+    asset, cost of goods sold, and the margins drawn from them are all off when
+    the accountant pulls the numbers.</li>
+    <li><strong>Average cost skews.</strong> A receipt that lands on a negative
+    balance puts a cost on units the system believes were sold before they
+    arrived. The resulting average can distort margin reporting long after the
+    original error is forgotten.</li>
+    <li><strong>The counter gives wrong answers.</strong> Staff trust the
+    screen. A negative line tells a customer the shop is out of a product that
+    is sitting on the shelf, and the overstated look-alike line promises stock
+    the shop does not have. Either direction costs the sale or the
+    customer's patience, and often both.</li>
+  </ul>
+
+  <h2>The weekly cleanup procedure</h2>
+  <p>Run a negative on hand report on a fixed rhythm: daily where fast-moving
+  goods sell into negative often, weekly at a minimum for a small shop. The
+  report is short by nature, so it fits between customers. Work each line in
+  this order, and do not skip ahead to the adjustment.</p>
+  <ol>
+    <li><strong>Pull the movement history first.</strong> For each negative
+    product, look at the last receipt, the last count, recent sales, and any
+    transfers. Guidance from two independent sources puts the cause inside the
+    last 30 days of transactions in most cases, so start there.</li>
+    <li><strong>Classify the line.</strong> Match it to one of the five cause
+    families using the signatures in the table above.</li>
+    <li><strong>Count the shelf and the stockroom.</strong> Get the true
+    physical number before changing anything, including stock held in a second
+    location such as a receiving area.</li>
+    <li><strong>Correct the root transaction.</strong> Post the missing
+    receipt, receive the transfer, fix the pack conversion, or reverse the
+    duplicate document. A corrected transaction repairs quantity and cost
+    together.</li>
+    <li><strong>Adjust only what is left.</strong> If no missing document
+    explains the balance, post an adjustment to the counted quantity with a
+    clear reason code, so the loss stays visible as shrinkage rather than
+    dissolving into the records.</li>
+    <li><strong>Log the cause.</strong> One line per product: date, family,
+    fix applied. Three appearances of the same family in a month is a process
+    problem with a name, not a counting problem.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the negative report comes back
+  empty or near empty each week, every cleared line traces to either a posted
+  document or a reason-coded adjustment, and the cause log shows the same
+  family appearing less often month over month. A list that stays the same
+  size is a list nobody is working.</p>
+
+  <h2>The till policy: block, warn, or allow</h2>
+  <p>Every shop makes this call, explicitly or by default. Most systems can be
+  set three ways, and the honest trade-off differs by setting.</p>
+  <table>
+    <tr><th>Setting</th><th>What it protects</th><th>What it costs</th></tr>
+    <tr><td>Block the sale at zero</td><td>The cleanest data; no silent negatives</td><td>A bad counter moment when stock is physically present but not yet received; staff need an override path</td></tr>
+    <tr><td>Warn and require confirmation</td><td>The sale proceeds, and every oversell is stamped with who confirmed it and when</td><td>Confirmations become habit if nobody reviews them</td></tr>
+    <tr><td>Allow sales into negative</td><td>The queue never stalls at the till</td><td>The weekly review becomes the only control, and skipped reviews turn into reorder and costing errors</td></tr>
+  </table>
+  <p>Whichever setting the shop chooses, two rules make it work. Overrides
+  belong to a manager, with a reason recorded, and each override becomes a
+  reconciliation task to close within 48 hours by finding the missing receipt
+  or transfer. And the review rhythm is part of the policy, written down with
+  a named day, because the setting alone prevents nothing. Blocking with no
+  receiving discipline just moves the queue from the report to the till.</p>
+
+  <h2>Keeping the list at zero</h2>
+  <p>Prevention is a short list of habits at the moments transactions happen.
+  Receive on the day the delivery arrives, before freight reaches the shelves,
+  because selling from an unreceived pallet is where the first family starts.
+  Scan at receiving and at the till instead of keying, since a scanner does not
+  confuse two look-alike products sharing a bin. Set pack conversions once, on
+  the product record, and check them whenever a supplier changes a case size.
+  Receive transfers the day they arrive. None of this needs new software. It
+  needs the negative report treated as a weekly appointment, worked in the
+  order above, until the report mostly prints blank.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Retail Inventory Management, practical guidance for independent retailers. Content is for information only, not professional advice.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

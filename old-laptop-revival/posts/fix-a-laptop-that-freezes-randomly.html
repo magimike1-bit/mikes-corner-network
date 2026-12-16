@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fix a Laptop That Freezes Randomly: Heat, Memory, and Driver Checks in Order | Old Laptop Revival</title>
+<meta name="description" content="Name the freeze type first with three ten second tests, then work heat, memory, and drivers in that order: Intel throttling behaviour, Microsoft's memory diagnostic with its Event Viewer result, and the DISM then SFC sequence.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Old Laptop Revival</a>
+    <p class="tagline">That dusty laptop in the closet still has life in it</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Fix a laptop that freezes randomly: heat, memory, and driver checks in order</h1>
+  <p class="meta">Troubleshooting &middot; 9 min read</p>
+
+  <p>When the laptop freezes, what is still alive? That question, answered in the ten seconds before you reach for the power button, decides which half of the repair list you can ignore. If the cursor still moves, Windows itself is running and only an app or the screen is stuck. If the Caps Lock light still toggles when you press the key, the system is still responding underneath whatever is on screen. If neither answers, the freeze sits below Windows, in hardware, heat, memory, or a driver that has taken the whole machine with it. Random freezes feel patternless, but the type is a pattern, and it is free to collect.</p>
+
+  <p>Two safety steps come before any check. Back up irreplaceable files while the laptop is usable, because every later stage assumes the machine might not come back up cleanly. Then disconnect recently added hardware, docks, hubs, external drives, and printers, so a peripheral cannot keep causing the freeze you are trying to diagnose. Stop entirely if the chassis shows a swollen battery, a burning smell, smoke, or dangerous heat: that machine gets powered down and goes to the manufacturer or a qualified technician, not through a checklist.</p>
+
+  <h2>Read the freeze: three tests, ten seconds each</h2>
+  <ol>
+    <li><strong>Move the mouse.</strong> A cursor that still moves, even slowly, means Windows is alive. Open Task Manager with Ctrl + Shift + Esc, sort the Processes view by CPU, then Memory, then Disk, and look for one app consuming nearly all of a resource. End that app and note its name: an app that freezes the machine on a schedule is a software problem with a name attached.</li>
+    <li><strong>Press Caps Lock.</strong> If the keyboard light toggles, the system is still responding at a level below the stuck screen. The fault is likely the display path or one program, not the whole machine.</li>
+    <li><strong>Try Ctrl + Alt + Delete.</strong> If the security screen eventually appears, Windows can still schedule work. If nothing answers at all, treat the freeze as a hard freeze and start at the heat stage below. A forced shutdown, holding the power button for 5 to 10 seconds, is the recovery for a hard freeze, but avoid repeating it: forced shutdowns can cause file system corruption and can worsen a storage problem that is already developing.</li>
+  </ol>
+
+  <table>
+    <tr><th>Test</th><th>Still responding means</th><th>Dead means</th></tr>
+    <tr><td>Cursor moves</td><td>Windows is running; one app or the screen is stuck</td><td>The freeze is below the desktop</td></tr>
+    <tr><td>Caps Lock light toggles</td><td>The system still responds under the stuck display</td><td>A hard freeze; hardware, heat, memory, or a deep driver fault</td></tr>
+    <tr><td>Ctrl + Alt + Delete answers</td><td>Windows can still schedule work; chase the app or driver</td><td>Skip the app hunt and work the stages in order</td></tr>
+  </table>
+
+  <h2>Stage one: heat</h2>
+  <p>Heat goes first because it is the only stage you can assess without changing anything, and because a hot machine corrupts the evidence for every later test. Intel's own datasheet describes the mechanism: as a processor approaches its maximum operating temperature, a throttling mechanism engages to protect it, and the Thermal Control Circuit reduces frequency and voltage until the package cools. That maximum is factory calibrated and not user configurable. A laptop riding that limit under load stutters, stalls, and can lock outright, and it will do so on a pattern tied to workload and room temperature rather than to any program.</p>
+  <ol>
+    <li>Put the laptop on a hard, flat surface with the vents on the bottom and sides clear. Soft surfaces block the intake vents, and a freeze that only happens in bed or on a sofa has already told you its cause.</li>
+    <li>Clean the vents and fan. Dust in the heatsink fins and fans is a common cause of freezes on a machine that has not been cleaned in over a year. Blow the vents out with compressed air. Safety note: shut the laptop down and unplug it before any cleaning, and if you open the case, unplug it and remove the battery where the design allows it first.</li>
+    <li>Watch the load while it runs. Open Task Manager and check whether one background program keeps CPU use pinned high at idle; a machine working hard doing nothing has no cooling headroom left for real work.</li>
+    <li>Retest with the same task that froze it. A freeze that arrived after twenty minutes of load and now does not arrive at all points at heat. A freeze that arrives at the same minute of the same task, cool or not, points onward to memory.</li>
+  </ol>
+
+  <h2>Stage two: memory</h2>
+  <p>Faulty memory produces the most genuinely random freezes of all, because the processor reads corrupted data and hangs in a different place each time. Windows carries a built in test for it, and Microsoft documents both the run and, usefully, where the result lives afterwards.</p>
+  <ol>
+    <li>Save all work and close every app. The test restarts the machine.</li>
+    <li>Right-click Start, choose Run, type <strong>mdsched</strong>, and select OK. If Windows asks for administrator credentials, enter them.</li>
+    <li>Choose <strong>Restart now and check for problems (recommended)</strong>. The diagnostic screen appears after the restart and the test runs on its own.</li>
+    <li>For a deeper pass, press F1 while the test screen is up, change Test Mix from Standard to Extended with the arrow keys, and press F10 to apply. Extended runs more thorough tests and takes longer.</li>
+    <li>Read the result. After you sign back in, a notification shows the outcome. If you miss it, open Event Viewer and go to Application and Services Logs, then Microsoft, then Windows, then MemoryDiagnostics-Results, then Debug. Event ID 2001 in that log means no memory errors were detected.</li>
+  </ol>
+  <p>Errors change the job from software to parts. On a laptop with removable memory, reseating is the free step: power down, unplug, remove the battery where possible, then remove and reinstall each stick, pushing until both clips engage. Errors that survive a reseat name the stick, and on an old laptop a single replacement stick is a modest, well understood purchase. No errors sends you to stage three with memory cleared.</p>
+  <p>One quiet check belongs in this stage on any older machine. Hard drive health tools that run in the background can flag a failing drive before it fails outright, and they matter more than they used to: older spinning drives often announced trouble by getting louder, while an SSD gives no sound at all, so the monitoring program is the warning you get.</p>
+
+  <h2>Stage three: drivers and system files</h2>
+  <p>Drivers go last in this order, not first, because driver work on a hot machine or over bad memory proves nothing. With heat and memory cleared, the driver branch is where most remaining freezes live: repair write-ups name a corrupt or incompatible graphics or chipset driver, often triggered by a recent Windows Update, as the most common cause of random freezes on current Windows.</p>
+  <ol>
+    <li><strong>Reset the graphics driver.</strong> Press Windows logo key + Ctrl + Shift + B. A flash or beep is normal. If the freezes stop, the driver was the fault and no deeper work is needed.</li>
+    <li><strong>Roll back what an update changed.</strong> If the freezes started after a Windows Update, open Device Manager, expand Display adapters, right-click the adapter, choose Properties, open the Driver tab, and select Roll Back Driver. Rolling back needs administrator privileges.</li>
+    <li><strong>Repair the system files in Microsoft's order.</strong> Install the latest Windows updates and restart. Then open Command Prompt as administrator and run <strong>DISM.exe /Online /Cleanup-image /Restorehealth</strong>, with a space before each slash, and wait for it to complete. Then run <strong>sfc /scannow</strong>. System File Checker checks system files for corruption, and Microsoft's sequence runs DISM first because it repairs the image SFC draws from.</li>
+    <li><strong>Isolate with Safe Mode.</strong> If freezes continue, hold Shift while selecting Restart, open Startup Settings, and press F4 for Safe Mode or F5 for Safe Mode with Networking. Safe Mode loads only basic drivers and programs. A machine that stays stable there has a software or driver cause; a machine that freezes there too has a hardware cause the earlier stages missed.</li>
+    <li><strong>Clean boot for the app branch.</strong> If Safe Mode is stable, disabling startup programs and performing a clean boot, then re-enabling in groups, names the program or service that brings the freeze back.</li>
+  </ol>
+
+  <h2>What each result rules out</h2>
+  <table>
+    <tr><th>Stage result</th><th>Ruled out</th><th>Next move</th></tr>
+    <tr><td>Freeze stops after vent cleaning and a clear desk</td><td>Memory and drivers as primary causes</td><td>None; retest under the original load</td></tr>
+    <tr><td>Memory test reports errors</td><td>Software as the cause</td><td>Reseat the sticks, retest, replace the failing stick</td></tr>
+    <tr><td>Memory test clean, Event ID 2001</td><td>Memory as the cause</td><td>Driver stage</td></tr>
+    <tr><td>Freezes began right after an update and stop after rollback</td><td>Hardware as the cause</td><td>Pause that update and watch the next one</td></tr>
+    <tr><td>Stable in Safe Mode, freezes in normal mode</td><td>Base hardware</td><td>Clean boot to name the program or driver</td></tr>
+    <tr><td>Freezes in Safe Mode too, memory clean, machine cool</td><td>Apps and most drivers</td><td>Storage health and board level diagnosis; the shop line below</td></tr>
+  </table>
+
+  <h2>What success looks like, and the stop rules</h2>
+  <p>Success is specific: the laptop runs the task that used to freeze it, for twice as long as the freeze used to take, with no stall; it survives a sleep and wake cycle and a restart; and your notes say which stage produced the change, so a returning freeze resumes the diagnosis instead of restarting it. Stop and reassess if the freeze type changes mid-investigation, because a moving fault is new information. Stop if every stage clears and the freezes continue, because the remaining causes are storage failure and board level faults, and repeated software work will not touch them. Updating the BIOS firmware sits past that line as a late step, done only with the laptop maker's exact instructions for your model, on mains power, and never as an early guess.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Laptop Revival, practical guides for extending the life of aging laptops. Content is for information only, not professional repair advice.</p>
+    <p class="safety-note">Safety first: unplug the laptop and remove the battery where possible before opening it. Back up your data before any upgrade, never force connectors, and stop if something resists, a repair shop can finish the job.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

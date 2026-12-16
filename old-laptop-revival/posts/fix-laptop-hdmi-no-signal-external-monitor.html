@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laptop HDMI Shows No Signal: Cable, Port, and Display Setting Checks | Old Laptop Revival</title>
+<meta name="description" content="No signal is a message from the monitor, not a diagnosis. Walk the signal path in order: the monitor's input, the cable with nothing in between, the laptop's port, then Windows display settings, and finish with the cross test.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Old Laptop Revival</a>
+    <p class="tagline">That dusty laptop in the closet still has life in it</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Laptop HDMI shows no signal: cable, port, and display setting checks</h1>
+  <p class="meta">Displays &middot; 8 min read</p>
+
+  <p>The common assumption is that "no signal" means the laptop's HDMI port has died. Read the message again: it comes from the monitor, and a monitor that can put those words on its own screen has power and working electronics. All the message actually reports is that no usable picture arrived. Somewhere along one short path, monitor input, cable, laptop port, Windows display settings, one link is not passing the picture along. The job is to clear one link at a time, cheapest and easiest first, and to change nothing else while you do it. Reinstalling drivers before the cable has been cleared is how a two minute fix becomes an afternoon.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>The HDMI cable already in use, seated and inspected</li>
+    <li>A second HDMI cable you know works, borrowed from a TV or another setup</li>
+    <li>Access to a second display, or a second computer, for the cross test at the end</li>
+    <li>Ten minutes and a notebook line per stage, so the result of each test is written down</li>
+  </ul>
+  <p>Difficulty is low and no tools are needed. The one hire a professional line in this job is a physically damaged port, covered at the end.</p>
+
+  <h2>Stage one: the monitor's input</h2>
+  <p>Monitors and TVs do not always switch to the input you plugged into, and a monitor watching HDMI 1 while your cable sits in HDMI 2 will report no signal all day.</p>
+  <ol>
+    <li>Look at the back or side of the monitor and note which port the cable is actually in: HDMI 1, HDMI 2, and so on.</li>
+    <li>Use the monitor's own buttons or remote to open the input or source menu, and select that exact input by name.</li>
+    <li>Give it a few seconds. If the picture appears, the job is done and nothing was ever broken.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the desktop appears with the input named on screen matching the port the cable occupies. Still no signal? The input link is cleared. Move to the cable.</p>
+
+  <h2>Stage two: the cable, with nothing in between</h2>
+  <p>Warning first: grip the plug itself when you reseat an HDMI cable, never pull by the wire, and never force a plug that resists. A connector damaged by yanking is a repair, not a setting.</p>
+  <ol>
+    <li>Unplug the cable at both ends. Look into the plugs and the ports for bent pins or a cracked housing.</li>
+    <li>Remove everything between the laptop and the monitor: docks, dongles, adapters, switches, splitters, hubs. Microsoft's own troubleshooting starts here, because connected docks, dongles, and adapters can cause conflicts. Connect the laptop straight to the monitor for this test.</li>
+    <li>Plug the cable back in firmly at both ends. Microsoft's check is plain: make sure the cable connecting the PC to the external monitor is secure.</li>
+    <li>Still nothing? Swap in the second, known good cable. Microsoft's verdict is equally plain: if the new cable works, the previous cable was faulty.</li>
+    <li>If the picture is still missing, power cycle the pair. Shut the laptop down completely rather than letting it sleep, unplug the monitor's power cord for 60 seconds, reconnect everything, and start the laptop again.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> a picture that arrives on the known good cable, with a direct connection, convicts the old cable or whatever adapter sat in the chain. Keep the working arrangement and replace the guilty link, not the laptop.</p>
+
+  <h2>Stage three: the laptop's port</h2>
+  <p>One port question can be answered without opening anything. If the laptop has a second video output, DisplayPort, VGA, or DVI alongside the HDMI, connect the monitor there instead, with the right cable. Microsoft lists trying one of the other video output ports as a basic hardware step. A picture on the second output clears the laptop's graphics and Windows in one move and puts the HDMI port itself under suspicion. No second output? That suspicion gets tested properly in the cross test below, so note it and move on.</p>
+
+  <h2>Stage four: Windows display settings</h2>
+  <p>Only now, with the physical path cleared, do settings earn their turn. Two of them account for most of what is left.</p>
+  <ol>
+    <li><strong>Projection mode.</strong> Press Windows logo key + P and choose <strong>Extend</strong>. Microsoft lists this as the first check when an external monitor is not working. PC screen only leaves the external monitor blank even with a perfect cable, and it can be left set that way after a reboot or an update. Duplicate is the other good choice for testing, since it puts the same picture on both screens.</li>
+    <li><strong>Force a detection.</strong> Open Settings, then System, then Display, expand Multiple displays, and select <strong>Detect</strong>. Do this before changing any driver.</li>
+    <li><strong>Drop to a safe picture.</strong> If Windows detects the monitor but the monitor still reports no signal, select the external display in the same Display settings and set 1920 by 1080 at 60 Hz as a baseline. A saved high refresh rate or HDR setting from a previous monitor can leave the new one with nothing it can show.</li>
+    <li><strong>Reset the graphics driver.</strong> If this setup worked before and suddenly stopped, press Windows logo key + Ctrl + Shift + B. The screen may flash or beep while the driver restarts.</li>
+    <li><strong>Driver repair, last.</strong> Make sure Windows is up to date first. Then, in Device Manager under Display adapters, try Update driver. If the failure began right after an update, use Properties, then Driver, then Roll Back Driver instead, and restart. Microsoft's order puts driver repair after the connection tests, not before them.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the external display appears as a numbered screen in Display settings, and the picture holds through a restart and a sleep and wake cycle.</p>
+
+  <h2>The cross test: which device is at fault</h2>
+  <p>If every stage cleared and there is still no picture, stop changing settings and run the test that ends the argument. Microsoft lists it as basic hardware troubleshooting: try the external monitor with a different system.</p>
+  <table>
+    <tr><th>Test</th><th>Result</th><th>Verdict</th></tr>
+    <tr><td>Same monitor and cable on another computer</td><td>Picture appears</td><td>Monitor and cable are good; the fault is in the laptop, its port or its driver state</td></tr>
+    <tr><td>Same monitor and cable on another computer</td><td>Still no signal</td><td>The fault is the monitor or the cable; the laptop is cleared</td></tr>
+    <tr><td>A different display on this laptop's HDMI port</td><td>Picture appears</td><td>The port works; the original monitor or its input setting is the fault</td></tr>
+    <tr><td>A different display on this laptop's HDMI port</td><td>Still no signal, and stage three's second output worked</td><td>The HDMI port itself is the fault; see the stop line below</td></tr>
+  </table>
+
+  <h2>The damaged port stop line</h2>
+  <p>Stop testing and treat the port as hardware if any of these show up: the port wiggles noticeably when a cable is inserted, bent or broken pins are visible inside it, or the connector feels loose and the picture comes and goes with light movement of the cable. Repeated plugging to test it one more time can make a repairable port worse. A port soldered to the laptop's main board is a repair shop job, quoted before it is attempted, and on an older laptop that quote belongs in the same decision as the machine's remaining life. Everything before this line costs nothing but time, which is the correct order for a revival: settings, cable, cross test, and only then money.</p>
+
+  <p>— Tom Reilly, Home & DIY Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Laptop Revival, practical guides for extending the life of aging laptops. Content is for information only, not professional repair advice.</p>
+    <p class="safety-note">Safety first: unplug the laptop and remove the battery where possible before opening it. Back up your data before any upgrade, never force connectors, and stop if something resists, a repair shop can finish the job.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

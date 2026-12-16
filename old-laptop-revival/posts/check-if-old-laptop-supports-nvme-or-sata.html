@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Whether Your Old Laptop Takes an NVMe or SATA Drive Before You Buy One | Old Laptop Revival</title>
+<meta name="description" content="The slot's documented protocol decides, not the notch. Four checks in order: exact model number, the manual's storage line for your slot, the installed drive's BusType in PowerShell, then key and length.">
+<link rel="stylesheet" href="/style.css">
+<!-- AdSense: ad code goes here -->
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Old Laptop Revival</a>
+    <p class="tagline">That dusty laptop in the closet still has life in it</p>
+  </div>
+</header>
+<main class="wrap post">
+  <a class="back" href="/">&larr; All guides</a>
+  <h1>Check whether your old laptop takes an NVMe or SATA drive before you buy one</h1>
+  <p class="meta">Storage &middot; 8 min read</p>
+
+  <p>The answer is written down for your exact laptop, and it is not on the drive you are about to buy. NVMe and SATA are different interfaces with completely different drivers: Kingston's own explainer notes that SATA drives use AHCI drivers designed for spinning hard drives, while the NVMe driver was designed for flash storage and talks to the processor over the PCIe bus. A slot wired for one protocol cannot run a drive built for the other, no matter how well it fits. Four checks, run in order, read the answer off the machine itself before any money moves.</p>
+
+  <h2>Check one: get the exact model number</h2>
+  <p>A laptop family name is not enough, because one family can ship with different storage slots in different versions. Use the full model number or product ID, suffix included, and do not confuse it with the serial number.</p>
+  <ol>
+    <li><strong>Underside label.</strong> Look for the model number, product number, or machine type printed on the base.</li>
+    <li><strong>Windows.</strong> Press Windows key + R, type <strong>msinfo32</strong>, and read System Model and System SKU. If the model field shows only a family name, check the SKU against the underside label.</li>
+    <li><strong>BIOS or UEFI.</strong> The main or system information page usually shows the product name and model as well.</li>
+  </ol>
+  <p>Write the identifier down exactly. Every later check keys off it.</p>
+
+  <h2>Check two: read the manual's storage line for your slot</h2>
+  <p>The laptop maker's service manual or detailed specification page is the reliable source, and the line that matters is the one for the specific slot the new drive will occupy. Read it literally:</p>
+  <table>
+    <tr><th>What the manual says</th><th>What it means</th><th>What to buy</th></tr>
+    <tr><td>M.2 2280 PCIe NVMe</td><td>That slot runs NVMe over PCIe; 2280 is size only</td><td>An M.2 NVMe SSD, 2280</td></tr>
+    <tr><td>M.2 SATA</td><td>That slot runs the SATA protocol in stick form</td><td>An M.2 SATA SSD in the listed length</td></tr>
+    <tr><td>M.2 slot supports SATA and PCIe NVMe</td><td>The slot accepts either protocol</td><td>Either type; NVMe is the faster buy</td></tr>
+    <tr><td>2.5 inch SATA</td><td>A separate cased drive bay, not an M.2 connector</td><td>A 2.5 inch SATA SSD</td></tr>
+    <tr><td>Only "M.2 SSD", no protocol named</td><td>Unconfirmed; the shape is stated, the interface is not</td><td>Nothing yet; finish checks three and four</td></tr>
+  </table>
+  <p>Two traps hide in this step. A heading like "factory storage options" may list a SATA drive and an NVMe drive because the machine was sold in different configurations or with different bays, not because one slot takes both. And a machine with two storage slots can have two different answers, one per slot. The line for the slot you will actually use is the only line that counts.</p>
+
+  <h2>Check three: ask Windows what is already installed</h2>
+  <p>If the laptop still runs, its current drive is evidence. With any external drives unplugged, open PowerShell from the Start menu and run:</p>
+  <p><strong>Get-PhysicalDisk | Format-Table FriendlyName, BusType, MediaType, Size -AutoSize</strong></p>
+  <ol>
+    <li>Find the internal drive in the list, using its model name and capacity to pick the right row.</li>
+    <li>Read the <strong>BusType</strong> column. NVMe there means the installed drive talks over PCIe with the NVMe protocol; SATA means the SATA protocol. Read BusType, not MediaType: MediaType says SSD, which only names the kind of storage, while BusType names the interface.</li>
+    <li>If BusType reports RAID or Unknown, the read is inconclusive. Fall back to the drive's exact model name from the FriendlyName column and look that model up on its maker's site.</li>
+    <li>Cross-check in Device Manager if you like: under Storage controllers, an installed drive appears under an NVMe controller or a SATA AHCI controller.</li>
+  </ol>
+  <p>Know the limit of this check. It proves what works in the slot the current drive occupies. If the plan is to add a drive to a spare, empty slot, the installed drive says nothing about that slot, and check two, the manual line for that slot, is the deciding evidence.</p>
+
+  <h2>Check four: the physical slot, key, and length</h2>
+  <p>Only now does the hardware itself get a vote, and its vote is about fit, not protocol. M.2 is a physical card format, not a protocol: a slot can carry SATA signals, PCIe signals, or both, depending on how the mainboard is wired. Kingston's size codes make the fit readable: 22 is the width in millimetres, and the remaining digits are length, so 2280 is 22 mm wide and 80 mm long, with 2230, 2242, and 22110 as the other lengths. M.2 2280 is the most common size, and it exists in both SATA and NVMe versions, which is exactly why size alone settles nothing.</p>
+  <p>The notch, called the key, is a clue with a documented limit. An M keyed card has a single notch and is usually PCIe NVMe; a B+M keyed card has two notches and is often SATA. Kingston's whitepaper sharpens that: full PCIe x4 performance for an NVMe drive needs M type keying on the board, B type keying delivers only SATA 3 or PCIe x2, and drives with B+M keying are almost certainly SATA 3 devices. Almost certainly is not certainly. If the key seems to disagree with the manual, the manual wins.</p>
+  <p>Safety note for this check: shut the laptop down, unplug it, and remove the battery where the design allows it before opening the case. Inside, an M.2 slot shows its keying directly, the screw standoff position marks the drive length the slot expects, and the printing on the board beside the slot often labels it SATA or PCIe. Photograph the slot before touching anything, and never force a card that resists the socket.</p>
+
+  <h2>One BIOS note before the drive arrives</h2>
+  <p>Crucial's support guidance covers a message new owners often meet: prompts about configuring NVMe speeds, or enabling and disabling shared bandwidth between SATA and NVMe ports, are not a malfunction. In many systems the M.2 port can be set in BIOS or UEFI to favour NVMe speed by removing bandwidth from other ports, typically disabling them, or to limit the drive and keep more ports available. That trade is a setting, not a fault, and Crucial refers owners to the system manufacturer for the exact steps, because the menus differ by maker.</p>
+
+  <h2>The verdict</h2>
+  <p>Buy the NVMe drive when the manual names PCIe or NVMe for your slot, or when BusType already reports NVMe for the drive in it. Buy the M.2 SATA drive when the manual says SATA only, whatever the notch on a listing photo suggests. Buy the 2.5 inch SATA drive when the machine has a cased bay and no confirmed M.2 protocol, since most SATA SSDs are 2.5 inches wide and 7 mm thick and the bay answer is rarely in doubt. Do not buy yet when the only evidence is the word M.2, a notch shape, or a family name: one of the four checks above will produce a documented answer, and a drive bought on a guess is a return label waiting to be printed. What success looks like: the protocol word for your exact slot is written down from the manual or from BusType before ordering, the length matches the standoff, and the drive you order matches both.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Old Laptop Revival, practical guides for extending the life of aging laptops. Content is for information only, not professional repair advice.</p>
+    <p class="safety-note">Safety first: unplug the laptop and remove the battery where possible before opening it. Back up your data before any upgrade, never force connectors, and stop if something resists, a repair shop can finish the job.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

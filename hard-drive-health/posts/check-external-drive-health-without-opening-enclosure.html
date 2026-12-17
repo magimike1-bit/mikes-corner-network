@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Check an External Drive's Health Without Removing It From Its Enclosure | Hard Drive Health</title>
+<meta name="description" content="Check an external drive in its enclosure: verify the report is really your drive, work the maker tool and SAT passthrough ladder, and collect surface evidence if SMART stays blocked.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Hard Drive Health</a>
+    <p class="tagline">Catch drive problems early, back up like you mean it</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/posts/the-3-2-1-backup-rule.html">The 3-2-1 backup rule</a>
+      <a href="/backup-planner.html">Backup planner</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+<a class="back" href="/">&larr; All guides</a>
+  <h1>How to Check an External Drive's Health Without Removing It From Its Enclosure</h1>
+  <p class="meta">Drive health checks &middot; Published 2026-12-17 &middot; Last updated 2026-12-17</p>
+
+  <p>Yes, you can check an external drive without opening its enclosure, with one condition. The enclosure bridge has to pass the health commands through. If it does, you get the full SMART report and self tests while the drive stays sealed. If it does not, you still get useful evidence from a surface scan and a copy check. What you never get from a blocked bridge is a verdict, and treating silence as health is the mistake this guide exists to prevent.</p>
+
+  <h2>The bridge decides what you can see</h2>
+  <p>Inside a portable enclosure, a small bridge board sits between the computer and the drive. The computer talks USB. The drive talks SATA. File copies survive that translation well. SMART commands often do not, because passing them through requires the bridge to support SAT, short for SCSI ATA Translation. Some bridges pass SMART fully, some pass part of it, and some pass none of it. The casing rarely tells you which kind you own, so the check itself has to find out.</p>
+  <p>That is why the order matters. Start with tools that work through the bridge you already have. Change only the software setting or the command type at each step. Keep the drive in its enclosure, on its normal cable, for the whole procedure.</p>
+
+  <h2>First, prove the report belongs to your drive</h2>
+  <p>A bridge can answer in place of the drive. It may show its own vendor name as the model, a generic label, or a serial number that belongs to the enclosure rather than the disk inside. Before reading a single health number, compare the model and serial number on screen against the label on the enclosure or the purchase record for the drive inside.</p>
+  <p>Apply the same suspicion to a clean verdict. A PASSED overall health result that arrives with no attribute table behind it carries no information. The bridge may have produced that answer itself. A real report has three parts you can inspect: the correct identity, a health verdict, and an attribute table with raw values. Accept nothing with fewer than all three as a health reading.</p>
+
+  <h2>The no-open access ladder, compared</h2>
+  <table>
+    <thead><tr><th>Route</th><th>What it can reach</th><th>Try it when</th></tr></thead>
+    <tbody>
+      <tr><td>Maker tool for a branded drive</td><td>The drive inside the maker's own enclosure, usually including health and tests</td><td>First, when the external drive is a branded WD or Seagate product</td></tr>
+      <tr><td>CrystalDiskInfo with USB support enabled</td><td>SMART attributes through common bridge chips on Windows</td><td>The drive shows in Windows but reports no SMART data at first</td></tr>
+      <tr><td>smartctl with the sat device type</td><td>Full SMART report, attributes and self tests through SAT bridges</td><td>You want the complete report, or the graphical tool shows nothing</td></tr>
+      <tr><td>smartctl with vendor device types</td><td>Bridges that need a specific command dialect, including NVMe enclosures</td><td>The plain sat attempt reports an unknown bridge</td></tr>
+      <tr><td>Surface scan and copy check</td><td>Readable surface and data integrity, with no SMART at all</td><td>Every route above stays blocked</td></tr>
+    </tbody>
+  </table>
+  <p>Notice what is not in the table. No route requires a screwdriver, and no route asks you to trust a single green icon. Each rung either returns inspectable data or tells you plainly that the bridge is the wall.</p>
+
+  <h2>The full check, step by step</h2>
+  <ol>
+    <li><strong>Copy anything irreplaceable first.</strong> A health check is read only, but a drive you already suspect gets backed up before it gets questioned.</li>
+    <li><strong>Connect the drive the plain way.</strong> Use its own cable, a direct port on the computer, and its own power supply if it has one. Hubs and docks add variables you do not need yet.</li>
+    <li><strong>Try the maker tool if the drive is branded.</strong> Tools such as WD Dashboard and SeaTools are built to reach the drive inside the maker's own enclosures. Record the model, serial number, health verdict and any test result it offers.</li>
+    <li><strong>On Windows, open CrystalDiskInfo as administrator and enable USB support.</strong> Under Function, then Advanced Feature, turn on the USB and IEEE 1394 support options for common bridge chips, then rescan. If attributes with raw values appear, save a dated copy of the report.</li>
+    <li><strong>Run smartctl and ask for the drive list first.</strong> The scan command lists available drives and their device paths, so you work on the right disk. On Windows the path from that list goes into the full report command.</li>
+    <li><strong>Request the full report through SAT.</strong> Use the sat device type, written in the command as <code>smartctl -a -d sat</code> followed by the device path. Read the identity lines before the health lines.</li>
+    <li><strong>If the bridge reports as unknown, walk the variants.</strong> Try <code>sat,12</code> and then <code>sat,16</code> for older and newer SAT dialects. For a drive from a known bridge family, the vendor types include <code>usbjmicron</code>, <code>usbsunplus</code>, <code>usbcypress</code> and <code>usbprolific</code>. For an NVMe drive in a USB enclosure, use <code>sntasmedia</code>, <code>sntjmicron</code> or <code>sntrealtek</code> to match the bridge chip.</li>
+    <li><strong>Verify the identity, then read the health.</strong> Model and serial must match your drive. Then read the overall verdict and the attribute table, paying attention to reallocated sectors, pending sectors and uncorrectable errors.</li>
+    <li><strong>Run a short self test if the bridge allows it.</strong> The short test command is <code>smartctl -t short -d sat</code> with the same device path. Wait for it to finish, read the report again, and check the self test log for a completed result.</li>
+    <li><strong>Date and save everything.</strong> Save the report with the date in the file name. A single report is a snapshot. A dated pair, taken weeks apart, shows whether any counter is moving.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> the report names your actual drive model and serial number, the attribute table shows raw values rather than a blank panel, the overall verdict reads PASSED, and the short self test log shows a completed entry. All four together mean the enclosure passed the commands through and the drive answered for itself.</p>
+
+  <h2>When SMART stays blocked: evidence you can still collect</h2>
+  <p>Some enclosures pass nothing, and no setting on the computer changes that. Accept the limit and switch to evidence that travels over USB as ordinary data. A full surface scan reads every sector through the bridge. It takes a while on a large drive, and that is the point: a complete read with no bad blocks is real information about the surface, whatever SMART would have said.</p>
+  <p>Add a copy check on top. Copy a set of large files onto the drive, read them back, and compare a few of them with a file hash tool. Matching hashes confirm that what went in came back unchanged. Errors, stalls or mismatches are findings in their own right, and they point at the surface, the cable or the bridge rather than at a hidden counter.</p>
+  <p>Sounds need no translation at all. Clicking, beeping or repeated spin up attempts from a hard drive inside an enclosure mean the same thing they mean inside a computer. Stop the scans, copy what you can, and treat the drive as failing.</p>
+
+  <h2>Reading the result and deciding what to do next</h2>
+  <table>
+    <thead><tr><th>Outcome</th><th>Meaning</th><th>Next step</th></tr></thead>
+    <tbody>
+      <tr><td>Full report, PASSED, stable counters</td><td>The drive answered and looks healthy today</td><td>Save the dated baseline and repeat the check on a schedule</td></tr>
+      <tr><td>Full report, sector counters above zero or rising</td><td>The drive itself is reporting surface trouble</td><td>Back up now and plan replacement, enclosure or not</td></tr>
+      <tr><td>Verdict with no attributes, or bridge identity shown</td><td>The bridge answered, not the drive</td><td>Ignore the verdict and use the surface and copy evidence</td></tr>
+      <tr><td>No SMART from any route, clean surface scan</td><td>Health unknown, surface readable</td><td>Use the drive only where a second copy exists, and recheck often</td></tr>
+      <tr><td>No SMART, scan errors or noises</td><td>Trouble you can observe directly</td><td>Copy data off first and retire the drive from sole copy duty</td></tr>
+    </tbody>
+  </table>
+  <p>The enclosure stays closed through all of this. Opening it belongs to a different decision, one about warranty, data recovery or a drive you have already decided to replace. For a health check, the bridge is either a window or a wall, and this procedure tells you which one you have, plus what the drive looks like through whichever you got.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Hard Drive Health, practical guides for everyday computer owners. Content is for information only, not professional advice. Back up your data regularly; for irreplaceable data on a failing drive, use a professional data-recovery service.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

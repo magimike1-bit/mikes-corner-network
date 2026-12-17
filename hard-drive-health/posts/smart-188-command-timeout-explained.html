@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART Attribute 188 Command Timeout Explained: Cable, Power or Drive | Hard Drive Health</title>
+<meta name="description" content="Attribute 188 counts commands that timed out. Decode the Seagate packed raw value first, read 199, 197 and 198 beside it, then run the baseline test that separates cable, power and drive.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Hard Drive Health</a>
+    <p class="tagline">Catch drive problems early, back up like you mean it</p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/posts/the-3-2-1-backup-rule.html">The 3-2-1 backup rule</a>
+      <a href="/backup-planner.html">Backup planner</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap post">
+<a class="back" href="/">&larr; All guides</a>
+  <h1>SMART Attribute 188 Command Timeout Explained: Cable, Power or Drive</h1>
+  <p class="meta">Drive health checks &middot; Published 2026-12-17 &middot; Last updated 2026-12-17</p>
+
+  <p>Your SMART tool shows attribute 188 above zero, possibly in the billions, and you want to know one thing: is the cable, the power supply or the drive itself at fault? The honest answer is that 188 alone cannot tell you. Decoded correctly and read beside three neighbouring attributes, it can. This article works in that order: decode first, correlate second, change one thing third.</p>
+
+  <h2>What does attribute 188 actually count?</h2>
+  <p>Attribute 188, Command Timeout, is the number of aborted operations due to HDD timeout. In plain terms, the computer asked the drive to do something, the drive did not finish within the expected time window, and the operation was aborted. The attribute list that defines it adds the first diagnostic clue in the same line: a value larger than zero may indicate power supply or data cable connection problems.</p>
+  <p>Note the shape of that clue. The definition points outward, at the connection and the power, before it points at the drive. Timeouts also have causes inside the drive, from firmware trouble to mechanical struggle, which is why the attribute needs sorting rather than a reflex in either direction. Replacing a healthy drive because its cable was loose wastes money. Blaming the cable while the drive deteriorates loses data.</p>
+  <p>One more limit before the numbers. Attribute 188 is not universally implemented. Some drives do not report it at all, and a missing 188 means the drive does not publish the counter. It does not prove that no timeouts have happened.</p>
+
+  <h2>The Seagate trap: decode the raw value before reacting</h2>
+  <p>On most drives the raw value is a plain count of timed out commands. Seagate drives are the exception that fills forum threads with panic. Their raw field packs three separate 16 bit counters into a single 48 bit number: total command timeouts, commands that took more than 5 seconds to complete, and commands that took more than 7.5 seconds to complete. Packed together, small counts produce a raw value in the billions.</p>
+  <p>smartctl can unpack the field for you. Adding the option <code>-v 188,raw16</code> to the attribute command displays the raw value as three separate 16 bit values instead of one large integer. Run that decode before any other step on a Seagate drive. Three small numbers call for calm investigation. A single huge number, undecoded, calls for nothing at all, because you have not read the attribute yet.</p>
+  <p>Short rule worth keeping: on a Seagate drive, the decoded counts are the attribute. The packed number is packaging.</p>
+
+  <h2>Read 188 beside its neighbours</h2>
+  <table>
+    <thead><tr><th>Attribute</th><th>What it records</th><th>What its movement suggests</th></tr></thead>
+    <tbody>
+      <tr><td>188 Command Timeout</td><td>Operations aborted because the drive did not answer in time</td><td>Something in the chain is slow to respond; the chain includes cable, power and drive</td></tr>
+      <tr><td>199 UDMA CRC Error Count</td><td>Errors during data transfer between disk and host</td><td>Transport trouble; cable, connector or port</td></tr>
+      <tr><td>197 Current Pending Sector Count</td><td>Unstable sectors awaiting a decision</td><td>Surface trouble inside the drive</td></tr>
+      <tr><td>198 Uncorrectable Sector Count</td><td>Sectors that could not be read or written correctly</td><td>Surface trouble inside the drive</td></tr>
+    </tbody>
+  </table>
+  <p>The logic is correlation. If 199 climbs alongside 188, the transport layer is implicated, because bad cables, loose connectors and failing ports cause retransmission delays that show up as commands timing out. If 197 or 198 climbs alongside 188, suspicion moves inside the drive, because those counters describe the storage surface itself. If 188 climbs alone, the sorting procedure below is what separates power and connection faults from a drive that is starting to struggle.</p>
+  <p>Context matters too. Backblaze includes 188 in the five SMART stats it watches for failure prediction, alongside 5, 187, 197 and 198, and treats a raw value above zero on any of them as a reason to investigate. In its published fleet figures, 4.2 percent of operational drives had one or more of the five above zero, against 76.7 percent of failed drives. Investigate is the operative word. The same research tradition treats a few isolated timeouts as potentially benign, with power fluctuation and cable issues among the causes, while consistently increasing values point toward mechanical trouble.</p>
+
+  <h2>The diagnostic procedure, step by step</h2>
+  <ol>
+    <li><strong>Back up first.</strong> A drive under investigation gets copied before it gets handled, because the steps below involve powering down and reseating connectors.</li>
+    <li><strong>Record a dated baseline.</strong> Note the raw values for 188, 199, 197 and 198, with the date. On a Seagate drive, record the decoded raw16 values for 188 as well. A screenshot with the date in the file name works.</li>
+    <li><strong>Check for symptoms that match the numbers.</strong> Note any freezes, stalled copies or disconnects, with dates. Timeouts that coincide with visible stalls mean more than a quiet counter.</li>
+    <li><strong>Power down and change exactly one thing.</strong> Reseat the data cable at both ends, or swap in a known good cable. That is the whole change for this round. Leave the power cable and the port alone.</li>
+    <li><strong>Use the drive normally for several days.</strong> Include some large file copies, which work the interface harder than idle time does.</li>
+    <li><strong>Read all four attributes again and compare against the baseline.</strong> Same tool, same drive, decoded values where decoding applies.</li>
+    <li><strong>If 188 still climbs, run a power round.</strong> Change one power variable only: a different power cable from the supply, a different supply output, or the drive's own external adapter if it uses one. Repeat the use and reread cycle.</li>
+    <li><strong>If 188 still climbs after both rounds, move the drive.</strong> Test it in another computer or bay if one is available, with a known good cable. A counter that climbs on two different setups belongs to the drive.</li>
+  </ol>
+  <p><strong>What success looks like:</strong> after one of the single change rounds, the decoded 188 value stops moving across several days of normal use, 199, 197 and 198 stay flat, and the freezes or stalls you logged do not return. The variable you changed in that round was the fault, and the old count is history.</p>
+
+  <h2>What each pattern means</h2>
+  <table>
+    <thead><tr><th>Pattern at the second reading</th><th>Verdict</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>188 flat after the cable round, 199 flat too</td><td>Cable or connector fault, now fixed</td><td>Log the new baseline and check monthly</td></tr>
+      <tr><td>188 flat only after the power round</td><td>Power delivery fault</td><td>Keep the working power setup and note it in the log</td></tr>
+      <tr><td>188 and 199 both still climbing</td><td>Transport fault not yet isolated</td><td>Try a different port as the next single change</td></tr>
+      <tr><td>188 climbing, with 197 or 198 climbing</td><td>Drive surface problem, with timeouts as a symptom</td><td>Stop the cable work, back up, and plan replacement</td></tr>
+      <tr><td>188 climbing on a second computer as well</td><td>The drive itself</td><td>Replace the drive; keep the data copy current until you do</td></tr>
+      <tr><td>Huge raw 188 on Seagate, tiny decoded counts, no symptoms</td><td>Packing artefact, not an event count</td><td>Record the decoded baseline and monitor like any other drive</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The verdict for your drive</h2>
+  <p>Attribute 188 is a question, not an answer. It asks why commands are timing out, and it expects you to sort the chain before blaming the last link in it. Decode the value if the drive is a Seagate. Read 199 for transport, 197 and 198 for the surface. Then let one controlled change and a second dated reading do the judging. A timeout count that stops moving after a cable or power fix was never the drive dying. A count that keeps climbing after both fixes, on any setup you give it, is the drive telling you its time is short, and the correct response is a current backup and a replacement plan, not another cable.</p>
+
+  <p>— Dex Carter, Tech Writer</p>
+
+  <p><a href="/">Back to all guides &rarr;</a></p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p>
+    <p>Hard Drive Health, practical guides for everyday computer owners. Content is for information only, not professional advice. Back up your data regularly; for irreplaceable data on a failing drive, use a professional data-recovery service.</p>
+    <p class="footer-nav"><a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></p>
+  </div>
+</footer>
+</body>
+</html>

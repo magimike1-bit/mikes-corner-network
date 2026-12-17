@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autocorrect for Typists: Which Settings Help Accuracy and Which Quietly Hurt It | Typing 101</title>
+<meta name="description" content="Autocorrect is a bundle, not one switch. The Word and macOS parts verified, how to teach each system, and a counted passage test that weighs fixes against introduced errors.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Typing 101</a><p class="tagline">Learn to touch type the right way, no apps to buy, no magic required</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a>
+<h1>Autocorrect for Typists: Which Settings Help Accuracy and Which Quietly Hurt It</h1>
+<p class="meta">Settings &middot; Published 2026-12-17 &middot; Last updated 2026-12-17</p>
+<p>The common claim is that autocorrect is one switch: leave it on and accept the mangled names, or turn it off and accept the typos. The official settings dialogs say otherwise. In both Word and macOS, autocorrect is a bundle of separate parts, each with its own switch, its own scope, and its own effect on accuracy. A typist who treats the bundle as one switch gives up fixes that were helping, in order to stop changes that a narrower setting would have stopped alone.</p>
+<h2>The parts, verified in the official dialogs</h2>
+<p>Microsoft documents the Word AutoCorrect dialog as a set of distinct options. Apple documents the Mac system setting the same way, as separate switches on one sheet, plus a per app override. Read side by side, the parts sort into three jobs: fixing slips, changing style, and guessing ahead.</p>
+<table><caption>The bundle, split by job, checked 2026-12-17</caption><thead><tr><th>Part</th><th>Where it lives</th><th>What it does</th><th>Risk for a typist</th></tr></thead><tbody>
+<tr><td>Replace text as you type</td><td>Word: File, Options, Proofing, AutoCorrect Options, AutoCorrect tab</td><td>Uses two parallel lists, the word typed and its replacement, to correct misspelled or mistyped words automatically</td><td>Helpful for your own recurring typos. Risky when an entry or a dictionary suggestion replaces a word you meant.</td></tr>
+<tr><td>Capitalisation rules</td><td>Word AutoCorrect tab; macOS: Capitalise words automatically</td><td>Word lists five: correct two initial capitals, capitalise first letter of sentences, capitalise first letter of table cells, capitalise names of days, and correct accidental use of the Caps Lock key. Apple capitalises the first word of a sentence and proper nouns.</td><td>Mostly helpful in prose. Hurts in code, identifiers, and deliberate lowercase, where the correct form is the unusual one.</td></tr>
+<tr><td>Spelling checker suggestions</td><td>Word: Automatically use suggestions from the spelling checker</td><td>When selected, Office substitutes the best match it finds in the main dictionary</td><td>The least supervised part. A substitution you did not define, chosen by the dictionary, deserves the closest watch in the test below.</td></tr>
+<tr><td>Exceptions</td><td>Word: Exceptions button in the same dialog</td><td>Prevents correction of specific mixed case words, and prevents capitalising after specific abbreviations. Exceptions apply across Office programs that support the feature.</td><td>Pure protection when used for names, products, and abbreviations you type often.</td></tr>
+<tr><td>Correct spelling automatically</td><td>macOS: System Settings, Keyboard, Text Input, Edit</td><td>Detects misspelt words and corrects them as you type. One suggestion means keep typing to accept it, two or more means choose, and Esc ignores a suggestion.</td><td>System wide scope. One decision affects many apps, which is why the per app override below matters.</td></tr>
+<tr><td>Inline predictions</td><td>macOS: Show inline predictive text, same Edit sheet</td><td>Shows a completion in grey as you type. Space accepts it, continuing to type ignores it.</td><td>Not a correction at all, but a fast typist can accept a prediction with Space without noticing, so it belongs in the same audit.</td></tr>
+<tr><td>Learn Spelling and Ignore Spelling</td><td>macOS: Control click a flagged word</td><td>Learn Spelling means the word will not be flagged as misspelt in any document. Ignore Spelling ignores it in that document only.</td><td>The teaching tools. Used well, they remove the repeat offences that make people want to disable everything.</td></tr>
+</tbody></table>
+<p>Two scope facts govern everything after this table. First, the Word AutoCorrect list applies across all Office programs that support the feature, so an entry or exception you set in Word follows you elsewhere in Office. Second, the Mac setting is system wide by default, but Apple provides a per app exit: open the app, choose Edit, Spelling and Grammar, Correct Spelling Automatically, and the feature is off for that app when no tick is shown.</p>
+<h2>Tune Word without breaking Office</h2>
+<ol>
+<li><strong>Open the dialog once and read it before changing it.</strong> Go to File, Options, Proofing, and select AutoCorrect Options. Note which capitalisation boxes are ticked and whether Replace text as you type is selected.</li>
+<li><strong>Keep Replace text as you type on, for now.</strong> Your own recurring typos are the highest value corrections in the bundle, and the passage test below needs the bundle running to measure it.</li>
+<li><strong>Add exceptions before removing features.</strong> For every name, product, or abbreviation that Word keeps changing, open Exceptions and add it under the matching list, initial capitals for mixed case words or first letter for words after abbreviations.</li>
+<li><strong>Watch the spelling checker suggestion setting separately.</strong> If the test shows substitutions you never defined, clear Automatically use suggestions from the spelling checker and leave your own list running. That is a narrower fix than disabling replacement entirely.</li>
+<li><strong>Change one setting, then retest.</strong> A dialog changed in five places at once teaches you nothing about which part was hurting.</li>
+</ol>
+<h2>Tune macOS system wide, then per app</h2>
+<ol>
+<li><strong>Set the system default.</strong> Open System Settings, click Keyboard in the sidebar, go to Text Input, click Edit, and turn Correct spelling automatically on or off, then click Done. Leave Capitalise words automatically on unless lowercase starts are part of your work.</li>
+<li><strong>Teach before you disable.</strong> When a correct word is flagged, Control click it and choose Learn Spelling so it is not flagged in any document, or Ignore Spelling when the word belongs only to that document.</li>
+<li><strong>Undo single corrections in the moment.</strong> A corrected word is briefly shown with a solid underline. Put the insertion point after it and choose your original spelling, or Control click the word and choose Change Back.</li>
+<li><strong>Use the per app override for exact text work.</strong> In a code editor or terminal adjacent app where every character must stay as typed, turn autocorrection off for that app only through its Edit, Spelling and Grammar menu, and leave the system setting alone for prose apps.</li>
+<li><strong>Decide predictions separately.</strong> If you accept grey inline predictions by accident at speed, turn Show inline predictive text off on the same Edit sheet. That decision has nothing to do with spelling correction, and it should not drag spelling correction with it.</li>
+</ol>
+<h2>Count fixes against introduced errors in one passage</h2>
+<p>Opinion settles nothing here, because autocorrect both fixes and introduces errors in the same page. Count both in the same passage.</p>
+<ol>
+<li><strong>Build one passage of about 150 words that includes your hazards.</strong> Include two or three names you type often, one abbreviation that ends with a full stop, one deliberate lowercase start if your work uses them, and a cluster of words you personally mistype.</li>
+<li><strong>Type it once at working speed with your current settings.</strong> Save the result untouched. Do not correct as you go, beyond what you would normally do.</li>
+<li><strong>Score two numbers.</strong> Count fixes, meaning real errors the settings corrected for you. Count introduced errors, meaning correct text the settings changed into wrong text, including accepted predictions and unwanted capitals.</li>
+<li><strong>Change exactly one setting from the steps above and type the same passage again.</strong> Score the same two numbers in the same way.</li>
+<li><strong>Keep a setting only if fixes outnumber introduced errors by a clear margin across both runs.</strong> A part that introduces as many errors as it fixes is not helping your accuracy, whatever its intention.</li>
+</ol>
+<p><strong>What success looks like:</strong> one passage, typed twice, with two pairs of counts you can compare, and every setting you kept earning its place on those counts rather than on habit.</p>
+<p>The decision rule follows from the counts. Keep the parts that fix your recurring slips. Teach the system your names and abbreviations with exceptions and Learn Spelling, because a taught system stops repeating its worst offence. Turn off, narrowly and by name, only the part that still introduces errors after teaching: the dictionary suggestion setting in Word, predictions on the Mac, or autocorrection inside one exact text app. Turning everything off because one part misbehaved is the single switch myth again, and it costs a touch typist real corrections every page.</p>
+<p>— Dex Carter, Tech Writer</p>
+<p><a href="/">Back to all guides &rarr;</a></p></main>
+<footer class="site-footer"><div class="wrap"><p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p><p>Typing 101, practical touch-typing lessons for beginners. Content is for general information only.</p><p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p></div></footer></body></html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/logo-300.png" type="image/png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Expansion for Typists: Audit First, Then Automate the Phrases You Actually Repeat | Typing 101</title>
+<meta name="description" content="Text expansion pays only for phrases you can prove you repeat. An audit method, verified scope for Apple, Word and Espanso, misfire controls, and a keep or cut test.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="" width="36" height="36"> Typing 101</a><p class="tagline">Learn to touch type the right way, no apps to buy, no magic required</p><nav class="site-nav" aria-label="Site"><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy-policy.html">Privacy</a></nav></div></header>
+<main class="wrap post"><a class="back" href="/">&larr; All guides</a>
+<h1>Text Expansion for Typists: Audit First, Then Automate the Phrases You Actually Repeat</h1>
+<p class="meta">Productivity &middot; Published 2026-12-17 &middot; Last updated 2026-12-17</p>
+<p>Text expansion is worth setting up only for text you can already prove you repeat. A short trigger replaces a longer phrase while you type, so the saving is real arithmetic: expansion length minus trigger length, multiplied by how often the phrase occurs. A phrase you use twice a month never repays the time spent inventing, memorising, and maintaining its trigger. A phrase you use twenty times a week repays it quickly. Audit first, automate second, and keep the first set small enough to memorise without a lookup.</p>
+<h2>Audit first: find your real repeats in one week</h2>
+<p>Do not start by copying a starter list from the internet. Starter lists describe someone else's work. Your repeats live in your sent mail, your documents, and your forms, and they are usually fewer and duller than expected: an address block, a sign off, a standard reply, a reference format, a handful of long words you type correctly but slowly.</p>
+<ol>
+<li><strong>Collect candidates for five working days.</strong> Each time you notice yourself typing the same line, paragraph, or awkward long phrase again, copy it into one note. Write the date beside it and add a tally mark on every repeat.</li>
+<li><strong>Count characters, not feelings.</strong> At the end of the week, record the length of each candidate in characters, including spaces. Short phrases score low even when they feel frequent.</li>
+<li><strong>Do the keystroke math.</strong> For each candidate, subtract a realistic trigger length, usually four to six characters, from the phrase length. Multiply the result by the weekly tally. That product is the gross weekly keystroke saving before errors and lookups.</li>
+<li><strong>Rank and cut.</strong> Keep only candidates with a clear weekly saving and a stable wording. A phrase whose wording changes every time belongs in a template you edit, not in an automatic expansion that inserts the same text every time.</li>
+<li><strong>Stop at ten.</strong> Ten triggers can be memorised. Fifty cannot, at least not in the first month, and an expansion you have to search for saves less than typing the phrase.</li>
+</ol>
+<p>One caution belongs in the audit itself. Passwords, card numbers, and recovery codes never become expansions. An expansion tool stores its phrases in readable settings or files, and anything stored there should be treated as readable by anyone who can open the file.</p>
+<h2>What each verified option actually does</h2>
+<p>Three routes cover most desktop typists, and they differ mainly in scope. Scope means where the expansion works, and scope is the fact most tool lists skip.</p>
+<table><caption>Verified scope, checked against official documentation on 2026-12-17</caption><thead><tr><th>Option</th><th>How it works</th><th>Where it works</th><th>Main limit</th></tr></thead><tbody>
+<tr><td>Apple Text Replacements</td><td>System Settings, Keyboard, Text Replacements. Type the text to replace and its replacement, then Add.</td><td>Many Mac apps, and the same list can be kept up to date across Apple devices. An app must have Text Replacement turned on under Edit, Substitutions.</td><td>Apple states that text replacements are not available in all apps.</td></tr>
+<tr><td>Word AutoCorrect list</td><td>File, Options, Proofing, AutoCorrect Options. Add an entry with a Replace word and a With phrase.</td><td>Inside Office. Microsoft states the list applies across all Office programs that support the feature, so an entry added in one program affects the others.</td><td>It does nothing outside Office, and that shared scope means a casual entry follows you into every supporting program.</td></tr>
+<tr><td>Espanso</td><td>A dedicated expander that detects a typed keyword, called a trigger, and replaces it while you type. The rule linking trigger to replacement is called a Match.</td><td>Designed to work across typing applications, with app specific configuration possible. Settings live in plain files, not a settings panel.</td><td>Configuration is file based. Matches live in match/base.yml and behaviour in config/default.yml inside the Espanso config folder.</td></tr>
+</tbody></table>
+<p>The table is the spec check for this topic. If you write only in Word, the Word route already exists on your machine and a dedicated tool adds little. If you write on a Mac and mostly in Apple friendly apps, the built in list is enough for a small set. If your writing is spread across mail, browsers, editors, and chat tools, a dedicated expander is the only route whose job is to follow you across all of them.</p>
+<h2>Build a small trigger set that does not misfire</h2>
+<p>Misfires are the cost side of expansion. A trigger that fires inside a normal word, or in a sentence where you wanted the short form, costs a correction and a small loss of trust in the whole set. The documented controls exist precisely to prevent that.</p>
+<ol>
+<li><strong>Give every trigger a prefix you rarely type as the start of a word.</strong> Espanso documentation recommends the colon prefix for exactly this reason: a colon is unlikely to occur as a word prefix. A semicolon serves the same purpose in other tools. Pick one prefix and use it for every trigger.</li>
+<li><strong>Keep triggers short and literal.</strong> Build them from the phrase itself, so the trigger for a sign off reads like the sign off. Clever codes get forgotten, and forgotten triggers are dead weight.</li>
+<li><strong>Use whole word matching for typo style entries.</strong> In Espanso, adding word: true to a Match makes it fire only when the trigger is surrounded by word separators such as spaces, commas, and newlines. The documentation example is instructive: without that setting, a rule turning ther into there would also turn other into othere.</li>
+<li><strong>Add one Match at a time and save.</strong> In Espanso, open match/base.yml, add the trigger and replace pair under matches, keep the indentation in spaces, and save. Espanso should detect the change and reload on its own. Type the new trigger in a plain text app and confirm the expansion before adding the next one.</li>
+<li><strong>Learn the undo before you need it.</strong> In Espanso, pressing Backspace immediately after an expansion reverts it and recovers the trigger. Practice that once on purpose, so a real misfire is a one key fix rather than a manual retype.</li>
+<li><strong>Use dynamic values only where the value really changes.</strong> Espanso Matches can include variables, for example a date extension that inserts the current time for a :now trigger. A date trigger earns its place in logs and file notes. Most phrases do not need it.</li>
+</ol>
+<p><strong>What success looks like:</strong> you type :espanso in a plain text app and see the test expansion appear, each of your ten triggers expands once and only where intended, and Backspace right after an expansion brings the trigger back.</p>
+<h2>Test the set, then keep or cut by the count</h2>
+<p>After one week with the set live, measure it the same way you audited. Count expansions used, misfires corrected, and lookups where you paused to recall a trigger. A trigger with heavy use and no misfires stays. A trigger with no use in a week goes, however elegant it felt on setup day. A trigger with repeated misfires gets a longer prefix form or a whole word setting before it gets a second chance. Case can help here too: Espanso supports case propagation, so a trigger typed with a capital can produce a capitalised expansion instead of forcing you to fix the first letter by hand.</p>
+<p>The decision framework is short. Stay with the built in route if your audited set is ten phrases or fewer and your writing lives in one ecosystem, Apple apps or Office. Move to a dedicated expander if your writing crosses many programs every day, if you need multi line expansions with line breaks preserved, or if you need dynamic values such as the current date. Skip expansion entirely if your audit found fewer than five repeated phrases with real weekly counts. In that case the honest answer is that you do not have a repetition problem, and no tool fixes a problem that is not there.</p>
+<p>— Dex Carter, Tech Writer</p>
+<p><a href="/">Back to all guides &rarr;</a></p></main>
+<footer class="site-footer"><div class="wrap"><p class="ai-disclosure">Built with <a href="https://muse.ai/join">Muse</a>.</p><p>Typing 101, practical touch-typing lessons for beginners. Content is for general information only.</p><p class="footer-nav"><a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a> &middot; <a href="/privacy-policy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></p></div></footer></body></html>
